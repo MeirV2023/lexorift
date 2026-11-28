@@ -32,8 +32,12 @@ CREATE TABLE IF NOT EXISTS public.lexorift_users (
 );
 
 -- Enable Row Level Security with no public anon policy:
--- Only Vercel Serverless Functions using SUPABASE_SERVICE_ROLE_KEY can read/write.
+-- Only Vercel Serverless Functions using SUPABASE_SERVICE_ROLE_KEY (`sb_secret_...`) can read/write.
 ALTER TABLE public.lexorift_users ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON TABLE public.lexorift_users FROM anon, authenticated;
+GRANT USAGE ON SCHEMA public TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.lexorift_users TO service_role;
 
 CREATE INDEX IF NOT EXISTS idx_lexorift_users_email ON public.lexorift_users (email);
 CREATE INDEX IF NOT EXISTS idx_lexorift_users_marketing ON public.lexorift_users (marketing_opt_in)

@@ -17,10 +17,18 @@ function getSupabaseConfig() {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
     ? String(process.env.SUPABASE_SERVICE_ROLE_KEY).trim()
     : '';
+  let keyKind = 'none';
+  if (serviceKey) {
+    if (serviceKey.startsWith('sb_secret_')) keyKind = 'secret';
+    else if (serviceKey.startsWith('sb_publishable_')) keyKind = 'publishable_wrong';
+    else if (serviceKey.split('.').length === 3) keyKind = 'legacy_jwt';
+    else keyKind = 'unknown';
+  }
   return {
     configured: Boolean(rawUrl && serviceKey),
     url: rawUrl.replace(/\/+$/, '').replace(/\/rest\/v1$/i, ''),
-    serviceKey
+    serviceKey,
+    keyKind
   };
 }
 
@@ -140,6 +148,16 @@ async function supabaseRequest(path, { method = 'GET', body, prefer = '' } = {})
   const cfg = getSupabaseConfig();
   if (!cfg.configured) {
     return { ok: false, notConfigured: true, status: 503, data: null };
+  }
+  if (cfg.keyKind === 'publishable_wrong') {
+    return {
+      ok: false,
+      status: 403,
+      data: {
+        code: 'WRONG_SUPABASE_KEY',
+        message: 'SUPABASE_SERVICE_ROLE_KEY contains a Publishable key (sb_publishable_...) instead of a Secret key (sb_secret_...)'
+      }
+    };
   }
   const isLegacyJwtKey = cfg.serviceKey.split('.').length === 3 && !cfg.serviceKey.startsWith('sb_');
   const headers = {

@@ -30,6 +30,7 @@ module.exports = async function handler(req, res) {
     googleConfigured: Boolean(googleClientId),
     googleClientId,
     cloudDbConfigured: supabase.configured,
+    supabaseKeyKind: supabase.keyKind,
     sessionUser: session
       ? {
           sub: session.sub,
