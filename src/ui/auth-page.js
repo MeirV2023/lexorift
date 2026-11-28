@@ -315,9 +315,14 @@ export function renderAuthPage() {
           _authStatusNotice = null;
           renderAuthPage();
         },
-        onError: () => {
+        onError: (errCode, errMsg) => {
           const cur = getAuthContent();
-          _authStatusNotice = { tone: 'error', title: 'Google OAuth', text: cur.errorGeneric };
+          const detail = [errCode, errMsg].filter(Boolean).join(' · ');
+          _authStatusNotice = {
+            tone: 'error',
+            title: 'Google OAuth',
+            text: detail ? `${cur.errorGeneric} [${detail}]` : cur.errorGeneric
+          };
           renderAuthPage();
         }
       });

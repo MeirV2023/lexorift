@@ -19,7 +19,7 @@ function getSupabaseConfig() {
     : '';
   return {
     configured: Boolean(rawUrl && serviceKey),
-    url: rawUrl.replace(/\/+$/, ''),
+    url: rawUrl.replace(/\/+$/, '').replace(/\/rest\/v1$/i, ''),
     serviceKey
   };
 }
@@ -141,11 +141,17 @@ async function supabaseRequest(path, { method = 'GET', body, prefer = '' } = {})
   if (!cfg.configured) {
     return { ok: false, notConfigured: true, status: 503, data: null };
   }
+  const isLegacyJwtKey = cfg.serviceKey.split('.').length === 3 && !cfg.serviceKey.startsWith('sb_');
   const headers = {
     apikey: cfg.serviceKey,
-    Authorization: `Bearer ${cfg.serviceKey}`,
-    'Content-Type': 'application/json'
+    'Content-Type': 'application/json',
+    'User-Agent': 'LEXORIFT-Server/1.0'
   };
+  // New Supabase opaque keys (`sb_secret_...`) are NOT JWTs and must NOT be sent
+  // in `Authorization: Bearer` (PostgREST rejects them); legacy JWT `service_role` keys need Bearer.
+  if (isLegacyJwtKey) {
+    headers.Authorization = `Bearer ${cfg.serviceKey}`;
+  }
   if (prefer) {
     headers.Prefer = prefer;
   }

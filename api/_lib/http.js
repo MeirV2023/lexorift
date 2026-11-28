@@ -30,7 +30,17 @@ function resolveGeminiApiKey(req) {
 }
 
 function getJsonBody(req) {
-  return (req && req.body && typeof req.body === 'object') ? req.body : {};
+  if (!req || req.body === undefined || req.body === null) return {};
+  if (typeof req.body === 'object') return req.body;
+  if (typeof req.body === 'string') {
+    try {
+      const parsed = JSON.parse(req.body);
+      return (parsed && typeof parsed === 'object') ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+  return {};
 }
 
 module.exports = {

@@ -52,7 +52,10 @@ module.exports = async function handler(req, res) {
       `https://oauth2.googleapis.com/tokeninfo?id_token=${encodeURIComponent(credential)}`
     );
     if (!verifyResp.ok) {
-      return res.status(401).json({ error: 'INVALID_GOOGLE_TOKEN' });
+      return res.status(401).json({
+        error: 'INVALID_GOOGLE_TOKEN',
+        message: `Google tokeninfo HTTP ${verifyResp.status}`
+      });
     }
 
     const tokenInfo = await verifyResp.json();
@@ -69,7 +72,15 @@ module.exports = async function handler(req, res) {
       !tokenInfo.email ||
       (expSec && Math.floor(Date.now() / 1000) > expSec)
     ) {
-      return res.status(401).json({ error: 'GOOGLE_TOKEN_CLAIMS_INVALID' });
+      const reasons = [];
+      if (aud !== googleClientId) reasons.push('aud_mismatch');
+      if (!ALLOWED_ISSUERS.has(iss)) reasons.push('iss_invalid');
+      if (!emailVerified) reasons.push('email_unverified');
+      if (expSec && Math.floor(Date.now() / 1000) > expSec) reasons.push('token_expired');
+      return res.status(401).json({
+        error: 'GOOGLE_TOKEN_CLAIMS_INVALID',
+        message: reasons.join(', ') || 'claims_check_failed'
+      });
     }
 
     const sub = String(tokenInfo.sub);
@@ -124,8 +135,14 @@ module.exports = async function handler(req, res) {
     );
 
     if (!upsertRes.notConfigured && !upsertRes.ok) {
+      const dbErr = upsertRes.data && typeof upsertRes.data === 'object'
+        ? [upsertRes.data.code, upsertRes.data.message || upsertRes.data.hint || upsertRes.data.error]
+            .filter(Boolean)
+            .join(': ')
+        : String(upsertRes.data || '').slice(0, 180);
       return res.status(502).json({
         error: 'CLOUD_DB_UPSERT_FAILED',
+        message: `Supabase HTTP ${upsertRes.status}${dbErr ? ` (${dbErr})` : ''}`,
         details: upsertRes.data
       });
     }

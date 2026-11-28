@@ -39,6 +39,7 @@ let _runtimeConfig = {
 let _gsiScriptPromise = null;
 let _syncDebounceTimer = null;
 let _gisInitializedClientId = '';
+let _gisHandlers = { getMarketingOptIn: null, onSuccess: null, onError: null };
 
 export function getAuthRuntimeConfig() {
   return _runtimeConfig;
@@ -134,20 +135,22 @@ export async function mountGoogleSignInButton(containerEl, { getMarketingOptIn, 
   }
 
   try {
+    _gisHandlers = { getMarketingOptIn, onSuccess, onError };
     if (_gisInitializedClientId !== cfg.googleClientId || !window._lexoriftGsiCallbackSet) {
       window.google.accounts.id.initialize({
         client_id: cfg.googleClientId,
         callback: async (response) => {
+          const handlers = _gisHandlers || {};
           try {
-            const optIn = typeof getMarketingOptIn === 'function' ? Boolean(getMarketingOptIn()) : false;
+            const optIn = typeof handlers.getMarketingOptIn === 'function' ? Boolean(handlers.getMarketingOptIn()) : false;
             const res = await completeGoogleSignIn(response && response.credential, optIn);
             if (res && res.ok) {
-              if (onSuccess) onSuccess(res.user);
-            } else if (onError) {
-              onError((res && res.error) || 'GOOGLE_LOGIN_FAILED');
+              if (handlers.onSuccess) handlers.onSuccess(res.user);
+            } else if (handlers.onError) {
+              handlers.onError((res && res.error) || 'GOOGLE_LOGIN_FAILED', (res && res.message) || '');
             }
           } catch (err) {
-            if (onError) onError((err && err.message) || 'GOOGLE_LOGIN_FAILED');
+            if (handlers.onError) handlers.onError((err && err.message) || 'GOOGLE_LOGIN_FAILED', '');
           }
         },
         auto_select: false

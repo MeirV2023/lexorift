@@ -1186,6 +1186,12 @@
   display: flex;
   justify-content: flex-start;
   min-height: 44px;
+  color-scheme: light;
+}
+
+.auth-google-slot iframe {
+  color-scheme: light;
+  border-radius: 999px;
 }
 
 .auth-google-loading {
