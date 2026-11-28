@@ -5,6 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LEXORIFT — Cookie &amp; Local Storage Policy (EU ePrivacy / TDDDG)</title>
   <link rel="icon" type="image/svg+xml" href="image/favicon.svg" />
+  <!-- Google Consent Mode v2 + Google Tag Manager (GTM-MBQSG95C) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    (function () {
+      var analyticsGranted = false;
+      var functionalGranted = true;
+      try {
+        var raw = localStorage.getItem('lexorift_cookie_consent_v1');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.version === 1) {
+            analyticsGranted = Boolean(parsed.analytics);
+            functionalGranted = parsed.functional !== false;
+          }
+        }
+      } catch (_) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: analyticsGranted ? 'granted' : 'denied',
+        functionality_storage: functionalGranted ? 'granted' : 'denied',
+        personalization_storage: 'denied',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('js', new Date());
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBQSG95C"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -97,7 +129,8 @@
       { key: 'lexorift_cookie_consent_v1', cat: { ru: 'Необходимое', en: 'Essential', de: 'Notwendig' }, desc: { ru: 'Запоминает ваш выбор в баннере согласия cookies и не показывает его повторно', en: 'Stores your consent choice so the banner stays dismissed', de: 'Speichert deine Auswahl im Datenschutzbanner' }, exp: 'Persistent' },
       { key: 'IndexedDB (lexorift_user_courses_v1)', cat: { ru: 'Необходимое', en: 'Essential', de: 'Notwendig' }, desc: { ru: 'Локально загруженные колоды Anki (.apkg / .colpkg / .tsv)', en: 'Locally imported Anki decks (.apkg / .colpkg / .tsv)', de: 'Lokal importierte Anki-Decks (.apkg / .colpkg / .tsv)' }, exp: 'Persistent' },
       { key: 'lexorift_gemini_api_key', cat: { ru: 'Функциональное', en: 'Functional', de: 'Funktional' }, desc: { ru: 'Опциональный личный ключ Gemini TTS API (если добавлен вами вручную)', en: 'Optional user-supplied Gemini API key for TTS audio', de: 'Optionaler eigener Gemini-API-Key für TTS (falls eingetragen)' }, exp: 'User-controlled' },
-      { key: 'lexorift_auth_profile_v1 + lexorift_session (HttpOnly Cookie)', cat: { ru: 'Необходимое (при входе)', en: 'Essential (if signed in)', de: 'Notwendig (bei Login)' }, desc: { ru: 'Только при добровольном входе через Google: сессионная cookie авторизации и имя/аватар для синхронизации облака', en: 'Set only upon voluntary Google Sign-In: HttpOnly session token and cached profile for cloud sync', de: 'Nur nach freiwilligem Google-Login: HttpOnly-Session-Cookie und Profil für Cloud-Sync' }, exp: '30 days / Logout' }
+      { key: 'lexorift_auth_profile_v1 + lexorift_session (HttpOnly Cookie)', cat: { ru: 'Необходимое (при входе)', en: 'Essential (if signed in)', de: 'Notwendig (bei Login)' }, desc: { ru: 'Только при добровольном входе через Google: сессионная cookie авторизации и имя/аватар для синхронизации облака', en: 'Set only upon voluntary Google Sign-In: HttpOnly session token and cached profile for cloud sync', de: 'Nur nach freiwilligem Google-Login: HttpOnly-Session-Cookie und Profil für Cloud-Sync' }, exp: '30 days / Logout' },
+      { key: 'Google Tag Manager (GTM-MBQSG95C) · Consent Mode v2', cat: { ru: 'Аналитика (по согласию)', en: 'Analytics (opt-in)', de: 'Analyse (Opt-in)' }, desc: { ru: 'По умолчанию analytics_storage и ad_storage заблокированы (denied). Аналитические теги и cookies включаются только после вашего явного согласия в баннере', en: 'Defaults to denied for analytics_storage & ad_storage. Analytics cookies/storage activate strictly after your explicit opt-in consent', de: 'Standardmäßig analytics_storage & ad_storage abgelehnt (denied). Analyse-Cookies werden erst nach deiner ausdrücklichen Einwilligung aktiv' }, exp: 'Consent-gated' }
     ];
 
     const DOCS = {
@@ -110,8 +143,8 @@
         intro: 'Согласно Директиве ЕС ePrivacy (ст. 5(3)) и § 25 TDDDG мы открыто раскрываем все технологии хранения данных на вашем устройстве. LEXORIFT НЕ устанавливает рекламные или отслеживающие сторонние cookies — вместо серверной слежки игра использует локальное хранилище браузера (localStorage и IndexedDB).',
         tableTitle: 'Полный реестр ключей хранения',
         cols: ['Ключ / Хранилище', 'Категория', 'Назначение', 'Срок'],
-        noTrackTitle: 'Рекламные и аналитические cookies: 0',
-        noTrackText: 'На сайте не используются Google Analytics, Meta Pixel или рекламные трекеры. Согласие требуется только для опциональной функциональности — базовое сохранение уроков, колод Anki и FSRS-5 относится к технически необходимым данным по вашему прямому запросу сервиса.',
+        noTrackTitle: 'Аналитика только по согласию (Google Consent Mode v2) · Рекламные cookies: 0',
+        noTrackText: 'LEXORIFT использует Google Tag Manager (GTM-MBQSG95C) в строгом режиме Google Consent Mode v2: по умолчанию analytics_storage, ad_storage, ad_user_data и ad_personalization имеют статус denied, а рекламные трекеры полностью отключены. Аналитические cookies активируются только если вы нажмёте «Принять все» или включите «Аналитику» в настройках cookies. Вы можете отозвать согласие в любой момент ниже.',
         manageTitle: 'Управление и сброс выбора',
         resetBtn: '🔄 Сбросить решение по cookies',
         resetDone: '✓ Согласие сброшено — при переходе на главную баннер появится снова.'
@@ -125,8 +158,8 @@
         intro: 'Under EU ePrivacy Directive Art. 5(3) and German § 25 TDDDG, websites must disclose device storage access. LEXORIFT sets ZERO third-party advertising or cross-site tracking cookies and relies strictly on browser localStorage and IndexedDB so your learning stays on your device.',
         tableTitle: 'Inventory of Client-Side Storage Keys',
         cols: ['Key / Store', 'Category', 'Purpose', 'Retention'],
-        noTrackTitle: 'Advertising & Tracking Cookies: None',
-        noTrackText: 'No third-party ad networks, analytics pixels, or behavioral profiling scripts run on LEXORIFT. Essential storage keys are strictly required to deliver the requested learning game, FSRS-5 scheduling, and offline Anki deck storage.',
+        noTrackTitle: 'Opt-In Analytics (Google Consent Mode v2) · Ad Cookies: 0',
+        noTrackText: 'LEXORIFT runs Google Tag Manager (GTM-MBQSG95C) with Google Consent Mode v2 enabled: analytics_storage, ad_storage, ad_user_data, and ad_personalization default to denied, and advertising cookies remain disabled. Analytics storage activates only if you click "Accept All" or toggle Analytics on in Cookie Preferences, and can be revoked anytime below.',
         manageTitle: 'Reset Your Consent Choice',
         resetBtn: '🔄 Reset Cookie Consent Choice',
         resetDone: '✓ Consent cleared — the banner will prompt again on the main page.'
@@ -140,8 +173,8 @@
         intro: 'Gemäß § 25 TDDDG und Art. 5 Abs. 3 ePrivacy-Richtlinie informieren wir transparent über sämtliche Speicherzugriffe auf deinem Endgerät. LEXORIFT setzt KEINE Werbe- oder Tracking-Cookies von Drittanbietern ein, sondern speichert Lernstände lokal via localStorage und IndexedDB.',
         tableTitle: 'Übersicht aller Speicher-Schlüssel',
         cols: ['Schlüssel / Speicher', 'Kategorie', 'Zweck', 'Dauer'],
-        noTrackTitle: 'Werbe- & Analyse-Cookies: Keine (0)',
-        noTrackText: 'Es sind keine Werbenetzwerke oder Tracking-Skripte eingebunden. Unbedingt erforderliche Schlüssel werden benötigt, um das von dir gestartete Lernspiel, FSRS-5 sowie importierte Anki-Decks lokal bereitzustellen.',
+        noTrackTitle: 'Opt-in-Analyse (Google Consent Mode v2) · Werbe-Cookies: 0',
+        noTrackText: 'LEXORIFT nutzt Google Tag Manager (GTM-MBQSG95C) im strikten Google Consent Mode v2: Standardmäßig stehen analytics_storage, ad_storage, ad_user_data und ad_personalization auf denied; Werbe-Cookies sind dauerhaft deaktiviert. Analyse-Speicher wird erst aktiviert, wenn du „Alle akzeptieren“ wählst oder Analyse in den Einstellungen aktivierst. Ein Widerruf ist jederzeit unten möglich.',
         manageTitle: 'Einwilligung zurücksetzen',
         resetBtn: '🔄 Cookie-Auswahl zurücksetzen',
         resetDone: '✓ Einwilligung gelöscht – beim Öffnen der Hauptseite erscheint der Hinweis erneut.'
@@ -204,6 +237,19 @@
 
       document.getElementById('btnResetConsent').addEventListener('click', () => {
         try { localStorage.removeItem('lexorift_cookie_consent_v1'); } catch (_) {}
+        try {
+          if (typeof window.gtag === 'function') {
+            window.gtag('consent', 'update', {
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              analytics_storage: 'denied',
+              functionality_storage: 'granted',
+              personalization_storage: 'denied',
+              security_storage: 'granted'
+            });
+          }
+        } catch (_) {}
         document.getElementById('resetMsg').hidden = false;
       });
     }

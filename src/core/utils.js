@@ -41,3 +41,11 @@ export function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+export function pushAnalyticsEvent(eventName, params = {}) {
+  if (typeof window === 'undefined' || !eventName) return;
+  try {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: String(eventName), ...params });
+  } catch (_) {}
+}
+

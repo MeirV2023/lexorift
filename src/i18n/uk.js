@@ -471,7 +471,7 @@ export const UK_TEXT = {
   cookieCatFuncTitle: 'Функціональні (Озвучення й інтерфейс)',
   cookieCatFuncDesc: 'Збереження вибраного голосу Gemini TTS, екранної клавіатури, мовної пари й фільтрів.',
   cookieCatAnalyticsTitle: 'Опціональна телеметрія якості',
-  cookieCatAnalyticsDesc: 'Наразі LEXORIFT не використовує сторонню рекламу чи аналітику. Перемикач зарезервовано лише для опційної діагностики за вашою згодою.',
+  cookieCatAnalyticsDesc: 'Google Tag Manager (Consent Mode v2): за замовчуванням вимкнено (denied) без рекламних cookies. Вмикає анонімну аналітику уроків лише за вашою згодою.',
   cookieBtnSavePrefs: '💾 Зберегти налаштування',
 
   // Добровільна реєстрація Google (Gmail)

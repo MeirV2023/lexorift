@@ -9,6 +9,7 @@ import {
   loadJsonStorage,
   saveJsonStorage
 } from '../core/storage.js';
+import { pushAnalyticsEvent } from '../core/utils.js';
 import { t } from '../state/store.js';
 import {
   btnCloseCookiePrefs,
@@ -53,6 +54,29 @@ export function getCookieConsentState() {
   };
 }
 
+function syncGoogleConsentMode({ functional, analytics }) {
+  if (typeof window === 'undefined') return;
+  try {
+    window.dataLayer = window.dataLayer || [];
+    const gtagFn = typeof window.gtag === 'function'
+      ? window.gtag
+      : function () { window.dataLayer.push(arguments); };
+    gtagFn('consent', 'update', {
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: analytics ? 'granted' : 'denied',
+      functionality_storage: functional ? 'granted' : 'denied',
+      personalization_storage: 'denied',
+      security_storage: 'granted'
+    });
+    pushAnalyticsEvent('lexorift_consent_update', {
+      lexorift_analytics_consent: Boolean(analytics),
+      lexorift_functional_consent: Boolean(functional)
+    });
+  } catch (_) {}
+}
+
 function saveCookieConsentChoice({ functional, analytics, choice }) {
   const payload = {
     version: CONSENT_VERSION,
@@ -63,6 +87,7 @@ function saveCookieConsentChoice({ functional, analytics, choice }) {
     updatedAt: new Date().toISOString()
   };
   saveJsonStorage(COOKIE_CONSENT_KEY, payload);
+  syncGoogleConsentMode(payload);
   if (cookieConsentBanner) {
     cookieConsentBanner.classList.add('hidden');
   }

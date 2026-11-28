@@ -418,7 +418,7 @@ export const HE_TEXT = {
   cookieCatFuncTitle: 'העדפות פונקציונליות',
   cookieCatFuncDesc: 'זוכר את קול Gemini TTS שנבחר, תצוגת המקלדת, שפת הלימוד והמסננים.',
   cookieCatAnalyticsTitle: 'טלמטריית איכות אופציונלית',
-  cookieCatAnalyticsDesc: 'כרגע LEXORIFT אינה משתמשת בעוגיות פרסום או אנליטיקה צד שלישי. שמור לאבחון אופציונלי עתידי בהסכמה בלבד.',
+  cookieCatAnalyticsDesc: 'Google Tag Manager (Consent Mode v2): חסום כברירת מחדל ללא עוגיות פרסום. מפעיל אנליטיקת למידה אנונימית רק לאחר הסכמתכם.',
   cookieBtnSavePrefs: '💾 שמור העדפות',
 
   // הרשמה וולונטרית עם Google (Gmail)

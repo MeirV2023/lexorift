@@ -5,6 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LEXORIFT — Privacy Policy (GDPR / DSGVO)</title>
   <link rel="icon" type="image/svg+xml" href="image/favicon.svg" />
+  <!-- Google Consent Mode v2 + Google Tag Manager (GTM-MBQSG95C) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    (function () {
+      var analyticsGranted = false;
+      var functionalGranted = true;
+      try {
+        var raw = localStorage.getItem('lexorift_cookie_consent_v1');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.version === 1) {
+            analyticsGranted = Boolean(parsed.analytics);
+            functionalGranted = parsed.functional !== false;
+          }
+        }
+      } catch (_) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: analyticsGranted ? 'granted' : 'denied',
+        functionality_storage: functionalGranted ? 'granted' : 'denied',
+        personalization_storage: 'denied',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('js', new Date());
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBQSG95C"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -129,7 +161,8 @@
             ],
             li: [
               '<strong>Vercel Inc. (хостинг)</strong>: при открытии страниц сервер автоматически фиксирует технические HTTP-заголовки (IP-адрес, время запроса, User-Agent) в кратковременных журналах безопасности (правовое основание: законный интерес ст. 6(1)(f) GDPR).',
-              '<strong>Серверные маршруты <code>/api/tts</code> и <code>/api/translate</code> (Google Gemini API)</strong>: когда вы воспроизводите слово или запрашиваете перевод при импорте Anki, на сервер отправляется <em>только текст соответствующего слова</em> и выбранный язык. Ваш email или личный профиль в эти запросы не передаются. Если вы ввели собственный ключ Gemini в Настройках озвучки, он хранится только в вашем <code>localStorage</code> (<code>lexorift_gemini_api_key</code>).'
+              '<strong>Серверные маршруты <code>/api/tts</code> и <code>/api/translate</code> (Google Gemini API)</strong>: когда вы воспроизводите слово или запрашиваете перевод при импорте Anki, на сервер отправляется <em>только текст соответствующего слова</em> и выбранный язык. Ваш email или личный профиль в эти запросы не передаются. Если вы ввели собственный ключ Gemini в Настройках озвучки, он хранится только в вашем <code>localStorage</code> (<code>lexorift_gemini_api_key</code>).',
+              '<strong>Аналитика с вашего согласия (Google Tag Manager <code>GTM-MBQSG95C</code> · Consent Mode v2)</strong>: контейнер тегов настроен в режиме Consent Mode v2 (<code>analytics_storage: denied</code>, <code>ad_storage: denied</code> по умолчанию). Аналитические cookies активируются <em>исключительно</em> после вашего явного согласия в баннере cookies (ст. 6(1)(a) GDPR) и могут быть отключены в любой момент; рекламный трекинг отключён.'
             ]
           },
           {
@@ -196,7 +229,8 @@
             h: '3. Hosting (Vercel) & On-Demand Audio / Translation (Google Gemini)',
             li: [
               '<strong>Vercel Inc. Hosting</strong>: Standard short-lived HTTP security logs (IP address, request timestamp, user agent) processed under legitimate interest (Art. 6(1)(f) GDPR).',
-              '<strong><code>/api/tts</code> & <code>/api/translate</code> (Google Gemini API)</strong>: When speech or translation is requested, only the target word text and language code are transmitted. Optional user-entered API keys stay locally in <code>lexorift_gemini_api_key</code>.'
+              '<strong><code>/api/tts</code> & <code>/api/translate</code> (Google Gemini API)</strong>: When speech or translation is requested, only the target word text and language code are transmitted. Optional user-entered API keys stay locally in <code>lexorift_gemini_api_key</code>.',
+              '<strong>Opt-In Analytics (Google Tag Manager <code>GTM-MBQSG95C</code> · Consent Mode v2)</strong>: Tag management runs under Google Consent Mode v2 with <code>analytics_storage</code> and <code>ad_storage</code> defaulting to <code>denied</code>. Analytics cookies activate strictly after explicit opt-in consent (Art. 6(1)(a) GDPR) and can be revoked anytime; ad tracking remains off.'
             ]
           },
           {
@@ -261,7 +295,8 @@
             h: '3. Hosting (Vercel) & Audio-/Übersetzungs-API (Google Gemini)',
             li: [
               '<strong>Vercel Inc.</strong>: Technische Zugriffs- und Sicherheitslogs (IP-Adresse, Zeitstempel) auf Grundlage berechtigten Interesses (Art. 6 Abs. 1 lit. f DSGVO).',
-              '<strong><code>/api/tts</code> & <code>/api/translate</code></strong>: Beim Vorlesen oder Übersetzen wird ausschließlich das jeweilige Zielwort übertragen. Ein optional selbst eingetragener Gemini-API-Key verbleibt lokal in <code>lexorift_gemini_api_key</code>.'
+              '<strong><code>/api/tts</code> & <code>/api/translate</code></strong>: Beim Vorlesen oder Übersetzen wird ausschließlich das jeweilige Zielwort übertragen. Ein optional selbst eingetragener Gemini-API-Key verbleibt lokal in <code>lexorift_gemini_api_key</code>.',
+              '<strong>Opt-in-Analyse (Google Tag Manager <code>GTM-MBQSG95C</code> · Consent Mode v2)</strong>: Standardmäßig sind <code>analytics_storage</code> und <code>ad_storage</code> auf <code>denied</code> gesetzt. Analyse-Cookies werden ausschließlich nach ausdrücklicher Einwilligung im Banner (Art. 6 Abs. 1 lit. a DSGVO) aktiviert und sind jederzeit widerrufbar; Werbe-Tracking bleibt deaktiviert.'
             ]
           },
           {

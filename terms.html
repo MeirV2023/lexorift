@@ -5,6 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LEXORIFT — Terms of Use &amp; Impressum (§ 5 DDG)</title>
   <link rel="icon" type="image/svg+xml" href="image/favicon.svg" />
+  <!-- Google Consent Mode v2 + Google Tag Manager (GTM-MBQSG95C) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    (function () {
+      var analyticsGranted = false;
+      var functionalGranted = true;
+      try {
+        var raw = localStorage.getItem('lexorift_cookie_consent_v1');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.version === 1) {
+            analyticsGranted = Boolean(parsed.analytics);
+            functionalGranted = parsed.functional !== false;
+          }
+        }
+      } catch (_) {}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: analyticsGranted ? 'granted' : 'denied',
+        functionality_storage: functionalGranted ? 'granted' : 'denied',
+        personalization_storage: 'denied',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('js', new Date());
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MBQSG95C"></script>
   <style>
     :root {
       color-scheme: dark;

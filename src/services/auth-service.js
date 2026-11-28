@@ -5,6 +5,7 @@
 // ============================================================================
 
 import { bus } from '../core/events.js';
+import { pushAnalyticsEvent } from '../core/utils.js';
 import {
   AUTH_PROFILE_KEY,
   COOKIE_CONSENT_KEY,
@@ -247,6 +248,10 @@ export async function completeGoogleSignIn(credential, marketingOptIn = false) {
   }
 
   await syncAuthCloudNow({ silent: true, marketingOptIn: profile.marketingOptIn });
+  pushAnalyticsEvent('lexorift_google_signin', {
+    cloud_synced: Boolean(profile.cloudSynced),
+    marketing_opt_in: Boolean(profile.marketingOptIn)
+  });
   bus.emit('auth:changed', { user: state.authUser });
   return { ok: true, user: state.authUser };
 }

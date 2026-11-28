@@ -418,7 +418,7 @@ export const TR_TEXT = {
   cookieCatFuncTitle: 'İşlevsel Tercihler',
   cookieCatFuncDesc: 'Seçilen Gemini TTS sesini, ekran klavyesini, dil çiftini ve arayüz filtrelerini hatırlar.',
   cookieCatAnalyticsTitle: 'İsteğe Bağlı Kalite Telemetrisi',
-  cookieCatAnalyticsDesc: 'LEXORIFT şu anda üçüncü taraf reklam veya analiz çerezi kullanmaz. Gelecekteki isteğe bağlı tanılama için ayrılmıştır.',
+  cookieCatAnalyticsDesc: 'Google Tag Manager (Consent Mode v2): varsayılan olarak kapalıdır (denied), reklam çerezi yoktur. Yalnızca onayınızla anonim ders analizini etkinleştirir.',
   cookieBtnSavePrefs: '💾 Tercihleri Kaydet',
 
   // İsteğe bağlı Google (Gmail) Kaydı

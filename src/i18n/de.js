@@ -418,7 +418,7 @@ export const DE_TEXT = {
   cookieCatFuncTitle: 'Funktionale Präferenzen',
   cookieCatFuncDesc: 'Speichert gewählte Gemini-TTS-Stimme, Bildschirmtastatur, Sprachpaar und UI-Filter.',
   cookieCatAnalyticsTitle: 'Optionale Produkt-Telemetrie',
-  cookieCatAnalyticsDesc: 'LEXORIFT verwendet aktuell keine Werbe- oder Analyse-Cookies. Dieser Schalter ist für spätere freiwillige Qualitätsdiagnosen reserviert.',
+  cookieCatAnalyticsDesc: 'Google Tag Manager (Consent Mode v2): standardmäßig abgelehnt (denied), keine Werbe-Cookies. Aktiviert anonyme Lernanalyse nur mit deiner Einwilligung.',
   cookieBtnSavePrefs: '💾 Einstellungen speichern',
 
   // Freiwillige Google (Gmail) Anmeldung

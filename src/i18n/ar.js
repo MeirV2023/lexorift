@@ -420,7 +420,7 @@ export const AR_TEXT = {
   cookieCatFuncTitle: 'التفضيلات الوظيفية',
   cookieCatFuncDesc: 'يحفظ صوت Gemini TTS المختار وإظهار لوحة المفاتيح ولغة التعلم وعوامل التصفية.',
   cookieCatAnalyticsTitle: 'قياس الجودة الاختياري',
-  cookieCatAnalyticsDesc: 'لا تستخدم LEXORIFT حالياً ملفات تعريف ارتباط إعلانية أو تحليلية خارجية. محجوز لتشخيصات الجودة الاختيارية بموافقتك فقط.',
+  cookieCatAnalyticsDesc: 'Google Tag Manager (Consent Mode v2): معطّل افتراضياً بدون ملفات تعريف إعلانية. يفعّل تحليلات الدروس المجهولة بموافقتك الصريحة فقط.',
   cookieBtnSavePrefs: '💾 حفظ الإعدادات',
 
   // تسجيل اختياري عبر Google (Gmail)

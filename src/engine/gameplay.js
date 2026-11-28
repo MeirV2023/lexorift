@@ -1,7 +1,7 @@
 // Боевой цикл 60 FPS, физика раунда, экранная клавиатура и блиц-опрос после урока (SRP)
 import { actions } from '../core/events.js';
 import { saveSettingsPatch } from '../core/storage.js';
-import { allocateEntityId, escapeHtml, shuffleArray } from '../core/utils.js';
+import { allocateEntityId, escapeHtml, pushAnalyticsEvent, shuffleArray } from '../core/utils.js';
 import { KEYBOARD_LAYOUTS, TARGET_LANG_META, getArticleStyle } from '../config/constants.js';
 import { WEAPONS } from '../config/weapons.js';
 import { sound } from '../services/sound-engine.js';
@@ -586,6 +586,13 @@ export function startLevelNow(customWordPool = null, customTitle = '') {
   state.wordQueue = finalPool.slice();
   state.totalWordsInLevel = state.wordQueue.length;
   state.wordsDestroyedInLevel = 0;
+  pushAnalyticsEvent('lexorift_lesson_start', {
+    target_lang: state.targetLang,
+    course_id: course.id || '',
+    lesson_id: lesson.id || '',
+    words_count: state.totalWordsInLevel,
+    is_custom_drill: Boolean(customWordPool)
+  });
   state.activeWords = [];
   state.lockedWordId = null;
   state.lasers = [];
@@ -1034,6 +1041,13 @@ export function completeLevel() {
   updatePilotRankUI();
   renderLevelSidebar();
   refreshOverlayContent();
+  pushAnalyticsEvent('lexorift_lesson_complete', {
+    target_lang: state.targetLang,
+    course_id: state.activeCourseId || '',
+    lesson_id: lesson ? (lesson.id || '') : '',
+    score: state.score,
+    words_total: state.totalWordsInLevel
+  });
   startPostLevelQuiz(state.currentRoundPool);
   centerOverlay.classList.remove('hidden');
 }
