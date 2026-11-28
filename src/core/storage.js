@@ -1,15 +1,15 @@
 // Адаптер локального хранилища (localStorage) и авто-определение локали браузера (SRP)
 
 // --- Сохранение прогресса, выученных слов и слов со звёздочкой (localStorage) ---
-export const STORAGE_KEY = 'zdeutsch_save_v2';
-export const PINNED_STORAGE_KEY = 'zlingo_pinned_words_v1';
-export const FAV_DECKS_KEY = 'zlingo_fav_decks_v1';
-export const LEARNED_STORAGE_KEY = 'zlingo_learned_words_v1';
-export const DAILY_PROGRESS_KEY = 'zlingo_daily_progress_v1';
-export const FSRS_STORAGE_KEY = 'zlingo_fsrs_cards_v1';
-export const COOKIE_CONSENT_KEY = 'zlingo_cookie_consent_v1';
-export const AUTH_PROFILE_KEY = 'zlingo_auth_profile_v1';
-export const KEY_STORAGE_NAME = 'zdeutsch_gemini_api_key';
+export const STORAGE_KEY = 'lexorift_save_v1';
+export const PINNED_STORAGE_KEY = 'lexorift_pinned_words_v1';
+export const FAV_DECKS_KEY = 'lexorift_fav_decks_v1';
+export const LEARNED_STORAGE_KEY = 'lexorift_learned_words_v1';
+export const DAILY_PROGRESS_KEY = 'lexorift_daily_progress_v1';
+export const FSRS_STORAGE_KEY = 'lexorift_fsrs_cards_v1';
+export const COOKIE_CONSENT_KEY = 'lexorift_cookie_consent_v1';
+export const AUTH_PROFILE_KEY = 'lexorift_auth_profile_v1';
+export const KEY_STORAGE_NAME = 'lexorift_gemini_api_key';
 
 export function getLocalIsoDateString(dateObj = new Date()) {
   const y = dateObj.getFullYear();
@@ -76,8 +76,8 @@ export function detectDefaultTargetLanguage() {
   return 'de';
 }
 
-export const ADMIN_CATALOG_LS_KEY = 'zlingo_admin_catalog_v1';
-export const ADMIN_GH_TOKEN_LS_KEY = 'zlingo_admin_gh_token';
-export const ADMIN_PASSWORD_LS_KEY = 'zlingo_admin_password';
-export const ADMIN_UNLOCKED_LS_KEY = 'zlingo_admin_unlocked_v1';
-export const RECENT_DECKS_LS_KEY = 'zlingo_recent_decks_v1';
+export const ADMIN_CATALOG_LS_KEY = 'lexorift_admin_catalog_v1';
+export const ADMIN_GH_TOKEN_LS_KEY = 'lexorift_admin_gh_token';
+export const ADMIN_PASSWORD_LS_KEY = 'lexorift_admin_password';
+export const ADMIN_UNLOCKED_LS_KEY = 'lexorift_admin_unlocked_v1';
+export const RECENT_DECKS_LS_KEY = 'lexorift_recent_decks_v1';

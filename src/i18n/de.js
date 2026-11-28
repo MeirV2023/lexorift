@@ -1,4 +1,4 @@
-// Lokalisierung der Oberfläche VOCANOVA: Deutsch (DE)
+// Lokalisierung der Oberfläche LEXORIFT: Deutsch (DE)
 export const DE_TEXT = {
   nativeFilterLabel: 'Oberfläche / Übers.:',
   targetFilterLabel: '🎯 Ich lerne:',
@@ -47,7 +47,7 @@ export const DE_TEXT = {
   drillPinnedBtn: (n) => `⭐ Angepinnte üben (${n})`,
   pinnedRoundTitle: '⭐ Training angepinnter Wörter',
 
-  // VOCANOVA 2.0: Startseite & Space Language Academy
+  // LEXORIFT: Startseite & Space Language Academy
   homeBrandSub: 'Spielen · Lernen · Merken',
   navHome: 'Start',
   navPlay: 'Spielen',
@@ -179,7 +179,7 @@ export const DE_TEXT = {
   openLeaderFromStats: 'Wochen-Rangliste & Erfolge',
   settingSpeed: 'Fallgeschwindigkeit der Wörter:',
   settingArticle: 'Artikel mit Wort tippen (der/die/el):',
-  settingDesktopKbd: 'Bildschirmtastatur ZType am Desktop:',
+  settingDesktopKbd: 'Bildschirmtastatur am Desktop:',
   kbdShown: '⌨️ Sichtbar',
   kbdHidden: '⌨️ Ausgeblendet',
   settingVoiceStudio: 'Gemini 3.8 TTS Sprachstudio:',
@@ -406,19 +406,19 @@ export const DE_TEXT = {
   footerCookieSettings: 'Cookie-Einstellungen',
   footerFsrsAbout: 'FSRS-5 Algorithmus',
   cookieBannerTitle: '🍪 Datenspeicherung & Cookies (EU / DSGVO)',
-  cookieBannerText: 'VOCANOVA speichert Lernfortschritt, FSRS-5-Gedächtniskurve und Anki-Decks lokal im Browser – ohne Werbe-Tracker. Audio/Übersetzung sendet bei Bedarf nur den jeweiligen Worttext.',
+  cookieBannerText: 'LEXORIFT speichert Lernfortschritt, FSRS-5-Gedächtniskurve und Anki-Decks lokal im Browser – ohne Werbe-Tracker. Audio/Übersetzung sendet bei Bedarf nur den jeweiligen Worttext.',
   cookieBtnEssential: 'Nur Notwendige',
   cookieBtnAcceptAll: 'Alle akzeptieren',
   cookieBtnCustomize: 'Anpassen',
   cookiePrefsTitle: '🛡️ Datenschutz- & Cookie-Einstellungen',
   cookiePrefsIntro: 'Verwalte die Speicher-Kategorien (localStorage / IndexedDB). Notwendige Daten sichern Spielfortschritt, FSRS-5 und Anki-Decks.',
   cookieCatEssentialTitle: 'Unbedingt erforderlich (Immer aktiv)',
-  cookieCatEssentialDesc: 'Lektionsfortschritt, Highscore, FSRS-5-Speicher (zlingo_fsrs_cards_v1), IndexedDB Anki-Decks und diese Einwilligung.',
+  cookieCatEssentialDesc: 'Lektionsfortschritt, Highscore, FSRS-5-Speicher (lexorift_fsrs_cards_v1), IndexedDB Anki-Decks und diese Einwilligung.',
   cookieCatAlwaysOn: 'Immer aktiv',
   cookieCatFuncTitle: 'Funktionale Präferenzen',
-  cookieCatFuncDesc: 'Speichert gewählte Gemini-TTS-Stimme, ZType-Tastatur, Sprachpaar und UI-Filter.',
+  cookieCatFuncDesc: 'Speichert gewählte Gemini-TTS-Stimme, Bildschirmtastatur, Sprachpaar und UI-Filter.',
   cookieCatAnalyticsTitle: 'Optionale Produkt-Telemetrie',
-  cookieCatAnalyticsDesc: 'VOCANOVA verwendet aktuell keine Werbe- oder Analyse-Cookies. Dieser Schalter ist für spätere freiwillige Qualitätsdiagnosen reserviert.',
+  cookieCatAnalyticsDesc: 'LEXORIFT verwendet aktuell keine Werbe- oder Analyse-Cookies. Dieser Schalter ist für spätere freiwillige Qualitätsdiagnosen reserviert.',
   cookieBtnSavePrefs: '💾 Einstellungen speichern',
 
   // Freiwillige Google (Gmail) Anmeldung

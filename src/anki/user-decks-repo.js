@@ -1,8 +1,8 @@
 // Репозиторий личных курсов игрока (IndexedDB + резервная копия в localStorage)
 
-const IDB_NAME = 'zlingo_user_courses_v1';
+const IDB_NAME = 'lexorift_user_courses_v1';
 const IDB_STORE = 'courses';
-const LS_FALLBACK_KEY = 'zlingo_user_courses_backup_v1';
+const LS_FALLBACK_KEY = 'lexorift_user_courses_backup_v1';
 
 
 // --- Сохранение и загрузка личных курсов в IndexedDB + localStorage ---

@@ -1,5 +1,5 @@
 // ============================================================================
-// Z-LINGO · Composition Root (Точка входа приложения — SOLID / DIP)
+// LEXORIFT · Composition Root (Точка входа приложения — SOLID / DIP)
 // Связывает шину событий EventBus, доменные сервисы, игровой движок и UI-контроллеры.
 // ============================================================================
 
@@ -25,7 +25,7 @@ import {
   seedTitleDemoWords
 } from './engine/promo-autopilot.js';
 import {
-  renderZtypeKeyboard,
+  renderTouchKeyboard,
   selectCourseLesson,
   refreshOverlayContent,
   showLevelIntroOverlay,
@@ -228,7 +228,7 @@ async function initGame() {
   }
   await fetchAndMergeCloudAdminCatalog();
   ensureValidCourseSelection();
-  renderZtypeKeyboard();
+  renderTouchKeyboard();
   setTargetLanguage(state.targetLang);
   setNativeLanguage(state.nativeLang);
 

@@ -104,7 +104,7 @@ export function loadGoogleIdentityScript() {
   if (_gsiScriptPromise) return _gsiScriptPromise;
 
   _gsiScriptPromise = new Promise((resolve) => {
-    const existing = document.querySelector('script[data-vocanova-gsi="1"]');
+    const existing = document.querySelector('script[data-lexorift-gsi="1"]');
     if (existing) {
       existing.addEventListener('load', () => resolve(Boolean(window.google && window.google.accounts)));
       existing.addEventListener('error', () => resolve(false));
@@ -114,7 +114,7 @@ export function loadGoogleIdentityScript() {
     script.src = 'https://accounts.google.com/gsi/client';
     script.async = true;
     script.defer = true;
-    script.dataset.vocanovaGsi = '1';
+    script.dataset.lexoriftGsi = '1';
     script.onload = () => resolve(Boolean(window.google && window.google.accounts));
     script.onerror = () => resolve(false);
     document.head.appendChild(script);
@@ -134,7 +134,7 @@ export async function mountGoogleSignInButton(containerEl, { getMarketingOptIn, 
   }
 
   try {
-    if (_gisInitializedClientId !== cfg.googleClientId || !window._vocanovaGsiCallbackSet) {
+    if (_gisInitializedClientId !== cfg.googleClientId || !window._lexoriftGsiCallbackSet) {
       window.google.accounts.id.initialize({
         client_id: cfg.googleClientId,
         callback: async (response) => {
@@ -153,7 +153,7 @@ export async function mountGoogleSignInButton(containerEl, { getMarketingOptIn, 
         auto_select: false
       });
       _gisInitializedClientId = cfg.googleClientId;
-      window._vocanovaGsiCallbackSet = true;
+      window._lexoriftGsiCallbackSet = true;
     }
 
     containerEl.innerHTML = '';
@@ -332,7 +332,7 @@ export function exportUserDataJson() {
   const snapshot = buildLocalCloudSnapshot();
   const exportPayload = {
     exportedAt: new Date().toISOString(),
-    app: 'VOCANOVA',
+    app: 'LEXORIFT',
     authProfile: state.authUser || null,
     cookieConsent: loadJsonStorage(COOKIE_CONSENT_KEY, null),
     ...snapshot
@@ -341,7 +341,7 @@ export function exportUserDataJson() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `vocanova-backup-${getLocalIsoDateString()}.json`;
+  a.download = `lexorift-backup-${getLocalIsoDateString()}.json`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

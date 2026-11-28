@@ -133,7 +133,7 @@ export const TARGET_LANG_META = {
   de: {
     flag: '🇩🇪',
     code: 'DE',
-    heroBrand: '🚀 Z-DEUTSCH',
+    heroBrand: '🚀 LEXORIFT · DE',
     sampleWord: 'der Start',
     speechStyle: 'clear, natural Standard German pronunciation, crisp diction, warm studio voice',
     bcp47: 'de-DE',
@@ -147,7 +147,7 @@ export const TARGET_LANG_META = {
   en: {
     flag: '🇬🇧',
     code: 'EN',
-    heroBrand: '🚀 Z-ENGLISH',
+    heroBrand: '🚀 LEXORIFT · EN',
     sampleWord: 'opportunity',
     speechStyle: 'clear, natural English pronunciation, crisp diction, warm studio voice',
     bcp47: 'en-US',
@@ -161,7 +161,7 @@ export const TARGET_LANG_META = {
   es: {
     flag: '🇪🇸',
     code: 'ES',
-    heroBrand: '🚀 Z-ESPAÑOL',
+    heroBrand: '🚀 LEXORIFT · ES',
     sampleWord: 'la oportunidad',
     speechStyle: 'clear, natural Spanish pronunciation, crisp diction, warm studio voice',
     bcp47: 'es-ES',
@@ -175,7 +175,7 @@ export const TARGET_LANG_META = {
   ru: {
     flag: '🇷🇺',
     code: 'RU',
-    heroBrand: '🚀 Z-RUSSIAN',
+    heroBrand: '🚀 LEXORIFT · RU',
     sampleWord: 'ответственность',
     speechStyle: 'clear, natural Standard Russian pronunciation, crisp diction, warm studio voice',
     bcp47: 'ru-RU',
@@ -189,7 +189,7 @@ export const TARGET_LANG_META = {
   uk: {
     flag: '🇺🇦',
     code: 'UK',
-    heroBrand: '🚀 Z-UKRAINIAN',
+    heroBrand: '🚀 LEXORIFT · UK',
     sampleWord: 'можливість',
     speechStyle: 'clear, natural Standard Ukrainian pronunciation, crisp diction, warm studio voice',
     bcp47: 'uk-UA',
@@ -203,7 +203,7 @@ export const TARGET_LANG_META = {
   tr: {
     flag: '🇹🇷',
     code: 'TR',
-    heroBrand: '🚀 Z-TÜRKÇE',
+    heroBrand: '🚀 LEXORIFT · TR',
     sampleWord: 'başlangıç',
     speechStyle: 'clear, natural Standard Turkish pronunciation, crisp diction, warm studio voice',
     bcp47: 'tr-TR',
@@ -217,7 +217,7 @@ export const TARGET_LANG_META = {
   he: {
     flag: '🇮🇱',
     code: 'HE',
-    heroBrand: '🚀 Z-HEBREW',
+    heroBrand: '🚀 LEXORIFT · HE',
     sampleWord: 'התחלה',
     speechStyle: 'clear, natural Modern Israeli Hebrew pronunciation, crisp diction, warm studio voice',
     bcp47: 'he-IL',
@@ -231,7 +231,7 @@ export const TARGET_LANG_META = {
   ar: {
     flag: '🇸🇦',
     code: 'AR',
-    heroBrand: '🚀 Z-ARABIC',
+    heroBrand: '🚀 LEXORIFT · AR',
     sampleWord: 'البداية',
     speechStyle: 'clear, natural Modern Standard Arabic pronunciation, crisp diction, warm studio voice',
     bcp47: 'ar-SA',

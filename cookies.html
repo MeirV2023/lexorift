@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VOCANOVA — Cookie &amp; Local Storage Policy (EU ePrivacy / TDDDG)</title>
+  <title>LEXORIFT — Cookie &amp; Local Storage Policy (EU ePrivacy / TDDDG)</title>
   <link rel="icon" type="image/svg+xml" href="image/favicon.svg" />
   <style>
     :root {
@@ -72,7 +72,7 @@
 <body>
   <div class="wrap">
     <nav class="topbar">
-      <a class="back-link" href="index.html" id="backLink">← Вернуться в VOCANOVA</a>
+      <a class="back-link" href="index.html" id="backLink">← Вернуться в LEXORIFT</a>
       <div class="nav-links">
         <a href="privacy.html" id="navPrivacy">Конфиденциальность</a>
         <a href="cookies.html" class="active" id="navCookies">Cookies</a>
@@ -90,24 +90,24 @@
 
   <script>
     const ROWS = [
-      { key: 'zdeutsch_save_v2', cat: { ru: 'Необходимое', en: 'Essential', de: 'Notwendig' }, desc: { ru: 'Языки интерфейса/обучения, активный курс, скорость, оружие и рекорд', en: 'Language pair, active course/lesson, speed, weapon & high score', de: 'Sprachpaar, aktiver Kurs, Geschwindigkeit, Waffe & Highscore' }, exp: 'Persistent' },
-      { key: 'zlingo_fsrs_cards_v1', cat: { ru: 'Необходимое', en: 'Essential', de: 'Notwendig' }, desc: { ru: 'Кривая памяти FSRS-5 по каждому слову (D, S, повторы, дата следующего показа)', en: 'Per-word FSRS-5 memory curve (D, S, reps & next review date)', de: 'FSRS-5-Gedächtniskurve je Wort (D, S, Wiederholungen & Fälligkeit)' }, exp: 'Persistent' },
-      { key: 'zlingo_learned_words_v1', cat: { ru: 'Необходимое', en: 'Essential', de: 'Notwendig' }, desc: { ru: 'Список выученных слов для прогресса курсов и разблокировки оружия', en: 'Learned vocabulary IDs used for progress & arsenal unlocks', de: 'Gelernte Wörter für Kursfortschritt & Waffenfreischaltung' }, exp: 'Persistent' },
-      { key: 'zlingo_pinned_words_v1 / fav / daily / recent', cat: { ru: 'Необходимое', en: 'Essential', de: 'Notwendig' }, desc: { ru: 'Закладки ⭐, избранные колоды, дневная цель, серия дней и история колод', en: '⭐ Bookmarks, favorite decks, daily goal, streak & recent decks', de: '⭐ Lesezeichen, Favoriten-Decks, Tagesziel, Streak & Verlauf' }, exp: 'Persistent' },
-      { key: 'zlingo_cookie_consent_v1', cat: { ru: 'Необходимое', en: 'Essential', de: 'Notwendig' }, desc: { ru: 'Запоминает ваш выбор в баннере согласия cookies и не показывает его повторно', en: 'Stores your consent choice so the banner stays dismissed', de: 'Speichert deine Auswahl im Datenschutzbanner' }, exp: 'Persistent' },
-      { key: 'IndexedDB (zlingo_anki_db)', cat: { ru: 'Необходимое', en: 'Essential', de: 'Notwendig' }, desc: { ru: 'Локально загруженные колоды Anki (.apkg / .colpkg / .tsv)', en: 'Locally imported Anki decks (.apkg / .colpkg / .tsv)', de: 'Lokal importierte Anki-Decks (.apkg / .colpkg / .tsv)' }, exp: 'Persistent' },
-      { key: 'zdeutsch_gemini_api_key', cat: { ru: 'Функциональное', en: 'Functional', de: 'Funktional' }, desc: { ru: 'Опциональный личный ключ Gemini TTS API (если добавлен вами вручную)', en: 'Optional user-supplied Gemini API key for TTS audio', de: 'Optionaler eigener Gemini-API-Key für TTS (falls eingetragen)' }, exp: 'User-controlled' },
-      { key: 'zlingo_auth_profile_v1 + vocanova_session (HttpOnly Cookie)', cat: { ru: 'Необходимое (при входе)', en: 'Essential (if signed in)', de: 'Notwendig (bei Login)' }, desc: { ru: 'Только при добровольном входе через Google: сессионная cookie авторизации и имя/аватар для синхронизации облака', en: 'Set only upon voluntary Google Sign-In: HttpOnly session token and cached profile for cloud sync', de: 'Nur nach freiwilligem Google-Login: HttpOnly-Session-Cookie und Profil für Cloud-Sync' }, exp: '30 days / Logout' }
+      { key: 'lexorift_save_v1', cat: { ru: 'Необходимое', en: 'Essential', de: 'Notwendig' }, desc: { ru: 'Языки интерфейса/обучения, активный курс, скорость, оружие и рекорд', en: 'Language pair, active course/lesson, speed, weapon & high score', de: 'Sprachpaar, aktiver Kurs, Geschwindigkeit, Waffe & Highscore' }, exp: 'Persistent' },
+      { key: 'lexorift_fsrs_cards_v1', cat: { ru: 'Необходимое', en: 'Essential', de: 'Notwendig' }, desc: { ru: 'Кривая памяти FSRS-5 по каждому слову (D, S, повторы, дата следующего показа)', en: 'Per-word FSRS-5 memory curve (D, S, reps & next review date)', de: 'FSRS-5-Gedächtniskurve je Wort (D, S, Wiederholungen & Fälligkeit)' }, exp: 'Persistent' },
+      { key: 'lexorift_learned_words_v1', cat: { ru: 'Необходимое', en: 'Essential', de: 'Notwendig' }, desc: { ru: 'Список выученных слов для прогресса курсов и разблокировки оружия', en: 'Learned vocabulary IDs used for progress & arsenal unlocks', de: 'Gelernte Wörter für Kursfortschritt & Waffenfreischaltung' }, exp: 'Persistent' },
+      { key: 'lexorift_pinned_words_v1 / fav / daily / recent', cat: { ru: 'Необходимое', en: 'Essential', de: 'Notwendig' }, desc: { ru: 'Закладки ⭐, избранные колоды, дневная цель, серия дней и история колод', en: '⭐ Bookmarks, favorite decks, daily goal, streak & recent decks', de: '⭐ Lesezeichen, Favoriten-Decks, Tagesziel, Streak & Verlauf' }, exp: 'Persistent' },
+      { key: 'lexorift_cookie_consent_v1', cat: { ru: 'Необходимое', en: 'Essential', de: 'Notwendig' }, desc: { ru: 'Запоминает ваш выбор в баннере согласия cookies и не показывает его повторно', en: 'Stores your consent choice so the banner stays dismissed', de: 'Speichert deine Auswahl im Datenschutzbanner' }, exp: 'Persistent' },
+      { key: 'IndexedDB (lexorift_user_courses_v1)', cat: { ru: 'Необходимое', en: 'Essential', de: 'Notwendig' }, desc: { ru: 'Локально загруженные колоды Anki (.apkg / .colpkg / .tsv)', en: 'Locally imported Anki decks (.apkg / .colpkg / .tsv)', de: 'Lokal importierte Anki-Decks (.apkg / .colpkg / .tsv)' }, exp: 'Persistent' },
+      { key: 'lexorift_gemini_api_key', cat: { ru: 'Функциональное', en: 'Functional', de: 'Funktional' }, desc: { ru: 'Опциональный личный ключ Gemini TTS API (если добавлен вами вручную)', en: 'Optional user-supplied Gemini API key for TTS audio', de: 'Optionaler eigener Gemini-API-Key für TTS (falls eingetragen)' }, exp: 'User-controlled' },
+      { key: 'lexorift_auth_profile_v1 + lexorift_session (HttpOnly Cookie)', cat: { ru: 'Необходимое (при входе)', en: 'Essential (if signed in)', de: 'Notwendig (bei Login)' }, desc: { ru: 'Только при добровольном входе через Google: сессионная cookie авторизации и имя/аватар для синхронизации облака', en: 'Set only upon voluntary Google Sign-In: HttpOnly session token and cached profile for cloud sync', de: 'Nur nach freiwilligem Google-Login: HttpOnly-Session-Cookie und Profil für Cloud-Sync' }, exp: '30 days / Logout' }
     ];
 
     const DOCS = {
       ru: {
-        title: 'VOCANOVA — Политика Cookies и локального хранилища',
-        back: '← Вернуться в VOCANOVA',
+        title: 'LEXORIFT — Политика Cookies и локального хранилища',
+        back: '← Вернуться в LEXORIFT',
         nav: ['Конфиденциальность', 'Cookies', 'Условия и Impressum'],
         badge: 'EU ePRIVACY · § 25 TDDDG',
         h1: 'Политика Cookies и браузерного хранилища',
-        intro: 'Согласно Директиве ЕС ePrivacy (ст. 5(3)) и § 25 TDDDG мы открыто раскрываем все технологии хранения данных на вашем устройстве. VOCANOVA НЕ устанавливает рекламные или отслеживающие сторонние cookies — вместо серверной слежки игра использует локальное хранилище браузера (localStorage и IndexedDB).',
+        intro: 'Согласно Директиве ЕС ePrivacy (ст. 5(3)) и § 25 TDDDG мы открыто раскрываем все технологии хранения данных на вашем устройстве. LEXORIFT НЕ устанавливает рекламные или отслеживающие сторонние cookies — вместо серверной слежки игра использует локальное хранилище браузера (localStorage и IndexedDB).',
         tableTitle: 'Полный реестр ключей хранения',
         cols: ['Ключ / Хранилище', 'Категория', 'Назначение', 'Срок'],
         noTrackTitle: 'Рекламные и аналитические cookies: 0',
@@ -117,27 +117,27 @@
         resetDone: '✓ Согласие сброшено — при переходе на главную баннер появится снова.'
       },
       en: {
-        title: 'VOCANOVA — Cookie & Browser Storage Policy',
-        back: '← Back to VOCANOVA',
+        title: 'LEXORIFT — Cookie & Browser Storage Policy',
+        back: '← Back to LEXORIFT',
         nav: ['Privacy Policy', 'Cookie Policy', 'Terms & Impressum'],
         badge: 'EU ePRIVACY · § 25 TDDDG',
         h1: 'Cookie & Local Storage Policy',
-        intro: 'Under EU ePrivacy Directive Art. 5(3) and German § 25 TDDDG, websites must disclose device storage access. VOCANOVA sets ZERO third-party advertising or cross-site tracking cookies and relies strictly on browser localStorage and IndexedDB so your learning stays on your device.',
+        intro: 'Under EU ePrivacy Directive Art. 5(3) and German § 25 TDDDG, websites must disclose device storage access. LEXORIFT sets ZERO third-party advertising or cross-site tracking cookies and relies strictly on browser localStorage and IndexedDB so your learning stays on your device.',
         tableTitle: 'Inventory of Client-Side Storage Keys',
         cols: ['Key / Store', 'Category', 'Purpose', 'Retention'],
         noTrackTitle: 'Advertising & Tracking Cookies: None',
-        noTrackText: 'No third-party ad networks, analytics pixels, or behavioral profiling scripts run on VOCANOVA. Essential storage keys are strictly required to deliver the requested learning game, FSRS-5 scheduling, and offline Anki deck storage.',
+        noTrackText: 'No third-party ad networks, analytics pixels, or behavioral profiling scripts run on LEXORIFT. Essential storage keys are strictly required to deliver the requested learning game, FSRS-5 scheduling, and offline Anki deck storage.',
         manageTitle: 'Reset Your Consent Choice',
         resetBtn: '🔄 Reset Cookie Consent Choice',
         resetDone: '✓ Consent cleared — the banner will prompt again on the main page.'
       },
       de: {
-        title: 'VOCANOVA — Cookie- & Browser-Speicher-Richtlinie',
-        back: '← Zurück zu VOCANOVA',
+        title: 'LEXORIFT — Cookie- & Browser-Speicher-Richtlinie',
+        back: '← Zurück zu LEXORIFT',
         nav: ['Datenschutz', 'Cookies', 'Nutzung & Impressum'],
         badge: 'EU ePRIVACY · § 25 TDDDG',
         h1: 'Cookie- & Local-Storage-Richtlinie',
-        intro: 'Gemäß § 25 TDDDG und Art. 5 Abs. 3 ePrivacy-Richtlinie informieren wir transparent über sämtliche Speicherzugriffe auf deinem Endgerät. VOCANOVA setzt KEINE Werbe- oder Tracking-Cookies von Drittanbietern ein, sondern speichert Lernstände lokal via localStorage und IndexedDB.',
+        intro: 'Gemäß § 25 TDDDG und Art. 5 Abs. 3 ePrivacy-Richtlinie informieren wir transparent über sämtliche Speicherzugriffe auf deinem Endgerät. LEXORIFT setzt KEINE Werbe- oder Tracking-Cookies von Drittanbietern ein, sondern speichert Lernstände lokal via localStorage und IndexedDB.',
         tableTitle: 'Übersicht aller Speicher-Schlüssel',
         cols: ['Schlüssel / Speicher', 'Kategorie', 'Zweck', 'Dauer'],
         noTrackTitle: 'Werbe- & Analyse-Cookies: Keine (0)',
@@ -150,7 +150,7 @@
 
     function detectLang() {
       try {
-        const saved = JSON.parse(localStorage.getItem('zdeutsch_save_v2') || '{}');
+        const saved = JSON.parse(localStorage.getItem('lexorift_save_v1') || '{}');
         if (saved.nativeLang && DOCS[saved.nativeLang]) return saved.nativeLang;
       } catch (_) {}
       const nav = (navigator.language || 'en').slice(0, 2).toLowerCase();
@@ -203,7 +203,7 @@
       `;
 
       document.getElementById('btnResetConsent').addEventListener('click', () => {
-        try { localStorage.removeItem('zlingo_cookie_consent_v1'); } catch (_) {}
+        try { localStorage.removeItem('lexorift_cookie_consent_v1'); } catch (_) {}
         document.getElementById('resetMsg').hidden = false;
       });
     }

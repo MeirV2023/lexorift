@@ -1,4 +1,4 @@
-// Централизованный реестр DOM-элементов интерфейса Z-LINGO (ISP)
+// Централизованный реестр DOM-элементов интерфейса LEXORIFT (ISP)
 
 export const canvas = document.getElementById('gameCanvas');
 export const ctx = canvas.getContext('2d');
@@ -77,9 +77,9 @@ export const btnHudHome = document.getElementById('btnHudHome');
 export const btnQuickLevels = document.getElementById('btnQuickLevels');
 export const btnClearFeed = document.getElementById('btnClearFeed');
 
-// Экранная клавиатура ZType
-export const ztypeKeyboard = document.getElementById('ztypeKeyboard');
-export const ztypeKeysContainer = document.getElementById('ztypeKeysContainer');
+// Экранная клавиатура LEXORIFT
+export const riftKeyboard = document.getElementById('riftKeyboard');
+export const riftKeysContainer = document.getElementById('riftKeysContainer');
 export const kbdProgressFill = document.getElementById('kbdProgressFill');
 export const levelListContainer = document.getElementById('levelListContainer');
 export const overlayLevelChips = document.getElementById('overlayLevelChips');
@@ -210,7 +210,7 @@ export const btnDictOnlyPinned = document.getElementById('btnDictOnlyPinned');
 export const labelDictPinnedFilter = document.getElementById('labelDictPinnedFilter');
 export const dictFullList = document.getElementById('dictFullList');
 
-// --- Z-LINGO 2.0: DOM-элементы Главной панели, страницы «Мои колоды» и Космической Академии ---
+// --- LEXORIFT: DOM-элементы Главной панели, страницы «Мои колоды» и Космической Академии ---
 export const homeDashboardView = document.getElementById('homeDashboardView');
 export const decksPageView = document.getElementById('decksPageView');
 export const labelDecksFiltersTitle = document.getElementById('labelDecksFiltersTitle');
@@ -679,8 +679,8 @@ export const dom = {
   btnHudHome,
   btnQuickLevels,
   btnClearFeed,
-  ztypeKeyboard,
-  ztypeKeysContainer,
+  riftKeyboard,
+  riftKeysContainer,
   kbdProgressFill,
   levelListContainer,
   overlayLevelChips,

@@ -1,4 +1,4 @@
-// Localización de interfaz Z-LINGO: Español (ES)
+// Localización de interfaz LEXORIFT: Español (ES)
 export const ES_TEXT = {
   nativeFilterLabel: 'Interfaz / Trad.:',
   targetFilterLabel: '🎯 Estoy aprendiendo:',
@@ -47,7 +47,7 @@ export const ES_TEXT = {
   drillPinnedBtn: (n) => `⭐ Practicar fijadas (${n})`,
   pinnedRoundTitle: '⭐ Práctica de palabras fijadas',
 
-  // Z-LINGO 2.0: Panel principal y Academia Espacial de Idiomas
+  // LEXORIFT: Panel principal y Academia Espacial de Idiomas
   homeBrandSub: 'Juega · Aprende · Recuerda',
   navHome: 'Inicio',
   navPlay: 'Jugar',
@@ -179,7 +179,7 @@ export const ES_TEXT = {
   openLeaderFromStats: 'Clasificación semanal y logros',
   settingSpeed: 'Velocidad de descenso:',
   settingArticle: 'Escribir artículo con la palabra (der/die/el):',
-  settingDesktopKbd: 'Teclado ZType en pantalla (PC):',
+  settingDesktopKbd: 'Teclado en pantalla (PC):',
   kbdShown: '⌨️ Visible',
   kbdHidden: '⌨️ Oculto',
   settingVoiceStudio: 'Estudio de voz Gemini 3.8 TTS:',
@@ -406,19 +406,19 @@ export const ES_TEXT = {
   footerCookieSettings: 'Ajustes de cookies',
   footerFsrsAbout: 'Algoritmo FSRS-5',
   cookieBannerTitle: '🍪 Almacenamiento y Cookies (UE / RGPD)',
-  cookieBannerText: 'VOCANOVA guarda tu progreso, tu curva de memoria FSRS-5 y tus mazos de Anki localmente sin rastreadores publicitarios.',
+  cookieBannerText: 'LEXORIFT guarda tu progreso, tu curva de memoria FSRS-5 y tus mazos de Anki localmente sin rastreadores publicitarios.',
   cookieBtnEssential: 'Solo necesarias',
   cookieBtnAcceptAll: 'Aceptar todo',
   cookieBtnCustomize: 'Configurar',
   cookiePrefsTitle: '🛡️ Preferencias de privacidad y cookies',
   cookiePrefsIntro: 'Gestiona las categorías de almacenamiento local (localStorage / IndexedDB). Las necesarias mantienen el juego, FSRS-5 y tus mazos Anki.',
   cookieCatEssentialTitle: 'Estrictamente necesarias (Siempre activas)',
-  cookieCatEssentialDesc: 'Progreso, puntuación, memoria FSRS-5 (zlingo_fsrs_cards_v1), mazos Anki en IndexedDB y tu registro de consentimiento.',
+  cookieCatEssentialDesc: 'Progreso, puntuación, memoria FSRS-5 (lexorift_fsrs_cards_v1), mazos Anki en IndexedDB y tu registro de consentimiento.',
   cookieCatAlwaysOn: 'Siempre activo',
   cookieCatFuncTitle: 'Preferencias funcionales',
-  cookieCatFuncDesc: 'Guarda la voz de Gemini TTS elegida, visibilidad del teclado ZType y filtros de estudio.',
+  cookieCatFuncDesc: 'Guarda la voz de Gemini TTS elegida, visibilidad del teclado en pantalla y filtros de estudio.',
   cookieCatAnalyticsTitle: 'Telemetría opcional de calidad',
-  cookieCatAnalyticsDesc: 'VOCANOVA no usa cookies publicitarias ni analíticas de terceros. Reservado solo para diagnósticos opcionales con tu permiso.',
+  cookieCatAnalyticsDesc: 'LEXORIFT no usa cookies publicitarias ni analíticas de terceros. Reservado solo para diagnósticos opcionales con tu permiso.',
   cookieBtnSavePrefs: '💾 Guardar preferencias',
 
   // Registro voluntario con Google (Gmail)

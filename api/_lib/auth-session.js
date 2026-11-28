@@ -1,11 +1,11 @@
 /**
- * Shared Signed Session & Supabase REST Utilities for VOCANOVA Auth API (SRP)
+ * Shared Signed Session & Supabase REST Utilities for LEXORIFT Auth API (SRP)
  * Uses built-in Node `crypto` + global `fetch` (zero npm dependencies).
  */
 
 const crypto = require('crypto');
 
-const SESSION_COOKIE_NAME = 'vocanova_session';
+const SESSION_COOKIE_NAME = 'lexorift_session';
 const SESSION_MAX_AGE_SEC = 60 * 60 * 24 * 30; // 30 days
 
 function getGoogleClientId() {

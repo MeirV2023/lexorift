@@ -1,6 +1,6 @@
 /**
  * Vercel Serverless Function: Super-Admin Global Catalog Publisher
- * Commits updated `admin-catalog.json` directly to GitHub (`MeirV2023/z-deutsch-auto`).
+ * Commits updated `admin-catalog.json` directly to GitHub (`MeirV2023/lexorift`).
  */
 
 const {
@@ -10,7 +10,7 @@ const {
   getJsonBody
 } = require('./_lib/http');
 
-const DEFAULT_REPO = 'MeirV2023/z-deutsch-auto';
+const DEFAULT_REPO = 'MeirV2023/lexorift';
 const DEFAULT_BRANCH = 'main';
 const TARGET_FILE_PATH = 'admin-catalog.json';
 
@@ -91,7 +91,7 @@ module.exports = async function handler(req, res) {
     Authorization: `Bearer ${activeGhToken}`,
     Accept: 'application/vnd.github+json',
     'X-GitHub-Api-Version': '2022-11-28',
-    'User-Agent': 'Z-Lingo-SuperAdmin-Publisher',
+    'User-Agent': 'LEXORIFT-SuperAdmin-Publisher',
     'Content-Type': 'application/json'
   };
 

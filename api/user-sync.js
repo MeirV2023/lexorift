@@ -31,7 +31,7 @@ module.exports = async function handler(req, res) {
   const subFilter = `google_sub=eq.${encodeURIComponent(session.sub)}`;
 
   if (req.method === 'DELETE') {
-    const delRes = await supabaseRequest(`vocanova_users?${subFilter}`, { method: 'DELETE' });
+    const delRes = await supabaseRequest(`lexorift_users?${subFilter}`, { method: 'DELETE' });
     clearSessionCookie(req, res);
     if (!delRes.notConfigured && !delRes.ok) {
       return res.status(502).json({ error: 'ACCOUNT_DELETE_FAILED' });
@@ -41,7 +41,7 @@ module.exports = async function handler(req, res) {
 
   if (req.method === 'GET') {
     const getRes = await supabaseRequest(
-      `vocanova_users?${subFilter}&select=email,display_name,avatar_url,marketing_opt_in,fsrs_json,progress_json,anki_decks_json,updated_at`,
+      `lexorift_users?${subFilter}&select=email,display_name,avatar_url,marketing_opt_in,fsrs_json,progress_json,anki_decks_json,updated_at`,
       { method: 'GET' }
     );
     if (getRes.notConfigured) {
@@ -102,7 +102,7 @@ module.exports = async function handler(req, res) {
       patch.anki_decks_json = body.ankiDecks;
     }
 
-    const updRes = await supabaseRequest(`vocanova_users?${subFilter}`, {
+    const updRes = await supabaseRequest(`lexorift_users?${subFilter}`, {
       method: 'PATCH',
       prefer: 'return=representation',
       body: patch

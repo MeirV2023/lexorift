@@ -248,7 +248,7 @@ import {
   launchFsrsReviewDrill,
   refreshOverlayContent,
   renderCurrentQuizQuestion,
-  renderZtypeKeyboard,
+  renderTouchKeyboard,
   selectCourseLesson,
   showLevelIntroOverlay
 } from '../engine/gameplay.js';
@@ -368,7 +368,7 @@ export function setNativeLanguage(langId) {
       btnTargetLangHud.textContent = `${tMeta.flag} ${tMeta.code}`;
     }
     ensureValidCourseSelection();
-    renderZtypeKeyboard();
+    renderTouchKeyboard();
     state.homeLevelFilter = 'all';
     state.demoWords = [];
     state.demoTargetId = null;
@@ -462,7 +462,7 @@ export function setTargetLanguage(targetLangId) {
   }
 
   ensureValidCourseSelection();
-  renderZtypeKeyboard();
+  renderTouchKeyboard();
 
   if (changed) {
     state.homeLevelFilter = 'all';
@@ -530,8 +530,8 @@ export function applyStaticUILocalization() {
     }
   });
 
-  // Z-LINGO / VOCANOVA: Навбар Главной страницы
-  if (arcadeLogoMain) arcadeLogoMain.textContent = 'VOCANOVA';
+  // LEXORIFT: Навбар Главной страницы
+  if (arcadeLogoMain) arcadeLogoMain.textContent = 'LEXORIFT';
   if (homeBrandSub) homeBrandSub.textContent = tr.homeBrandSub;
   if (labelNavHome) labelNavHome.textContent = tr.navHome;
   if (labelNavPlay) labelNavPlay.textContent = tr.navPlay;
@@ -621,7 +621,7 @@ export function applyStaticUILocalization() {
   if (labelTitleDict) labelTitleDict.textContent = tr.titleDictLink(courseWords.length);
   if (labelTitleCustom) labelTitleCustom.textContent = tr.titleCustomLink;
 
-  // Боевой экран Академии Z-LINGO
+  // Боевой экран Академии LEXORIFT
   if (labelAcademySub) labelAcademySub.textContent = tr.academySub;
   const nativeModeObj = state.nativeLangModes.find(m => m.id === state.nativeLang);
   const nativeFlag = (nativeModeObj && nativeModeObj.short.split(' ')[0]) || '';

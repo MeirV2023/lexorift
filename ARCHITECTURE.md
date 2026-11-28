@@ -1,4 +1,4 @@
-# 🏗️ Архитектура проекта Z-LINGO (SOLID & ES Modules)
+# 🏗️ Архитектура проекта LEXORIFT (SOLID & ES Modules)
 
 Проект построен на **нативных ES-модулях браузера (`<script type="module">`)** без тяжёлых сборщиков и внешних зависимостей, что обеспечивает мгновенный деплой на Vercel, параллельную загрузку по HTTP/2 (`modulepreload`) и строгую изоляцию ответственности.
 
@@ -14,9 +14,9 @@
 │   └── verify_project.py       # Статический линкер ESM, проверка DOM ID, CSS, i18n и отсутствия циклов (< 1 сек)
 ├── styles/                     # Модульные таблицы стилей (строгий порядок каскада 01..08)
 │   ├── 01-base.css             # Переменные (:root), шрифты (Orbitron, Exo 2, Rubik, Noto Sans Hebrew), сброс
-│   ├── 02-hud-gameplay.css     # Верхний HUD, боковые панели, клавиатура ZType, оверлеи паузы/победы
+│   ├── 02-hud-gameplay.css     # Верхний HUD, боковые панели, экранная клавиатура, оверлеи паузы/победы
 │   ├── 03-dialogs-catalog.css  # Модальные окна (<dialog>), студия TTS, импорт Anki, бейджи оружия
-│   ├── 04-home-dashboard.css   # Главная панель Z-LINGO 2.0 (Hero, промо-бой, Bento Grid)
+│   ├── 04-home-dashboard.css   # Главная панель LEXORIFT (Hero, промо-бой, Bento Grid)
 │   ├── 05-battle-academy.css   # 3-колоночная боевая арена Space Language Academy (mode-play)
 │   ├── 06-decks-page.css       # Полноэкранная страница «Мои колоды» / «Курсы» (#decksPageView)
 │   ├── 07-admin-studio.css     # Студия Супер-Админа (#adminStudioView)
@@ -28,7 +28,7 @@
 │   │   ├── storage.js          # Безопасный JSON-адаптер localStorage и авто-определение локали
 │   │   └── utils.js            # Чистые утилиты (escapeHtml, shuffleArray, roundRect, allocateEntityId)
 │   ├── config/                 # Декларативная конфигурация (OCP)
-│   │   ├── constants.js        # Цвета артиклей, языковые метаданные, голоса Gemini, раскладки ZType
+│   │   ├── constants.js        # Цвета артиклей, языковые метаданные, голоса Gemini, экранные раскладки
 │   │   └── weapons.js          # Реестр оружия (Плазма, Грави-волна, Рельсотрон, Ракеты, Тесла, Неон-Синт)
 │   ├── i18n/                   # Мультиязычные словари интерфейса (RU / EN / HE)
 │   │   ├── ru.js

@@ -259,7 +259,7 @@ export function resolveLessonBaseWords(course, mod, lesson, lessonIdx) {
 }
 
 export function getCourseVisualTheme(course) {
-  if (!course) return { cls: 'art-auto', emoji: '🚀', tag: 'Z-LINGO' };
+  if (!course) return { cls: 'art-auto', emoji: '🚀', tag: 'LEXORIFT' };
   if (course.source === 'user') {
     return {
       cls: 'art-anki',

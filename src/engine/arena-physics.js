@@ -9,7 +9,7 @@ import {
   titleBottomDock,
   titleHeaderCard,
   titleSpaceWindow,
-  ztypeKeyboard
+  riftKeyboard
 } from '../ui/dom.js';
 
 export function getPlayBounds() {
@@ -53,7 +53,7 @@ export function getPlayBounds() {
     };
   }
 
-  const kbdRect = ztypeKeyboard ? ztypeKeyboard.getBoundingClientRect() : { height: 0, top: canvas.height };
+  const kbdRect = riftKeyboard ? riftKeyboard.getBoundingClientRect() : { height: 0, top: canvas.height };
   const kbdVisible = kbdRect.height > 20;
 
   if (battleArenaFrame) {

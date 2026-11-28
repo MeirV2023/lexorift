@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Add expressive Russian gamer narration + dramatic Cold-Open to VOCANOVA Shorts.
+Add expressive Russian gamer narration + dramatic Cold-Open to LEXORIFT Shorts.
 
 Reads the clean 1080x1920 60fps master videos (videos/short*_clean.mp4),
 prepends a dynamic slow-expression Cold-Open ("Я учу немецкий... ИГРАЯ" ->
@@ -763,7 +763,7 @@ async def main_async(voice: str, only: str, with_overlays: bool):
                 },
                 {
                     "kind": "cta",
-                    "brand": "VOCANOVA",
+                    "brand": "LEXORIFT",
                     "text": "Учи языки, играя в космосе · Бесплатно в браузере",
                     "y_top": 960,
                 },
@@ -876,7 +876,7 @@ async def main_async(voice: str, only: str, with_overlays: bool):
                 },
                 {
                     "kind": "cta",
-                    "brand": "VOCANOVA",
+                    "brand": "LEXORIFT",
                     "text": "DE · EN · ES · 8 языков · Играй в браузере",
                     "y_top": 960,
                 },
@@ -903,7 +903,7 @@ async def main_async(voice: str, only: str, with_overlays: bool):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Add Russian gamer narration + Cold-Open to VOCANOVA Shorts")
+    parser = argparse.ArgumentParser(description="Add Russian gamer narration + Cold-Open to LEXORIFT Shorts")
     parser.add_argument("--voice", default=DEFAULT_VOICE, help="edge-tts neural voice name")
     parser.add_argument("--only", choices=("all", "short1", "short2"), default="all")
     parser.add_argument("--no-overlays", action="store_true", help="Skip graphic overlays and progress bar")

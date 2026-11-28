@@ -1,4 +1,4 @@
-// Локализация интерфейса Z-LINGO: Русский (RU)
+// Локализация интерфейса LEXORIFT: Русский (RU)
 export const RU_TEXT = {
   nativeFilterLabel: 'Перевод:',
   targetFilterLabel: '🎯 Я учу:',
@@ -47,7 +47,7 @@ export const RU_TEXT = {
   drillPinnedBtn: (n) => `⭐ Повторить отмеченные (${n})`,
   pinnedRoundTitle: '⭐ Тренировка отмеченных слов',
 
-  // Z-LINGO 2.0: Главная панель и Космическая Академия
+  // LEXORIFT: Главная панель и Космическая Академия
   homeBrandSub: 'Играй · Учись · Запоминай',
   navHome: 'Главная',
   navPlay: 'Играть',
@@ -207,7 +207,7 @@ export const RU_TEXT = {
   openLeaderFromStats: 'Рейтинг недели и достижения',
   settingSpeed: 'Скорость падения слов:',
   settingArticle: 'Ввод артикля вместе со словом:',
-  settingDesktopKbd: 'Экранная клавиатура ZType на ПК:',
+  settingDesktopKbd: 'Экранная клавиатура на ПК:',
   kbdShown: '⌨️ Показана',
   kbdHidden: '⌨️ Скрыта',
   settingVoiceStudio: 'Студия озвучки Gemini 3.8 TTS:',
@@ -444,19 +444,19 @@ export const RU_TEXT = {
   footerCookieSettings: 'Настроить cookies',
   footerFsrsAbout: 'Алгоритм FSRS-5',
   cookieBannerTitle: '🍪 Хранение данных и Cookies (ЕС / GDPR)',
-  cookieBannerText: 'VOCANOVA хранит ваш прогресс, кривую памяти FSRS-5 и колоды Anki локально в браузере без рекламных трекеров. Нажатие или звук/перевод отправляют только текст слова в TTS/Переводчик.',
+  cookieBannerText: 'LEXORIFT хранит ваш прогресс, кривую памяти FSRS-5 и колоды Anki локально в браузере без рекламных трекеров. Нажатие или звук/перевод отправляют только текст слова в TTS/Переводчик.',
   cookieBtnEssential: 'Только необходимые',
   cookieBtnAcceptAll: 'Принять все',
   cookieBtnCustomize: 'Настроить',
   cookiePrefsTitle: '🛡️ Настройки приватности и Cookies',
   cookiePrefsIntro: 'Управляйте категориями локального хранилища (localStorage / IndexedDB). Необходимое хранилище обеспечивает работу игры и FSRS-памяти.',
   cookieCatEssentialTitle: 'Необходимые (Всегда активны)',
-  cookieCatEssentialDesc: 'Прогресс уроков, рейтинг, статус FSRS-5 (zlingo_fsrs_cards_v1), колоды Anki в IndexedDB и ваш выбор настроек.',
+  cookieCatEssentialDesc: 'Прогресс уроков, рейтинг, статус FSRS-5 (lexorift_fsrs_cards_v1), колоды Anki в IndexedDB и ваш выбор настроек.',
   cookieCatAlwaysOn: 'Всегда вкл.',
   cookieCatFuncTitle: 'Функциональные (Озвучка и интерфейс)',
   cookieCatFuncDesc: 'Сохранение выбранного голоса Gemini TTS, настроек клавиатуры, фильтров и локальных предпочтений.',
   cookieCatAnalyticsTitle: 'Опциональная телеметрия качества',
-  cookieCatAnalyticsDesc: 'На данный момент VOCANOVA не использует стороннюю рекламу или аналитику. Переключатель зарезервирован для будущих улучшений с вашего согласия.',
+  cookieCatAnalyticsDesc: 'На данный момент LEXORIFT не использует стороннюю рекламу или аналитику. Переключатель зарезервирован для будущих улучшений с вашего согласия.',
   cookieBtnSavePrefs: '💾 Сохранить настройки',
 
   // Добровольная регистрация Google (Gmail)

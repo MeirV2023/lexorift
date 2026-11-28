@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Z-LINGO STYLES · 03-dialogs-catalog.css
+   LEXORIFT STYLES · 03-dialogs-catalog.css
    Модальные окна (<dialog>), студия Gemini 3.8 TTS, импорт Anki и арсенал
    ========================================================================== */
 
@@ -270,18 +270,18 @@ code {
     border-radius: 8px;
   }
 
-  .ztype-keyboard-dock {
+  .rift-keyboard-dock {
     left: 0;
     right: 0;
     bottom: 0;
   }
 
-  .ztype-target-strip {
+  .rift-target-strip {
     height: 30px;
     font-size: 0.86rem;
   }
 
-  .zkey {
+  .rkey {
     height: 46px;
     font-size: 1.36rem;
   }
@@ -374,7 +374,7 @@ code {
 }
 
 @media (max-height: 680px) and (max-width: 960px) {
-  .zkey {
+  .rkey {
     height: 40px;
     font-size: 1.24rem;
   }
@@ -1058,7 +1058,7 @@ dialog.modern-dialog.wide-dialog {
     font-size: 0.8rem;
   }
 
-  .ztype-key-row.row-middle.es-row {
+  .rift-key-row.row-middle.es-row {
     padding: 0 1%;
   }
 }

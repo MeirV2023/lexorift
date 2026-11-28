@@ -183,7 +183,7 @@ export const state = {
   userCourses: [],
   adminCatalog: (() => {
     try {
-      const raw = localStorage.getItem('zlingo_admin_catalog_v1');
+      const raw = localStorage.getItem('lexorift_admin_catalog_v1');
       const parsed = raw ? JSON.parse(raw) : null;
       if (parsed && typeof parsed === 'object') {
         return {

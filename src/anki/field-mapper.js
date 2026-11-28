@@ -1,4 +1,4 @@
-// Эвристический маппер шаблонов Anki (Note Models) и нормализатор карточек в формат Z-LINGO
+// Эвристический маппер шаблонов Anki (Note Models) и нормализатор карточек в формат LEXORIFT
 import { cleanAnkiField, detectDeckCefrLevel, prettifyDeckTitle, prettifySubdeckTitle } from './text-utils.js';
 import { ensureSqlJs, ensureFzstd, extractZipEntries, parseSqliteNotesPureJS } from './binary-sqlite.js';
 

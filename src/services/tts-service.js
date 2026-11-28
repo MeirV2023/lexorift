@@ -74,7 +74,7 @@ export class GeminiTTSManager {
 
     this.dbPromise = new Promise((resolve) => {
       try {
-        const req = indexedDB.open('zdeutsch_gemini_tts_v1', 1);
+        const req = indexedDB.open('lexorift_gemini_tts_v1', 1);
         req.onupgradeneeded = () => {
           const db = req.result;
           if (!db.objectStoreNames.contains('wavs')) {

@@ -1,4 +1,4 @@
-// Локализация интерфейса Z-LINGO: עברית (HE, RTL)
+// Локализация интерфейса LEXORIFT: עברית (HE, RTL)
 export const HE_TEXT = {
   nativeFilterLabel: 'תרגום / ממשק:',
   targetFilterLabel: '🎯 אני לומד:',
@@ -47,7 +47,7 @@ export const HE_TEXT = {
   drillPinnedBtn: (n) => `⭐ תרגול מסומנות (${n})`,
   pinnedRoundTitle: '⭐ תרגול מילים מסומנות בכוכב',
 
-  // Z-LINGO 2.0: מסך ראשי והאקדמיה החללית
+  // LEXORIFT: מסך ראשי והאקדמיה החללית
   homeBrandSub: 'שחק · למד · זכור',
   navHome: 'ראשי',
   navPlay: 'שחק',
@@ -179,7 +179,7 @@ export const HE_TEXT = {
   openLeaderFromStats: 'דירוג שבועי והישגים',
   settingSpeed: 'מהירות ירידת המילים:',
   settingArticle: 'הקלדת תווית/יידוע עם המילה:',
-  settingDesktopKbd: 'מקלדת מסך ZType במחשב:',
+  settingDesktopKbd: 'מקלדת מסך במחשב:',
   kbdShown: '⌨️ מוצגת',
   kbdHidden: '⌨️ מוסתרת',
   settingVoiceStudio: 'אולפן קריינות Gemini 3.8 TTS:',
@@ -406,19 +406,19 @@ export const HE_TEXT = {
   footerCookieSettings: 'הגדרות עוגיות',
   footerFsrsAbout: 'אלגוריתם FSRS-5',
   cookieBannerTitle: '🍪 אחסון נתונים ועוגיות (EU / GDPR)',
-  cookieBannerText: 'VOCANOVA שומרת את ההתקדמות, עקומת הזיכרון FSRS-5 וחפיסות Anki מקומית בדפדפן ללא מעקב פרסומי.',
+  cookieBannerText: 'LEXORIFT שומרת את ההתקדמות, עקומת הזיכרון FSRS-5 וחפיסות Anki מקומית בדפדפן ללא מעקב פרסומי.',
   cookieBtnEssential: 'הכרחיות בלבד',
   cookieBtnAcceptAll: 'אשר הכול',
   cookieBtnCustomize: 'התאמה אישית',
   cookiePrefsTitle: '🛡️ העדפות פרטיות ועוגיות',
   cookiePrefsIntro: 'נהלו את קטגוריות האחסון המקומי (localStorage / IndexedDB). אחסון הכרחי מאפשר שמירת משחק, FSRS-5 ו-Anki.',
   cookieCatEssentialTitle: 'הכרחיות (פעילות תמיד)',
-  cookieCatEssentialDesc: 'התקדמות שלבים, שיאים, זיכרון FSRS-5 (zlingo_fsrs_cards_v1), חפיסות Anki ב-IndexedDB והעדפה זו.',
+  cookieCatEssentialDesc: 'התקדמות שלבים, שיאים, זיכרון FSRS-5 (lexorift_fsrs_cards_v1), חפיסות Anki ב-IndexedDB והעדפה זו.',
   cookieCatAlwaysOn: 'פעיל תמיד',
   cookieCatFuncTitle: 'העדפות פונקציונליות',
   cookieCatFuncDesc: 'זוכר את קול Gemini TTS שנבחר, תצוגת המקלדת, שפת הלימוד והמסננים.',
   cookieCatAnalyticsTitle: 'טלמטריית איכות אופציונלית',
-  cookieCatAnalyticsDesc: 'כרגע VOCANOVA אינה משתמשת בעוגיות פרסום או אנליטיקה צד שלישי. שמור לאבחון אופציונלי עתידי בהסכמה בלבד.',
+  cookieCatAnalyticsDesc: 'כרגע LEXORIFT אינה משתמשת בעוגיות פרסום או אנליטיקה צד שלישי. שמור לאבחון אופציונלי עתידי בהסכמה בלבד.',
   cookieBtnSavePrefs: '💾 שמור העדפות',
 
   // הרשמה וולונטרית עם Google (Gmail)

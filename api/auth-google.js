@@ -83,7 +83,7 @@ module.exports = async function handler(req, res) {
 
     // Fetch existing Supabase row to preserve prior opt-in & load cloud snapshot
     const existingRes = await supabaseRequest(
-      `vocanova_users?google_sub=eq.${encodeURIComponent(sub)}&select=marketing_opt_in,marketing_opt_in_at,fsrs_json,progress_json,anki_decks_json,updated_at`,
+      `lexorift_users?google_sub=eq.${encodeURIComponent(sub)}&select=marketing_opt_in,marketing_opt_in_at,fsrs_json,progress_json,anki_decks_json,updated_at`,
       { method: 'GET' }
     );
 
@@ -115,7 +115,7 @@ module.exports = async function handler(req, res) {
     }
 
     const upsertRes = await supabaseRequest(
-      'vocanova_users?on_conflict=google_sub',
+      'lexorift_users?on_conflict=google_sub',
       {
         method: 'POST',
         prefer: 'resolution=merge-duplicates,return=representation',

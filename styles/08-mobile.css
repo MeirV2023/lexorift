@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Z-LINGO STYLES · 08-mobile.css
+   LEXORIFT STYLES · 08-mobile.css
    Мобильный интерфейс (<= 768px), горизонтальные колоды и нижний док
    ========================================================================== */
 
 /* ==========================================================================
-   ЛАКОНИЧНЫЙ МОБИЛЬНЫЙ ИНТЕРФЕЙС Z-LINGO (<= 768px) + ПРОФИЛЬ ПИЛОТА
+   ЛАКОНИЧНЫЙ МОБИЛЬНЫЙ ИНТЕРФЕЙС LEXORIFT (<= 768px) + ПРОФИЛЬ ПИЛОТА
    Десктопный дашборд (> 768px) и динамика холста сохранены на 100%!
    ========================================================================== */
 
@@ -221,7 +221,7 @@
     gap: 12px;
   }
 
-  /* 1. Чистая однострочная верхняя шапка: 🚀 Z-LINGO слева | 🔥 1d + 👤 справа */
+  /* 1. Чистая однострочная верхняя шапка: 🚀 LEXORIFT слева | 🔥 1d + 👤 справа */
   .home-navbar {
     flex-wrap: nowrap;
     padding: 4px 0 6px;
@@ -1837,7 +1837,7 @@
   }
 
   /* Нижний блок: капсула прицела «/// 🎯 Печатайте слово, чтобы стрелять ///» + клавиатура */
-  body.mode-play .ztype-keyboard-dock {
+  body.mode-play .rift-keyboard-dock {
     left: 0;
     right: 0;
     bottom: 0;
@@ -1848,11 +1848,11 @@
     gap: 8px;
   }
 
-  body.mode-play .ztype-kbd-topline {
+  body.mode-play .rift-kbd-topline {
     display: none;
   }
 
-  body.mode-play .ztype-target-strip {
+  body.mode-play .rift-target-strip {
     position: relative;
     height: 36px;
     margin: 0 2px;
@@ -1868,8 +1868,8 @@
     gap: 6px;
   }
 
-  body.mode-play .ztype-target-strip::before,
-  body.mode-play .ztype-target-strip::after {
+  body.mode-play .rift-target-strip::before,
+  body.mode-play .rift-target-strip::after {
     content: "///";
     position: absolute;
     top: 50%;
@@ -1883,11 +1883,11 @@
     pointer-events: none;
   }
 
-  body.mode-play .ztype-target-strip::before {
+  body.mode-play .rift-target-strip::before {
     left: 12px;
   }
 
-  body.mode-play .ztype-target-strip::after {
+  body.mode-play .rift-target-strip::after {
     right: 12px;
   }
 
@@ -1909,37 +1909,37 @@
     filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.55));
   }
 
-  body.mode-play .ztype-keys-container {
+  body.mode-play .rift-keys-container {
     padding: 0 2px;
     gap: 6px;
   }
 
-  body.mode-play .ztype-keys-container.compact-kbd .ztype-key-row {
+  body.mode-play .rift-keys-container.compact-kbd .rift-key-row {
     gap: 2.5px;
   }
 
-  body.mode-play .ztype-keys-container.compact-kbd .zkey {
+  body.mode-play .rift-keys-container.compact-kbd .rkey {
     font-size: 1.05rem;
     height: 43px;
     border-radius: 9px;
   }
 
-  body.mode-play .ztype-keys-container.compact-kbd .zkey .uml-sub {
+  body.mode-play .rift-keys-container.compact-kbd .rkey .uml-sub {
     font-size: 0.62rem;
     top: 1px;
     right: 2px;
   }
 
-  body.mode-play .ztype-key-row {
+  body.mode-play .rift-key-row {
     gap: 5px;
   }
 
-  body.mode-play .ztype-key-row.row-middle,
-  body.mode-play .ztype-key-row.row-bottom {
+  body.mode-play .rift-key-row.row-middle,
+  body.mode-play .rift-key-row.row-bottom {
     padding: 0;
   }
 
-  body.mode-play .zkey {
+  body.mode-play .rkey {
     height: 46px;
     border-radius: 11px;
     background: linear-gradient(180deg, rgba(12, 25, 48, 0.95) 0%, rgba(7, 15, 30, 0.98) 100%);
@@ -1950,14 +1950,14 @@
     font-weight: 800;
   }
 
-  body.mode-play .zkey .uml-sub {
+  body.mode-play .rkey .uml-sub {
     color: #facc15;
     font-size: 0.72rem;
     top: 2px;
     right: 4px;
   }
 
-  body.mode-play .zkey-emp {
+  body.mode-play .rkey-emp {
     border-color: rgba(250, 204, 21, 0.82);
     background: linear-gradient(180deg, rgba(44, 35, 12, 0.94) 0%, rgba(20, 18, 12, 0.98) 100%);
     box-shadow: 0 0 12px rgba(250, 204, 21, 0.22);
@@ -2033,7 +2033,7 @@
 
 /* Компактная подстройка высоты арены на невысоких мобильных экранах (<= 680px по высоте) */
 @media (max-width: 768px) and (max-height: 680px) {
-  body.mode-play .zkey {
+  body.mode-play .rkey {
     height: 40px;
     font-size: 1.18rem;
   }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>VOCANOVA — Космический языковой шутер (DE · EN · ES · RU · UK · TR · HE · AR | Gemini 3.8 TTS | Anki .apkg)</title>
+  <title>LEXORIFT — Космический языковой шутер (DE · EN · ES · RU · UK · TR · HE · AR | Gemini 3.8 TTS | Anki .apkg)</title>
   <link rel="icon" type="image/svg+xml" href="image/favicon.svg" />
   <link rel="icon" type="image/png" sizes="64x64" href="image/favicon-64.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="image/favicon-32.png" />
@@ -15,7 +15,7 @@
     href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800;900&family=Noto+Sans+Arabic:wght@400;500;600;700;800;900&family=Noto+Sans+Hebrew:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800;900&family=Rubik:wght@400;500;600;700;800;900&display=swap"
     rel="stylesheet"
   />
-  <!-- Модульные таблицы стилей Z-LINGO (строгий каскад 01..09, параллельная загрузка по HTTP/2) -->
+  <!-- Модульные таблицы стилей LEXORIFT (строгий каскад 01..09, параллельная загрузка по HTTP/2) -->
   <link rel="stylesheet" href="styles/01-base.css" />
   <link rel="stylesheet" href="styles/02-hud-gameplay.css" />
   <link rel="stylesheet" href="styles/03-dialogs-catalog.css" />
@@ -56,21 +56,21 @@
 </head>
 <body class="mode-title">
   <!-- Живой космический холст (отрисовка звёзд, корабля, выстрелов и слов) -->
-  <canvas id="gameCanvas" aria-label="Игровое поле космического клавиатурного шутера Z-Lingo"></canvas>
+  <canvas id="gameCanvas" aria-label="Игровое поле космического клавиатурного шутера LEXORIFT"></canvas>
 
   <!-- ========================================================================
-       ЭКРАН 1: ГЛАВНАЯ ПАНЕЛЬ Z-LINGO (Дашборд + Живое промо-окно боя справа в Hero)
+       ЭКРАН 1: ГЛАВНАЯ ПАНЕЛЬ LEXORIFT (Дашборд + Живое промо-окно боя справа в Hero)
        ======================================================================== -->
-  <section class="arcade-title-screen" id="arcadeTitleScreen" aria-label="Главная страница Z-Lingo">
+  <section class="arcade-title-screen" id="arcadeTitleScreen" aria-label="Главная страница LEXORIFT">
     <div class="home-shell">
       <!-- 1. Верхняя навигационная панель -->
       <nav class="home-navbar" id="titleHeaderCard" aria-label="Основная навигация">
         <div class="home-brand" id="homeBrandLogo">
           <picture class="brand-logo-picture">
             <source srcset="image/logo-nav.webp" type="image/webp" />
-            <img src="image/logo-nav.png" srcset="image/logo-nav.png 1x, image/polnoe_logo.png 2x" alt="VOCANOVA — Learn Languages. Play the Universe." class="brand-logo-img" />
+            <img src="image/logo-nav.png" srcset="image/logo-nav.png 1x, image/polnoe_logo.png 2x" alt="LEXORIFT — Space Vocabulary Arcade" class="brand-logo-img" />
           </picture>
-          <span class="sr-only" id="arcadeLogoMain">VOCANOVA</span>
+          <span class="sr-only" id="arcadeLogoMain">LEXORIFT</span>
           <span class="sr-only" id="homeBrandSub">Играй · Учись · Запоминай</span>
         </div>
 
@@ -545,7 +545,7 @@
               <div class="donut-ring-wrap">
                 <svg class="donut-svg" viewBox="0 0 88 88" aria-hidden="true">
                   <defs>
-                    <linearGradient id="zlingoRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <linearGradient id="lexoriftRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                       <stop offset="0%" stop-color="#38bdf8" />
                       <stop offset="55%" stop-color="#2dd4bf" />
                       <stop offset="100%" stop-color="#34d399" />
@@ -1245,10 +1245,10 @@
       </div><!-- /#adminStudioView -->
 
       <!-- ПОДЭКРАН Г: СТРАНИЦА «О ПРОЕКТЕ» (С ВКЛАДКАМИ: О ПРОЕКТЕ · КАК ИГРАТЬ · ПЛАНЫ · КОНТАКТЫ) -->
-      <div class="about-page-view hidden" id="aboutPageView" aria-label="О проекте VOCANOVA"></div>
+      <div class="about-page-view hidden" id="aboutPageView" aria-label="О проекте LEXORIFT"></div>
 
       <!-- ПОДЭКРАН Д: ДОБРОВОЛЬНАЯ РЕГИСТРАЦИЯ GOOGLE (GMAIL) И ОБЛАЧНЫЙ АККАУНТ -->
-      <div class="auth-page-view hidden" id="authPageView" aria-label="Аккаунт VOCANOVA"></div>
+      <div class="auth-page-view hidden" id="authPageView" aria-label="Аккаунт LEXORIFT"></div>
     </div>
 
     <!-- Всплывающее меню быстрых действий колоды по кнопке ⋮ -->
@@ -1313,7 +1313,7 @@
   </section>
 
   <!-- ========================================================================
-       ЭКРАН 2: БОЕВОЙ ИНТЕРФЕЙС Z-LINGO SPACE LANGUAGE ACADEMY (Во время полёта)
+       ЭКРАН 2: БОЕВОЙ ИНТЕРФЕЙС LEXORIFT SPACE LANGUAGE ACADEMY (Во время полёта)
        ======================================================================== -->
   <!-- Верхняя панель Академии -->
   <header class="hud-top">
@@ -1321,7 +1321,7 @@
       <button type="button" class="hud-academy-brand" id="btnHudHome" title="Вернуться на главную панель">
         <picture class="hud-logo-picture">
           <source srcset="image/logo-nav.webp" type="image/webp" />
-          <img src="image/logo-nav.png" srcset="image/logo-nav.png 1x, image/polnoe_logo.png 2x" alt="VOCANOVA" class="hud-logo-img" />
+          <img src="image/logo-nav.png" srcset="image/logo-nav.png 1x, image/polnoe_logo.png 2x" alt="LEXORIFT" class="hud-logo-img" />
         </picture>
         <span class="hud-brand-divider hide-mobile"></span>
         <span class="hud-brand-tag hide-mobile" id="labelAcademySub">SPACE LANGUAGE ACADEMY</span>
@@ -1563,7 +1563,7 @@
 
         <div class="hit-visual-banner theme-auto" id="hitVisualBanner">
           <span class="hit-visual-emoji" id="hitVisualEmoji">🚘</span>
-          <span class="hit-visual-tag" id="hitVisualTag">AUTO · Z-LINGO</span>
+          <span class="hit-visual-tag" id="hitVisualTag">AUTO · LEXORIFT</span>
         </div>
 
         <div class="hit-translation-text" id="hitWordTranslation">
@@ -1615,17 +1615,17 @@
     </div>
   </aside>
 
-  <!-- Встроенная космическая клавиатура ZType (на мобильных всегда активна; на ПК открывается по кнопке ⌨️) -->
-  <section class="ztype-keyboard-dock" id="ztypeKeyboard" aria-label="Экранная клавиатура ZType">
-    <div class="ztype-kbd-topline">
-      <div class="ztype-kbd-topline-fill" id="kbdProgressFill"></div>
+  <!-- Встроенная космическая экранная клавиатура (на мобильных всегда активна; на ПК открывается по кнопке ⌨️) -->
+  <section class="rift-keyboard-dock" id="riftKeyboard" aria-label="Экранная клавиатура LEXORIFT">
+    <div class="rift-kbd-topline">
+      <div class="rift-kbd-topline-fill" id="kbdProgressFill"></div>
     </div>
 
-    <div class="ztype-target-strip" id="bottomTargetPreview">
+    <div class="rift-target-strip" id="bottomTargetPreview">
       Нажимайте буквы, чтобы стрелять по словам...
     </div>
 
-    <div class="ztype-keys-container" id="ztypeKeysContainer"></div>
+    <div class="rift-keys-container" id="riftKeysContainer"></div>
   </section>
 
   <!-- Центральный оверлей: Пауза / Победа на уроке / Поражение -->
@@ -1640,7 +1640,7 @@
             <circle cx="14" cy="12" r="5.5" fill="#22d3ee" stroke="#bae6fd" stroke-width="1.2" />
             <circle cx="22.5" cy="7.5" r="1.4" fill="#a855f7" />
           </svg>
-          <span>VOCANOVA</span>
+          <span>LEXORIFT</span>
         </div>
 
         <div class="overlay-top-bar">
@@ -2089,7 +2089,7 @@
 
       <div class="settings-group-card desktop-copy-block">
         <div class="tts-row-between">
-          <span class="tts-field-label" id="labelSettingDesktopKbd">Экранная клавиатура ZType на ПК:</span>
+          <span class="tts-field-label" id="labelSettingDesktopKbd">Экранная клавиатура на ПК:</span>
           <button type="button" class="hud-btn" id="btnSettingsToggleKbd">⌨️ Скрыта</button>
         </div>
       </div>
@@ -2249,7 +2249,7 @@
     <div class="cookie-banner-copy">
       <div class="cookie-banner-title" id="cookieBannerTitle">🍪 Хранение данных и Cookies (ЕС / GDPR)</div>
       <p class="cookie-banner-text" id="cookieBannerText">
-        VOCANOVA хранит ваш прогресс, кривую памяти FSRS-5 и колоды Anki локально в браузере без рекламных трекеров.
+        LEXORIFT хранит ваш прогресс, кривую памяти FSRS-5 и колоды Anki локально в браузере без рекламных трекеров.
       </p>
     </div>
     <div class="cookie-banner-actions">

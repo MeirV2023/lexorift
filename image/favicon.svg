@@ -1,36 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="45%" r="60%">
-      <stop offset="0%" stop-color="#0d2247"/>
-      <stop offset="100%" stop-color="#050b1a"/>
+    <radialGradient id="lrBg" cx="50%" cy="46%" r="60%">
+      <stop offset="0%" stop-color="#0d2654"/>
+      <stop offset="100%" stop-color="#040a18"/>
     </radialGradient>
-    <radialGradient id="planet" cx="36%" cy="30%" r="68%">
+    <radialGradient id="lrPlanet" cx="35%" cy="30%" r="70%">
       <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="48%" stop-color="#2563eb"/>
-      <stop offset="100%" stop-color="#4c1d95"/>
+      <stop offset="52%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
     </radialGradient>
-    <linearGradient id="ring" x1="8" y1="48" x2="56" y2="20" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f59e0b"/>
+    <linearGradient id="lrPortal" x1="36" y1="8" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93c5fd"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="lrRing" x1="8" y1="47" x2="58" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f97316"/>
       <stop offset="50%" stop-color="#fde047"/>
       <stop offset="100%" stop-color="#fb923c"/>
     </linearGradient>
-    <linearGradient id="flame" x1="34" y1="28" x2="14" y2="48" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="55%" stop-color="#fb923c"/>
-      <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+    <linearGradient id="lrThrust" x1="31" y1="38" x2="11" y2="47" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
     </linearGradient>
   </defs>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="url(#bg)" stroke="#38bdf8" stroke-opacity="0.65" stroke-width="2"/>
-  <circle cx="31" cy="34" r="18.5" fill="url(#planet)" stroke="#67e8f9" stroke-opacity="0.7" stroke-width="1.4"/>
-  <path d="M10 44 C16 51, 49 39, 55 24 C57 19, 50 17, 43 20" stroke="url(#ring)" stroke-width="3.6" stroke-linecap="round" fill="none"/>
-  <path d="M36 27 L16 45 L28 31 Z" fill="url(#flame)"/>
-  <g transform="translate(42 21) rotate(42)">
-    <path d="M0 -13 C5 -7, 6 2, 5 8 L-5 8 C-6 2, -5 -7, 0 -13 Z" fill="#f8fafc" stroke="#22d3ee" stroke-width="1.8"/>
-    <path d="M-5 3 L-10 9 L-4 8 Z" fill="#06b6d4"/>
-    <path d="M5 3 L10 9 L4 8 Z" fill="#06b6d4"/>
-    <polygon points="0,-4 3,2 -3,2" fill="#0ea5e9"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="url(#lrBg)" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="2"/>
+  <!-- Stargate rift ring behind planet -->
+  <path d="M35 11 A20 20 0 1 1 35 51" stroke="url(#lrPortal)" stroke-width="5.2" stroke-linecap="round" fill="none" opacity="0.9"/>
+  <path d="M36 14 A17 17 0 1 1 36 48" stroke="#67e8f9" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+  <!-- Planet -->
+  <circle cx="29" cy="32" r="18" fill="url(#lrPlanet)" stroke="#67e8f9" stroke-opacity="0.78" stroke-width="1.4"/>
+  <!-- Golden orbital rift arc -->
+  <path d="M8 44 C15 52, 48 42, 57 25 C59 20, 52 17, 45 20" stroke="url(#lrRing)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+  <!-- Translation badges A / 文 -->
+  <rect x="15" y="19" width="13.5" height="10.5" rx="3.2" fill="#082f49" stroke="#38bdf8" stroke-width="1.5"/>
+  <path d="M19.3 26.8L21.7 21.4L24.1 26.8M20.1 25.2H23.3" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="30.5" y="21" width="13.5" height="10.5" rx="3.2" fill="#431407" stroke="#fb923c" stroke-width="1.5"/>
+  <path d="M34.2 24.1H40.2M37.2 22.8V24.1M35.2 28.4C37.1 27.6 38.4 26.1 39.2 24.2M35.6 24.6C36.4 26.3 37.8 27.6 39.6 28.5" stroke="#fde68a" stroke-width="1.35" stroke-linecap="round"/>
+  <!-- Spaceship & thruster -->
+  <path d="M29 39 L12 46 L27 35 Z" fill="url(#lrThrust)"/>
+  <g transform="translate(34 36) rotate(68)">
+    <path d="M0 -11 C4 -6, 5 1, 4 7 L-4 7 C-5 1, -4 -6, 0 -11 Z" fill="#f8fafc" stroke="#38bdf8" stroke-width="1.4"/>
+    <path d="M-4 2 L-9 7 L-3 6 Z" fill="#0ea5e9"/>
+    <path d="M4 2 L9 7 L3 6 Z" fill="#0ea5e9"/>
+    <polygon points="0,-4 2.4,1.5 -2.4,1.5" fill="#0284c7"/>
   </g>
-  <rect x="10" y="13" width="14" height="11" rx="3.5" fill="#083344" stroke="#22d3ee" stroke-width="1.5"/>
-  <path d="M14.5 21L17 15.2L19.5 21M15.3 19.3H18.7" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M49 36 L50.6 40.4 L55 42 L50.6 43.6 L49 48 L47.4 43.6 L43 42 L47.4 40.4 Z" fill="#fde047"/>
+  <!-- Rift star -->
+  <path d="M51 41 L52.4 44.6 L56 46 L52.4 47.4 L51 51 L49.6 47.4 L46 46 L49.6 44.6 Z" fill="#fde047"/>
 </svg>

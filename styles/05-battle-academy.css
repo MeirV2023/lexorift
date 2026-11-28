@@ -1,10 +1,10 @@
 /* ==========================================================================
-   Z-LINGO STYLES · 05-battle-academy.css
+   LEXORIFT STYLES · 05-battle-academy.css
    Боевая арена Space Language Academy (mode-play) и карточка попадания
    ========================================================================== */
 
 /* ==========================================================================
-   2. БОЕВОЙ ИНТЕРФЕЙС Z-LINGO SPACE LANGUAGE ACADEMY (МАКЕТ 2, mode-play)
+   2. БОЕВОЙ ИНТЕРФЕЙС LEXORIFT SPACE LANGUAGE ACADEMY (МАКЕТ 2, mode-play)
    ========================================================================== */
 
 /* Верхняя панель Академии */
@@ -329,7 +329,7 @@ body.desktop-kbd-open .battle-arena-frame {
 
 /* На ПК экранная клавиатура скрыта по умолчанию (как в макете 2), открывается кнопкой ⌨️ */
 @media (min-width: 961px) and (pointer: fine) {
-  body.mode-play:not(.desktop-kbd-open) .ztype-keyboard-dock {
+  body.mode-play:not(.desktop-kbd-open) .rift-keyboard-dock {
     display: none !important;
   }
 

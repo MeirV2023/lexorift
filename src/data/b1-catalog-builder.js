@@ -1,4 +1,4 @@
-// Единый построитель каталога VOCANOVA (A1 + A2 + B1 + B2) для всех 8 изучаемых языков (0 дублирования слов, уроки по ~15 слов)
+// Единый построитель каталога LEXORIFT (A1 + A2 + B1 + B2) для всех 8 изучаемых языков (0 дублирования слов, уроки по ~15 слов)
 import { ALL_LANG_CODES, REAL_ARTICLES } from '../config/constants.js';
 import { THEME_A1_BEGRUESSUNG_KENNENLERNEN } from './a1-themes/begruessung-kennenlernen.js';
 import { THEME_A1_ZAHLEN_ZEIT_KALENDER } from './a1-themes/zahlen-zeit-kalender.js';

@@ -11,8 +11,8 @@ export const ABOUT_TABS = ['story', 'guide', 'fsrs', 'roadmap', 'legal', 'contac
 
 export const ABOUT_CONTENT = {
   ru: {
-    kicker: 'VOCANOVA · INDIE LOG',
-    heroTitle: 'О проекте VOCANOVA',
+    kicker: 'LEXORIFT · INDIE LOG',
+    heroTitle: 'О проекте LEXORIFT',
     heroSubtitle: 'История создания, правила космической арены, планы развития и прямая связь с автором.',
     metricsLabels: {
       languages: 'Языков',
@@ -32,7 +32,7 @@ export const ABOUT_CONTENT = {
       title: 'Сделано для себя — с надеждой, что зайдёт и вам',
       paragraphs: [
         'Привет! Я сам сейчас учу немецкий язык и уже много лет каждый день пользуюсь Anki. Интервальное повторение — реально рабочая штука, но иногда хочется не просто молча кликать карточки, а включить космический драйв и учить слова в формате живой аркады.',
-        'Так и родилась VOCANOVA. Сначала я делал её просто для себя — чтобы было по кайфу повторять лексику, слышать живое произношение и сразу видеть артикли der / die / das в бою. Но чем дальше шёл проект, тем сильнее хотелось поделиться им с другими: вдруг такой формат зайдёт и языковому сообществу!',
+        'Так и родился LEXORIFT. Сначала я делал его просто для себя — чтобы было по кайфу повторять лексику, слышать живое произношение и сразу видеть артикли der / die / das в бою. Но чем дальше шёл проект, тем сильнее хотелось поделиться им с другими: вдруг такой формат зайдёт и языковому сообществу!',
         'На первых этапах я вообще не планирую никакой монетизации. Главная цель сейчас — сделать по-настоящему полезный, удобный и живой продукт без лишнего шума, рекламы и платных ограничений. А дальше посмотрим: если проект найдёт достойный отклик и соберёт живое комьюнити, будем развивать его вместе и уже потом открыто посоветуемся с вами, как лучше и честнее выстроить его поддержку.'
       ],
       quote: 'Сначала — реальная польза, кайф от процесса и отклик сообщества. Всё остальное обсудим вместе с вами позже.',
@@ -105,7 +105,7 @@ export const ABOUT_CONTENT = {
           icon: '🚀',
           tone: 'sky',
           title: 'Арсенал и мобильная клавиатура',
-          text: 'Изученные слова открывают 6 видов космического оружия, а на телефоне всегда под рукой встроенная клавиатура ZType.'
+          text: 'Изученные слова открывают 6 видов космического оружия, а на телефоне всегда под рукой встроенная сенсорная клавиатура.'
         }
       ],
       ctaDecks: 'Открыть колоды',
@@ -123,7 +123,7 @@ export const ABOUT_CONTENT = {
             '40 готовых курсов от A1 до B2 (~15 слов в уроке) + интервальное повторение FSRS-5',
             '8 языков интерфейса и переводов в обе стороны + RTL (иврит, арабский)',
             'Прямой импорт колод Anki (.apkg / .colpkg / .tsv) прямо в браузер',
-            'Озвучка Gemini 3.8 TTS, 6 видов оружия и мобильная клавиатура ZType'
+            'Озвучка Gemini 3.8 TTS, 6 видов оружия и мобильная сенсорная клавиатура'
           ]
         },
         {
@@ -188,8 +188,8 @@ export const ABOUT_CONTENT = {
     }
   },
   en: {
-    kicker: 'VOCANOVA · INDIE LOG',
-    heroTitle: 'About VOCANOVA',
+    kicker: 'LEXORIFT · INDIE LOG',
+    heroTitle: 'About LEXORIFT',
     heroSubtitle: 'How the project started, how the space arena works, future roadmap, and direct contacts.',
     metricsLabels: {
       languages: 'Languages',
@@ -209,7 +209,7 @@ export const ABOUT_CONTENT = {
       title: 'Built for my own German study — and hopefully fun for the community too',
       paragraphs: [
         'Hey! I am currently learning German myself and have been an everyday Anki user for many years. Spaced repetition works wonders, yet sometimes you crave a real arcade flow instead of silently tapping flashcards.',
-        'That is how VOCANOVA began. I started building it for myself to make vocabulary practice playful, hear natural pronunciation on every hit, and keep der / die / das article colors right in front of my eyes. Along the way, I realized other language learners might enjoy this format just as much.',
+        'That is how LEXORIFT began. I started building it for myself to make vocabulary practice playful, hear natural pronunciation on every hit, and keep der / die / das article colors right in front of my eyes. Along the way, I realized other language learners might enjoy this format just as much.',
         'I am not planning any monetization during the early stages. Right now, the single goal is to build a genuinely useful, smooth product. If the project gets a warm response from the community, I will keep expanding and polishing it — and later consult with the community on the fairest way to sustain it.'
       ],
       quote: 'First comes real usefulness, fun in learning, and community feedback. Everything else we will figure out together.',
@@ -281,7 +281,7 @@ export const ABOUT_CONTENT = {
         {
           icon: '🚀',
           tone: 'sky',
-          title: '6 Weapons & Mobile ZType',
+          title: '6 Weapons & Touch Keyboard',
           text: 'Unlock plasma, railguns, gravity waves, and missiles as you learn, with a built-in touch keyboard.'
         }
       ],
@@ -300,7 +300,7 @@ export const ABOUT_CONTENT = {
             '40 curated A1–B2 themed courses (~15-word lessons) + built-in FSRS-5',
             '8 bidirectional languages including RTL support (Hebrew & Arabic)',
             'Zero-backend Anki .apkg / .colpkg / .tsv parsing right in the browser',
-            'Gemini 3.8 TTS audio, 6 unlockable weapons, and mobile ZType keyboard'
+            'Gemini 3.8 TTS audio, 6 unlockable weapons, and mobile touch keyboard'
           ]
         },
         {
@@ -365,8 +365,8 @@ export const ABOUT_CONTENT = {
     }
   },
   de: {
-    kicker: 'VOCANOVA · INDIE LOG',
-    heroTitle: 'Über VOCANOVA',
+    kicker: 'LEXORIFT · INDIE LOG',
+    heroTitle: 'Über LEXORIFT',
     heroSubtitle: 'Die Geschichte hinter dem Projekt, Spielmechanik, Roadmap und direkter Kontakt zum Entwickler.',
     metricsLabels: {
       languages: 'Sprachen',
@@ -386,7 +386,7 @@ export const ABOUT_CONTENT = {
       title: 'Für das eigene Deutschlernen gebaut — hoffentlich auch ein Gewinn für euch',
       paragraphs: [
         'Hallo! Ich lerne selbst gerade Deutsch und nutze schon seit vielen Jahren täglich Anki. Spaced Repetition funktioniert großartig, aber manchmal wünscht man sich statt leisem Kartenklicken echte Spielenergie.',
-        'Genau daraus ist VOCANOVA entstanden: erst nur für mich, um Vokabeln im Arcade-Format zu trainieren, direkt die Aussprache zu hören und Artikel-Farben (der / die / das) spielerisch im Blick zu behalten. Mit der Zeit wuchs der Wunsch, diese Idee mit der Community zu teilen.',
+        'Genau daraus ist LEXORIFT entstanden: erst nur für mich, um Vokabeln im Arcade-Format zu trainieren, direkt die Aussprache zu hören und Artikel-Farben (der / die / das) spielerisch im Blick zu behalten. Mit der Zeit wuchs der Wunsch, diese Idee mit der Community zu teilen.',
         'In den ersten Phasen plane ich keinerlei Monetarisierung. Das einzige Ziel ist ein wirklich nützliches und angenehmes Produkt. Wenn das Projekt in der Community auf gute Resonanz stößt, entwickle ich es weiter — und berate mich später offen mit euch über eine faire Unterstützung.'
       ],
       quote: 'Erst echter Nutzen, Freude am Lernen und ehrliches Feedback. Alles Weitere entscheiden wir gemeinsam mit der Community.',
@@ -459,7 +459,7 @@ export const ABOUT_CONTENT = {
           icon: '🚀',
           tone: 'sky',
           title: '6 Waffen & Touch-Tastatur',
-          text: 'Gelernte Wörter schalten neue Waffen frei; mobil steht jederzeit die ZType-Tastatur bereit.'
+          text: 'Gelernte Wörter schalten neue Waffen frei; mobil steht jederzeit die Touch-Tastatur bereit.'
         }
       ],
       ctaDecks: 'Decks öffnen',
@@ -477,7 +477,7 @@ export const ABOUT_CONTENT = {
             '40 A1–B2-Themenkurse (~15 Wörter pro Lektion) inklusive FSRS-5',
             '8 Sprachen in beide Richtungen inklusive RTL (Hebräisch & Arabisch)',
             'Direkter Browser-Import für .apkg / .colpkg / .tsv ohne Server-Upload',
-            'Gemini 3.8 TTS, 6 freischaltbare Waffen und mobile ZType-Tastatur'
+            'Gemini 3.8 TTS, 6 freischaltbare Waffen und mobile Touch-Tastatur'
           ]
         },
         {
@@ -542,8 +542,8 @@ export const ABOUT_CONTENT = {
     }
   },
   es: {
-    kicker: 'VOCANOVA · INDIE LOG',
-    heroTitle: 'Sobre VOCANOVA',
+    kicker: 'LEXORIFT · INDIE LOG',
+    heroTitle: 'Sobre LEXORIFT',
     heroSubtitle: 'La historia del proyecto, cómo funciona la arena espacial, hoja de ruta y contacto directo.',
     metricsLabels: {
       languages: 'Idiomas',
@@ -559,11 +559,11 @@ export const ABOUT_CONTENT = {
     copiedLabel: 'Copiado',
     copyBtnLabel: 'Copiar',
     story: {
-      badge: 'NOTA DEL CREADOR · DETRÁS DE VOCANOVA',
+      badge: 'NOTA DEL CREADOR · DETRÁS DE LEXORIFT',
       title: 'Creado para mi propio estudio — esperando que también inspire a la comunidad',
       paragraphs: [
         '¡Hola! Ahora mismo estoy estudiando alemán y llevo muchos años usando Anki. La repetición espaciada funciona de maravilla, pero a veces apetece practicar vocabulario con ritmo de videojuego y no solo tocando tarjetas en silencio.',
-        'Así nació VOCANOVA. Empecé haciéndolo para mí, para repasar palabras en formato arcade, escuchar la pronunciación al instante y visualizar colores de artículos (der / die / das) en plena acción. Poco a poco quise abrirlo a la comunidad por si a más personas les ayuda.',
+        'Así nació LEXORIFT. Empecé haciéndolo para mí, para repasar palabras en formato arcade, escuchar la pronunciación al instante y visualizar colores de artículos (der / die / das) en plena acción. Poco a poco quise abrirlo a la comunidad por si a más personas les ayuda.',
         'En las primeras etapas no planeo ninguna monetización. El objetivo principal es construir un producto realmente útil y disfrutable. Si recibe buena respuesta de la comunidad, seguiré mejorándolo y más adelante consultaré con ustedes cuál es la mejor forma de sostenerlo.'
       ],
       quote: 'Primero la utilidad real, el disfrute al aprender y la voz de la comunidad. Lo demás lo decidiremos juntos más adelante.',
@@ -635,7 +635,7 @@ export const ABOUT_CONTENT = {
         {
           icon: '🚀',
           tone: 'sky',
-          title: '6 armas y teclado ZType',
+          title: '6 armas y teclado táctil',
           text: 'Desbloquea armamento espacial al aprender palabras y juega cómodo desde el móvil.'
         }
       ],
@@ -654,7 +654,7 @@ export const ABOUT_CONTENT = {
             '40 cursos temáticos A1–B2 (~15 palabras por lección) con FSRS-5',
             '8 idiomas en ambas direcciones incluyendo RTL (hebreo y árabe)',
             'Soporte local para mazos .apkg / .colpkg / .tsv en el navegador',
-            'Voz Gemini 3.8 TTS, 6 armas desbloqueables y teclado táctil ZType'
+            'Voz Gemini 3.8 TTS, 6 armas desbloqueables y teclado táctil integrado'
           ]
         },
         {
@@ -719,8 +719,8 @@ export const ABOUT_CONTENT = {
     }
   },
   uk: {
-    kicker: 'VOCANOVA · INDIE LOG',
-    heroTitle: 'Про проєкт VOCANOVA',
+    kicker: 'LEXORIFT · INDIE LOG',
+    heroTitle: 'Про проєкт LEXORIFT',
     heroSubtitle: 'Історія створення, як працює космічна арена, плани розвитку та прямий звʼязок із автором.',
     metricsLabels: {
       languages: 'Мов',
@@ -740,7 +740,7 @@ export const ABOUT_CONTENT = {
       title: 'Зроблено для себе — з надією, що відгукнеться спільноті',
       paragraphs: [
         'Привіт! Я сам зараз вивчаю німецьку мову і вже багато років щодня користуюсь Anki. Інтервальне повторення справді працює, але іноді хочеться не просто мовчки гортати картки, а вчити слова з ігровим драйвом.',
-        'Так народилася VOCANOVA. Спершу робив її просто для себе — щоб із задоволенням повторювати лексику, одразу чути вимову й бачити артиклі der / die / das прямо в бою. А далі захотілося поділитися проєктом з іншими — раптом такий формат сподобається й вам!',
+        'Так народився LEXORIFT. Спершу робив його просто для себе — щоб із задоволенням повторювати лексику, одразу чути вимову й бачити артиклі der / die / das прямо в бою. А далі захотілося поділитися проєктом з іншими — раптом такий формат сподобається й вам!',
         'На перших етапах я не планую жодної монетизації. Головна мета зараз — зробити справді корисний і живий продукт. А якщо проєкт знайде гідний відгук у спільноти, буду активно його розвивати та вже пізніше відкрито пораджуся з вами, як найкраще його підтримувати.'
       ],
       quote: 'Спершу — реальна користь, кайф від навчання та відгук спільноти. Усе інше вирішимо разом згодом.',
@@ -812,7 +812,7 @@ export const ABOUT_CONTENT = {
         {
           icon: '🚀',
           tone: 'sky',
-          title: '6 видів зброї та мобільна ZType',
+          title: '6 видів зброї та сенсорна клавіатура',
           text: 'Вивчені слова відкривають новий арсенал корабля, а на телефоні зручно друкувати на вбудованій клавіатурі.'
         }
       ],
@@ -831,7 +831,7 @@ export const ABOUT_CONTENT = {
             '40 готових курсів від A1 до B2 (~15 слів у уроці) + інтервальне повторення FSRS-5',
             '8 мов в обидва боки включно з RTL (іврит та арабська)',
             'Прямий розбір Anki .apkg / .colpkg / .tsv безпосередньо у браузері',
-            'Озвучка Gemini 3.8 TTS, 6 гармат і мобільна клавіатура ZType'
+            'Озвучка Gemini 3.8 TTS, 6 гармат і мобільна сенсорна клавіатура'
           ]
         },
         {
@@ -896,8 +896,8 @@ export const ABOUT_CONTENT = {
     }
   },
   tr: {
-    kicker: 'VOCANOVA · INDIE LOG',
-    heroTitle: 'VOCANOVA Hakkında',
+    kicker: 'LEXORIFT · INDIE LOG',
+    heroTitle: 'LEXORIFT Hakkında',
     heroSubtitle: 'Projenin hikayesi, uzay arenasının işleyişi, yol haritası ve doğrudan iletişim.',
     metricsLabels: {
       languages: 'Dil',
@@ -917,7 +917,7 @@ export const ABOUT_CONTENT = {
       title: 'Kendi Almanca pratiğim için yaptım — umarım topluluğun da hoşuna gider',
       paragraphs: [
         'Merhaba! Şu an kendim Almanca öğreniyorum ve yıllardır aktif bir Anki kullanıcısıyım. Aralıklı tekrar gerçekten harika çalışıyor ama bazen sessizce kart geçmek yerine oyunun enerjisiyle kelime çalışmak istiyor insan.',
-        'VOCANOVA tam da böyle doğdu. Başta sadece kendim için — kelimeleri oyun formatında tekrar etmek, telaffuzu anında duymak ve der / die / das artikellerini uçarken görmek için geliştirdim. Zamanla bunu dil öğrenen toplulukla da paylaşmak istedim.',
+        'LEXORIFT tam da böyle doğdu. Başta sadece kendim için — kelimeleri oyun formatında tekrar etmek, telaffuzu anında duymak ve der / die / das artikellerini uçarken görmek için geliştirdim. Zamanla bunu dil öğrenen toplulukla da paylaşmak istedim.',
         'İlk aşamalarda hiçbir şekilde gelir/monetizasyon planlamıyorum. Şu anki tek hedefim gerçekten faydalı ve keyifli bir ürün ortaya koymak. Topluluktan güzel bir geri dönüş alırsa projeyi büyütmeye devam edeceğim — daha sonra nasıl sürdürüleceğini de yine topluluğa danışarak birlikte belirleyeceğiz.'
       ],
       quote: 'Önce gerçek fayda, öğrenme keyfi ve topluluk geri bildirimi. Geri kalanını zamanı gelince birlikte konuşuruz.',
@@ -989,7 +989,7 @@ export const ABOUT_CONTENT = {
         {
           icon: '🚀',
           tone: 'sky',
-          title: '6 Silah ve Mobil ZType Klavye',
+          title: '6 Silah ve Dokunmatik Klavye',
           text: 'Öğrendikçe yeni uzay silahları aç; telefonda yerleşik dokunmatik klavyeyle rahatça oyna.'
         }
       ],
@@ -1008,7 +1008,7 @@ export const ABOUT_CONTENT = {
             '40 A1–B2 temalı kurs (~15 kelimelik dersler) ve FSRS-5 tekrar algoritması',
             'RTL desteğiyle (İbranice ve Arapça) çift yönlü 8 dil',
             'Tarayıcı içinde sunucusuz .apkg / .colpkg / .tsv ayrıştırma',
-            'Gemini 3.8 TTS seslendirme, 6 silah ve mobil ZType klavyesi'
+            'Gemini 3.8 TTS seslendirme, 6 silah ve mobil dokunmatik klavye'
           ]
         },
         {
@@ -1073,8 +1073,8 @@ export const ABOUT_CONTENT = {
     }
   },
   he: {
-    kicker: 'VOCANOVA · INDIE LOG',
-    heroTitle: 'על הפרויקט VOCANOVA',
+    kicker: 'LEXORIFT · INDIE LOG',
+    heroTitle: 'על הפרויקט LEXORIFT',
     heroSubtitle: 'הסיפור מאחורי המשחק, איך הזירה עובדת, תוכניות להמשך ויצירת קשר ישירה.',
     metricsLabels: {
       languages: 'שפות',
@@ -1094,7 +1094,7 @@ export const ABOUT_CONTENT = {
       title: 'נבנה ללימוד הגרמנית שלי — בתקווה שידליק גם את הקהילה',
       paragraphs: [
         'היי! אני לומד עכשיו גרמנית בעצמי וכבר הרבה שנים משתמש ב-Anki על בסיס יומי. שיטת החזרות המרווחות עובדת מעולה, אבל לפעמים בא לך לא רק ללחוץ על כרטיסיות בשקט, אלא להכניס קצב של משחק ארקייד חי.',
-        'כך נולד VOCANOVA. בהתחלה בניתי אותו פשוט לעצמי — כדי שיהיה כיף לשנן מילים, לשמוע הגייה טבעית ולראות ישר את צבעי ה-der / die / das תוך כדי קרב בחלל. עם הזמן רציתי לשתף את זה עם לומדי שפות נוספים.',
+        'כך נולד LEXORIFT. בהתחלה בניתי אותו פשוט לעצמי — כדי שיהיה כיף לשנן מילים, לשמוע הגייה טבעית ולראות ישר את צבעי ה-der / die / das תוך כדי קרב בחלל. עם הזמן רציתי לשתף את זה עם לומדי שפות נוספים.',
         'בשלבים הראשונים אני לא מתכנן שום מונטיזציה. המטרה היחידה כרגע היא ליצור מוצר שימושי, נעים ומועיל באמת. אם הפרויקט יקבל תגובה יפה מהקהילה, אמשיך לפתח ולשפר אותו — ובהמשך נתייעץ יחד אתכם מה הדרך הכי נכונה לתמוך בו.'
       ],
       quote: 'קודם כול תועלת אמיתית, הנאה מהלמידה ותגובה מהקהילה. את השאר נחליט יחד בהמשך.',
@@ -1167,7 +1167,7 @@ export const ABOUT_CONTENT = {
           icon: '🚀',
           tone: 'sky',
           title: '6 כלי נשק ומקלדת מובייל',
-          text: 'פתחו כלי נשק חדשים ככל שתלמדו, ותרגלו בנוחות בנייד עם מקלדת ZType.'
+          text: 'פתחו כלי נשק חדשים ככל שתלמדו, ותרגלו בנוחות בנייד עם מקלדת המגע.'
         }
       ],
       ctaDecks: 'פתיחת חפיסות',
@@ -1185,7 +1185,7 @@ export const ABOUT_CONTENT = {
             '40 קורסים נושאיים ברמות A1–B2 (~15 מילים לשיעור) ואלגוריתם FSRS-5',
             '8 שפות דו-כיווניות כולל תמיכה מלאה בימין-לשמאל (עברית וערבית)',
             'פענוח קובצי .apkg / .colpkg / .tsv ישירות בדפדפן',
-            'קריינות Gemini 3.8 TTS, 6 כלי נשק ומקלדת מגע ZType'
+            'קריינות Gemini 3.8 TTS, 6 כלי נשק ומקלדת מגע מובנית'
           ]
         },
         {
@@ -1250,8 +1250,8 @@ export const ABOUT_CONTENT = {
     }
   },
   ar: {
-    kicker: 'VOCANOVA · INDIE LOG',
-    heroTitle: 'عن مشروع VOCANOVA',
+    kicker: 'LEXORIFT · INDIE LOG',
+    heroTitle: 'عن مشروع LEXORIFT',
     heroSubtitle: 'قصة البداية، طريقة عمل الساحة الفضائية، خطة التطوير والتواصل المباشر مع المطوّر.',
     metricsLabels: {
       languages: 'لغات',
@@ -1271,7 +1271,7 @@ export const ABOUT_CONTENT = {
       title: 'صُنع لتعلّمي الشخصي — وآمل أن يلهم المجتمع أيضاً',
       paragraphs: [
         'أهلاً! أنا حالياً أتعلم اللغة الألمانية بنفسي وأستخدم Anki منذ سنوات طويلة بشكل يومي. التكرار المتباعد فعال جداً، لكن أحياناً ترغب في حفظ المفردات بروح لعبة حماسية بدلاً من النقر الصامت على البطاقات.',
-        'من هنا وُلدت VOCANOVA. في البداية طورتها لنفسي فقط لأستمتع بمراجعة الكلمات، وسماع النطق، وملاحظة ألوان أدوات التعريف (der / die / das) أثناء اللعب. ومع تطورها أحببت مشاركتها لعلّها تعجب مجتمع متعلمي اللغات.',
+        'من هنا وُلد LEXORIFT. في البداية طورته لنفسي فقط لأستمتع بمراجعة الكلمات، وسماع النطق، وملاحظة ألوان أدوات التعريف (der / die / das) أثناء اللعب. ومع تطورها أحببت مشاركتها لعلّها تعجب مجتمع متعلمي اللغات.',
         'لا أخطط لأي تحقيق دخل أو اشتراكات في المراحل الأولى. هدفي الآن هو بناء منتج مفيد وممتع بحق. وإذا لاقى المشروع صدى طيباً من المجتمع سأواصل تطويره، ولاحقاً سأستشيركم حول أفضل وأعدل طريقة لدعمه واستمراره.'
       ],
       quote: 'أولاً الفائدة الحقيقية ومتعة التعلّم وتفاعل المجتمع، وكل ما عدا ذلك سنقرره معكم لاحقاً.',
@@ -1343,8 +1343,8 @@ export const ABOUT_CONTENT = {
         {
           icon: '🚀',
           tone: 'sky',
-          title: '6 أسلحة ولوحة ZType',
-          text: 'افتح أسلحة فضائية جديدة مع تقدمك، والعب بسهولة على الهاتف بلوحة ZType.'
+          title: '6 أسلحة ولوحة لمس',
+          text: 'افتح أسلحة فضائية جديدة مع تقدمك، والعب بسهولة على الهاتف بلوحة اللمس المدمجة.'
         }
       ],
       ctaDecks: 'تصفح المجموعات',
@@ -1362,7 +1362,7 @@ export const ABOUT_CONTENT = {
             '40 دورة موضوعية A1–B2 (~15 كلمة لكل درس) مع خوارزمية FSRS-5',
             '8 لغات بالاتجاهين مع دعم كامل للكتابة من اليمين لليسار',
             'استيراد ملفات .apkg / .colpkg / .tsv داخل المتصفح مباشرة',
-            'نطق Gemini 3.8 TTS و6 أسلحة ولوحة لمس ZType'
+            'نطق Gemini 3.8 TTS و6 أسلحة ولوحة لمس مدمجة'
           ]
         },
         {

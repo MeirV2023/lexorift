@@ -1,10 +1,10 @@
 -- ============================================================================
--- VOCANOVA · Supabase (EU Region, e.g. Frankfurt eu-central-1) Schema
+-- LEXORIFT · Supabase (EU Region, e.g. Frankfurt eu-central-1) Schema
 -- Stores voluntary Google (Gmail) user profiles, GDPR newsletter opt-in flag,
 -- synced FSRS-5 memory states, gameplay progress, and personal Anki decks.
 -- ============================================================================
 
-CREATE TABLE IF NOT EXISTS public.vocanova_users (
+CREATE TABLE IF NOT EXISTS public.lexorift_users (
   google_sub TEXT PRIMARY KEY,
   email TEXT NOT NULL UNIQUE,
   display_name TEXT DEFAULT '',
@@ -33,14 +33,14 @@ CREATE TABLE IF NOT EXISTS public.vocanova_users (
 
 -- Enable Row Level Security with no public anon policy:
 -- Only Vercel Serverless Functions using SUPABASE_SERVICE_ROLE_KEY can read/write.
-ALTER TABLE public.vocanova_users ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.lexorift_users ENABLE ROW LEVEL SECURITY;
 
-CREATE INDEX IF NOT EXISTS idx_vocanova_users_email ON public.vocanova_users (email);
-CREATE INDEX IF NOT EXISTS idx_vocanova_users_marketing ON public.vocanova_users (marketing_opt_in)
+CREATE INDEX IF NOT EXISTS idx_lexorift_users_email ON public.lexorift_users (email);
+CREATE INDEX IF NOT EXISTS idx_lexorift_users_marketing ON public.lexorift_users (marketing_opt_in)
   WHERE marketing_opt_in = TRUE;
 
 -- Quick GDPR export query for users who explicitly opted into newsletters:
 -- SELECT email, display_name, native_lang, target_lang, marketing_opt_in_at
--- FROM public.vocanova_users
+-- FROM public.lexorift_users
 -- WHERE marketing_opt_in = TRUE
 -- ORDER BY marketing_opt_in_at DESC;

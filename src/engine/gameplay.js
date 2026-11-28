@@ -1,4 +1,4 @@
-// Боевой цикл 60 FPS, физика раунда, клавиатура ZType и блиц-опрос после урока (SRP)
+// Боевой цикл 60 FPS, физика раунда, экранная клавиатура и блиц-опрос после урока (SRP)
 import { actions } from '../core/events.js';
 import { saveSettingsPatch } from '../core/storage.js';
 import { allocateEntityId, escapeHtml, shuffleArray } from '../core/utils.js';
@@ -106,7 +106,7 @@ import {
   statsDialog,
   studyModeGroup,
   ttsSettingsDialog,
-  ztypeKeysContainer
+  riftKeysContainer
 } from '../ui/dom.js';
 import {
   charsMatchTargetLang,
@@ -169,16 +169,16 @@ export function bindVirtualKeyListeners(btn) {
   });
 }
 
-export function renderZtypeKeyboard() {
-  if (!ztypeKeysContainer) return;
+export function renderTouchKeyboard() {
+  if (!riftKeysContainer) return;
   const rows = KEYBOARD_LAYOUTS[state.targetLang] || KEYBOARD_LAYOUTS.de;
   const isCompactKbd = rows.some(r => r.length >= 11);
-  ztypeKeysContainer.classList.toggle('compact-kbd', isCompactKbd);
-  ztypeKeysContainer.innerHTML = '';
+  riftKeysContainer.classList.toggle('compact-kbd', isCompactKbd);
+  riftKeysContainer.innerHTML = '';
 
   rows.forEach((rowItems, rIdx) => {
     const rowDiv = document.createElement('div');
-    rowDiv.className = 'ztype-key-row' +
+    rowDiv.className = 'rift-key-row' +
       (rowItems.length >= 10 ? ' compact-row' : '') +
       (rIdx === 1 ? ' row-middle' + (state.targetLang === 'es' ? ' es-row' : '') : '') +
       (rIdx === 2 ? ' row-bottom' : '');
@@ -188,19 +188,19 @@ export function renderZtypeKeyboard() {
       btn.type = 'button';
 
       if (item.action === 'reset') {
-        btn.className = 'zkey zkey-fn';
+        btn.className = 'rkey rkey-fn';
         btn.dataset.action = 'reset';
         btn.title = 'Backspace';
         btn.textContent = '⌫';
       } else if (item.action === 'emp') {
-        btn.className = 'zkey zkey-emp';
+        btn.className = 'rkey rkey-emp';
         btn.dataset.action = 'emp';
         btn.id = 'btnKbdEmp';
         btn.title = 'EMP (Enter)';
         btn.style.opacity = state.empCharges <= 0 ? '0.42' : '1';
         btn.innerHTML = `⚡<span class="emp-mini-badge" id="kbdEmpCount">${state.empCharges}</span>`;
       } else {
-        btn.className = 'zkey';
+        btn.className = 'rkey';
         btn.dataset.key = item.k;
         btn.innerHTML = item.sub
           ? `${escapeHtml(item.l)}<span class="uml-sub">${escapeHtml(item.sub)}</span>`
@@ -211,7 +211,7 @@ export function renderZtypeKeyboard() {
       rowDiv.appendChild(btn);
     });
 
-    ztypeKeysContainer.appendChild(rowDiv);
+    riftKeysContainer.appendChild(rowDiv);
   });
 
   updateKeyboardNextHint();
@@ -841,7 +841,7 @@ export function explodeWord(wordObj, byPlayer = true, viaEmp = false) {
 }
 
 export function updateKeyboardNextHint() {
-  document.querySelectorAll('.zkey.next-key-hint').forEach(el => {
+  document.querySelectorAll('.rkey.next-key-hint').forEach(el => {
     el.classList.remove('next-key-hint');
   });
 
@@ -856,9 +856,9 @@ export function updateKeyboardNextHint() {
     const nextChar = locked.text[idx];
     const baseKey = mapTargetCharToBaseKey(nextChar);
     if (baseKey) {
-      let keyBtn = document.querySelector(`.zkey[data-key="${CSS.escape(baseKey)}"]`);
+      let keyBtn = document.querySelector(`.rkey[data-key="${CSS.escape(baseKey)}"]`);
       if (!keyBtn && baseKey === 'ñ') {
-        keyBtn = document.querySelector('.zkey[data-key="n"]');
+        keyBtn = document.querySelector('.rkey[data-key="n"]');
       }
       if (keyBtn) keyBtn.classList.add('next-key-hint');
     }
@@ -867,7 +867,7 @@ export function updateKeyboardNextHint() {
 
 export function flashVirtualKey(baseKey) {
   if (!baseKey) return;
-  const btn = document.querySelector(`.zkey[data-key="${CSS.escape(baseKey)}"]`);
+  const btn = document.querySelector(`.rkey[data-key="${CSS.escape(baseKey)}"]`);
   if (!btn) return;
   btn.classList.add('pressed');
   setTimeout(() => btn.classList.remove('pressed'), 110);

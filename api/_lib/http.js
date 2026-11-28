@@ -1,5 +1,5 @@
 /**
- * Shared HTTP & Security Utilities for Z-LINGO Vercel Serverless Endpoints (SRP)
+ * Shared HTTP & Security Utilities for LEXORIFT Vercel Serverless Endpoints (SRP)
  */
 
 function handleOptionsCors(req, res, allowedMethods, allowedHeaders) {

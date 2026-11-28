@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Z-LINGO STYLES · 01-base.css
+   LEXORIFT STYLES · 01-base.css
    Базовые переменные (:root), шрифты, сброс и переключение режимов
    ========================================================================== */
 
@@ -28,7 +28,7 @@
   --art-pl: #fde047;       /* Янтарный — множественное (Pl.) */
   --art-verb: #c084fc;     /* Фиолетовый — глаголы / прочее */
 
-  /* Фирменная многоязычная типографика VOCANOVA (8 языков) */
+  /* Фирменная многоязычная типографика LEXORIFT (8 языков) */
   --font-logo: 'Orbitron', 'Exo 2', 'Rubik', sans-serif;
   --font-heading: 'Exo 2', 'Rubik', 'Noto Sans Hebrew', 'Noto Sans Arabic', sans-serif;
   --font-ui: 'Rubik', 'Noto Sans Hebrew', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -108,7 +108,7 @@ body.mode-title .mobile-battle-subbar,
 body.mode-title .battle-arena-frame,
 body.mode-title .sidebar-left,
 body.mode-title .sidebar-right,
-body.mode-title .ztype-keyboard-dock {
+body.mode-title .rift-keyboard-dock {
   display: none !important;
   pointer-events: none !important;
 }

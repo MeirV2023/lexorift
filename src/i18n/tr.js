@@ -1,4 +1,4 @@
-// VOCANOVA arayüz yerelleştirmesi: Türkçe (TR)
+// LEXORIFT arayüz yerelleştirmesi: Türkçe (TR)
 export const TR_TEXT = {
   nativeFilterLabel: 'Arayüz / Çeviri:',
   targetFilterLabel: '🎯 Öğrendiğim dil:',
@@ -47,7 +47,7 @@ export const TR_TEXT = {
   drillPinnedBtn: (n) => `⭐ Sabitlenenleri Çalış (${n})`,
   pinnedRoundTitle: '⭐ Sabitlenen Kelimeler Antrenmanı',
 
-  // VOCANOVA 2.0: Ana Panel ve Uzay Dil Akademisi
+  // LEXORIFT: Ana Panel ve Uzay Dil Akademisi
   homeBrandSub: 'Oyna · Öğren · Hatırla',
   navHome: 'Ana Sayfa',
   navPlay: 'Oyna',
@@ -179,7 +179,7 @@ export const TR_TEXT = {
   openLeaderFromStats: 'Haftalık Sıralama ve Başarımlar',
   settingSpeed: 'Kelime İniş Hızı:',
   settingArticle: 'Kelimeyle birlikte artikel yaz (der/die/el):',
-  settingDesktopKbd: 'Masaüstünde Ekran Klavyesi (ZType):',
+  settingDesktopKbd: 'Masaüstünde Ekran Klavyesi:',
   kbdShown: '⌨️ Görünür',
   kbdHidden: '⌨️ Gizli',
   settingVoiceStudio: 'Gemini 3.8 TTS Ses Stüdyosu:',
@@ -406,19 +406,19 @@ export const TR_TEXT = {
   footerCookieSettings: 'Çerez Ayarları',
   footerFsrsAbout: 'FSRS-5 Algoritması',
   cookieBannerTitle: '🍪 Veri Depolama ve Çerezler (AB / GDPR)',
-  cookieBannerText: 'VOCANOVA ilerlemenizi, FSRS-5 bellek eğrinizi ve Anki destelerinizi tarayıcınızda yerel olarak saklar; reklam izleyicisi yoktur.',
+  cookieBannerText: 'LEXORIFT ilerlemenizi, FSRS-5 bellek eğrinizi ve Anki destelerinizi tarayıcınızda yerel olarak saklar; reklam izleyicisi yoktur.',
   cookieBtnEssential: 'Sadece Gerekli',
   cookieBtnAcceptAll: 'Tümünü Kabul Et',
   cookieBtnCustomize: 'Özelleştir',
   cookiePrefsTitle: '🛡️ Gizlilik ve Çerez Tercihleri',
   cookiePrefsIntro: 'Yerel tarayıcı depolama kategorilerini (localStorage / IndexedDB) yönetin. Zorunlu depolama oyun, FSRS-5 ve Anki desteleri içindir.',
   cookieCatEssentialTitle: 'Kesinlikle Gerekli (Her Zaman Açık)',
-  cookieCatEssentialDesc: 'Ders ilerlemesi, rekor, FSRS-5 hafıza durumu (zlingo_fsrs_cards_v1), IndexedDB Anki desteleri ve onay kaydınız.',
+  cookieCatEssentialDesc: 'Ders ilerlemesi, rekor, FSRS-5 hafıza durumu (lexorift_fsrs_cards_v1), IndexedDB Anki desteleri ve onay kaydınız.',
   cookieCatAlwaysOn: 'Her Zaman Açık',
   cookieCatFuncTitle: 'İşlevsel Tercihler',
   cookieCatFuncDesc: 'Seçilen Gemini TTS sesini, ekran klavyesini, dil çiftini ve arayüz filtrelerini hatırlar.',
   cookieCatAnalyticsTitle: 'İsteğe Bağlı Kalite Telemetrisi',
-  cookieCatAnalyticsDesc: 'VOCANOVA şu anda üçüncü taraf reklam veya analiz çerezi kullanmaz. Gelecekteki isteğe bağlı tanılama için ayrılmıştır.',
+  cookieCatAnalyticsDesc: 'LEXORIFT şu anda üçüncü taraf reklam veya analiz çerezi kullanmaz. Gelecekteki isteğe bağlı tanılama için ayrılmıştır.',
   cookieBtnSavePrefs: '💾 Tercihleri Kaydet',
 
   // İsteğe bağlı Google (Gmail) Kaydı

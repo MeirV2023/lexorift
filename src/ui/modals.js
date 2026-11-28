@@ -694,7 +694,7 @@ export function bindModalEvents() {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `zlingo-sample-${state.importTargetLang}.apkg`;
+      a.download = `lexorift-sample-${state.importTargetLang}.apkg`;
       document.body.appendChild(a);
       a.click();
       a.remove();

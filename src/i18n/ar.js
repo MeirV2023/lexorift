@@ -1,4 +1,4 @@
-// Локализация интерфейса Z-LINGO: العربية (AR, RTL)
+// Локализация интерфейса LEXORIFT: العربية (AR, RTL)
 export const AR_TEXT = {
   nativeFilterLabel: 'الواجهة / الترجمة:',
   targetFilterLabel: '🎯 أتعلم:',
@@ -47,7 +47,7 @@ export const AR_TEXT = {
   drillPinnedBtn: (n) => `⭐ تدريب المثبتة (${n})`,
   pinnedRoundTitle: '⭐ تدريب الكلمات المثبتة',
 
-  // Z-LINGO 2.0: لوحة التحكم الرئيسية وأكاديمية الفضاء للغات
+  // LEXORIFT: لوحة التحكم الرئيسية وأكاديمية الفضاء للغات
   homeBrandSub: 'العب · تعلم · تذكر',
   navHome: 'الرئيسية',
   navPlay: 'العب',
@@ -181,7 +181,7 @@ export const AR_TEXT = {
   openLeaderFromStats: 'قائمة المتصدرين الأسبوعية والإنجازات',
   settingSpeed: 'سرعة نزول الكلمات:',
   settingArticle: 'كتابة الأداة مع الكلمة (der/die/el):',
-  settingDesktopKbd: 'لوحة مفاتيح ZType على الشاشة للكمبيوتر:',
+  settingDesktopKbd: 'لوحة المفاتيح على الشاشة للكمبيوتر:',
   kbdShown: '⌨️ ظاهرة',
   kbdHidden: '⌨️ مخفية',
   settingVoiceStudio: 'استوديو الصوت Gemini 3.8 TTS:',
@@ -408,19 +408,19 @@ export const AR_TEXT = {
   footerCookieSettings: 'إعدادات Cookies',
   footerFsrsAbout: 'خوارزمية FSRS-5',
   cookieBannerTitle: '🍪 تخزين البيانات وملفات الارتباط (GDPR)',
-  cookieBannerText: 'تحفظ VOCANOVA تقدمك ومنحنى الذاكرة FSRS-5 ومجموعات Anki محلياً في متصفحك بدون متتبعات إعلانية.',
+  cookieBannerText: 'تحفظ LEXORIFT تقدمك ومنحنى الذاكرة FSRS-5 ومجموعات Anki محلياً في متصفحك بدون متتبعات إعلانية.',
   cookieBtnEssential: 'الضرورية فقط',
   cookieBtnAcceptAll: 'قبول الكل',
   cookieBtnCustomize: 'تخصيص',
   cookiePrefsTitle: '🛡️ تفضيلات الخصوصية وملفات الارتباط',
   cookiePrefsIntro: 'تحكم في فئات التخزين المحلي (localStorage / IndexedDB). التخزين الضروري يشغّل اللعبة وذاكرة FSRS-5 ومجموعات Anki.',
   cookieCatEssentialTitle: 'الضرورية للغاية (نشطة دائماً)',
-  cookieCatEssentialDesc: 'تقدم الدروس، النقاط، حالة ذاكرة FSRS-5 (zlingo_fsrs_cards_v1)، مجموعات Anki في IndexedDB وسجل موافقتك.',
+  cookieCatEssentialDesc: 'تقدم الدروس، النقاط، حالة ذاكرة FSRS-5 (lexorift_fsrs_cards_v1)، مجموعات Anki في IndexedDB وسجل موافقتك.',
   cookieCatAlwaysOn: 'نشط دائماً',
   cookieCatFuncTitle: 'التفضيلات الوظيفية',
   cookieCatFuncDesc: 'يحفظ صوت Gemini TTS المختار وإظهار لوحة المفاتيح ولغة التعلم وعوامل التصفية.',
   cookieCatAnalyticsTitle: 'قياس الجودة الاختياري',
-  cookieCatAnalyticsDesc: 'لا تستخدم VOCANOVA حالياً ملفات تعريف ارتباط إعلانية أو تحليلية خارجية. محجوز لتشخيصات الجودة الاختيارية بموافقتك فقط.',
+  cookieCatAnalyticsDesc: 'لا تستخدم LEXORIFT حالياً ملفات تعريف ارتباط إعلانية أو تحليلية خارجية. محجوز لتشخيصات الجودة الاختيارية بموافقتك فقط.',
   cookieBtnSavePrefs: '💾 حفظ الإعدادات',
 
   // تسجيل اختياري عبر Google (Gmail)

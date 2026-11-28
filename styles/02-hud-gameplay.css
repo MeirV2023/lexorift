@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Z-LINGO STYLES · 02-hud-gameplay.css
-   Верхний HUD, боковые панели, клавиатура ZType и боевой оверлей
+   LEXORIFT STYLES · 02-hud-gameplay.css
+   Верхний HUD, боковые панели, клавиатура LEXORIFT и боевой оверлей
    ========================================================================== */
 
 /* ==========================================================================
@@ -401,9 +401,9 @@
 .legend-verb::before { background: var(--art-verb); }
 
 /* ==========================================================================
-   ВСТРОЕННАЯ КОСМИЧЕСКАЯ КЛАВИАТУРА ZTYPE (ОТКЛИК 0 МС НА МОБИЛЬНОМ)
+   ВСТРОЕННАЯ КОСМИЧЕСКАЯ ЭКРАННАЯ КЛАВИАТУРА (ОТКЛИК 0 МС НА МОБИЛЬНОМ)
    ========================================================================== */
-.ztype-keyboard-dock {
+.rift-keyboard-dock {
   position: fixed;
   bottom: 0;
   left: 280px;
@@ -418,7 +418,7 @@
   touch-action: none;
 }
 
-.ztype-kbd-topline {
+.rift-kbd-topline {
   width: 100%;
   height: 3px;
   background: rgba(45, 212, 191, 0.22);
@@ -426,7 +426,7 @@
   overflow: hidden;
 }
 
-.ztype-kbd-topline-fill {
+.rift-kbd-topline-fill {
   height: 100%;
   width: 0%;
   background: #2dd4bf;
@@ -434,7 +434,7 @@
   transition: width 0.22s ease;
 }
 
-.ztype-target-strip {
+.rift-target-strip {
   height: 32px;
   display: flex;
   align-items: center;
@@ -457,14 +457,14 @@
   font-weight: 800;
 }
 
-.ztype-keys-container {
+.rift-keys-container {
   display: flex;
   flex-direction: column;
   padding: 5px 4px 6px;
   gap: 4px;
 }
 
-.ztype-key-row {
+.rift-key-row {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -472,28 +472,28 @@
   width: 100%;
 }
 
-.ztype-key-row.row-middle {
+.rift-key-row.row-middle {
   padding: 0 4%;
 }
 
-.ztype-key-row.row-middle.compact-row {
+.rift-key-row.row-middle.compact-row {
   padding: 0 1%;
 }
 
-.ztype-key-row.row-bottom {
+.rift-key-row.row-bottom {
   padding: 0 1%;
 }
 
-.ztype-keys-container.compact-kbd .ztype-key-row {
+.rift-keys-container.compact-kbd .rift-key-row {
   gap: 2px;
 }
 
-.ztype-keys-container.compact-kbd .zkey {
+.rift-keys-container.compact-kbd .rkey {
   font-size: 1.14rem;
   height: 43px;
 }
 
-.zkey {
+.rkey {
   flex: 1 1 0;
   height: 46px;
   background: rgba(15, 23, 42, 0.65);
@@ -512,7 +512,7 @@
   touch-action: none;
 }
 
-.zkey .uml-sub {
+.rkey .uml-sub {
   font-size: 0.78rem;
   color: #fde047;
   position: absolute;
@@ -522,27 +522,27 @@
   line-height: 1;
 }
 
-.zkey:active,
-.zkey.pressed {
+.rkey:active,
+.rkey.pressed {
   transform: scale(0.91);
   color: #ffffff;
   border-color: #fb923c;
   background: rgba(251, 146, 60, 0.32);
 }
 
-.zkey.next-key-hint {
+.rkey.next-key-hint {
   color: #fde047;
   border-color: rgba(253, 224, 71, 0.7);
   background: rgba(251, 191, 36, 0.2);
   box-shadow: 0 0 12px rgba(251, 191, 36, 0.35);
 }
 
-.zkey-fn {
+.rkey-fn {
   color: #cbd5e1;
   font-size: 1.2rem;
 }
 
-.zkey-emp {
+.rkey-emp {
   color: #fde047;
   border-color: rgba(253, 224, 71, 0.45);
   font-size: 1.15rem;
@@ -1116,7 +1116,7 @@
 }
 
 /* ==========================================================================
-   ОКНО ПОБЕДЫ НА УРОКЕ (.overlay-card.mode-complete — макет VOCANOVA)
+   ОКНО ПОБЕДЫ НА УРОКЕ (.overlay-card.mode-complete — макет LEXORIFT)
    ========================================================================== */
 .overlay-card.mode-complete {
   width: min(1020px, 95vw);

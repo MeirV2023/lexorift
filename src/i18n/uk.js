@@ -1,4 +1,4 @@
-// Локалізація інтерфейсу VOCANOVA: Українська (UK)
+// Локалізація інтерфейсу LEXORIFT: Українська (UK)
 export const UK_TEXT = {
   nativeFilterLabel: 'Переклад:',
   targetFilterLabel: '🎯 Я вчу:',
@@ -47,7 +47,7 @@ export const UK_TEXT = {
   drillPinnedBtn: (n) => `⭐ Повторити позначені (${n})`,
   pinnedRoundTitle: '⭐ Тренування позначених слів',
 
-  // VOCANOVA 2.0: Головна панель і Космічна Академія
+  // LEXORIFT: Головна панель і Космічна Академія
   homeBrandSub: 'Грай · Вчися · Запам’ятовуй',
   navHome: 'Головна',
   navPlay: 'Грати',
@@ -207,7 +207,7 @@ export const UK_TEXT = {
   openLeaderFromStats: 'Рейтинг тижня та досягнення',
   settingSpeed: 'Швидкість падіння слів:',
   settingArticle: 'Введення артикля разом зі словом:',
-  settingDesktopKbd: 'Екранна клавіатура ZType на ПК:',
+  settingDesktopKbd: 'Екранна клавіатура на ПК:',
   kbdShown: '⌨️ Показана',
   kbdHidden: '⌨️ Прихована',
   settingVoiceStudio: 'Студія озвучення Gemini 3.8 TTS:',
@@ -459,19 +459,19 @@ export const UK_TEXT = {
   footerCookieSettings: 'Налаштувати cookies',
   footerFsrsAbout: 'Алгоритм FSRS-5',
   cookieBannerTitle: '🍪 Зберігання даних і Cookies (ЄС / GDPR)',
-  cookieBannerText: 'VOCANOVA зберігає ваш прогрес, криву пам’яті FSRS-5 і колоди Anki локально в браузері без рекламних трекерів.',
+  cookieBannerText: 'LEXORIFT зберігає ваш прогрес, криву пам’яті FSRS-5 і колоди Anki локально в браузері без рекламних трекерів.',
   cookieBtnEssential: 'Лише необхідні',
   cookieBtnAcceptAll: 'Прийняти всі',
   cookieBtnCustomize: 'Налаштувати',
   cookiePrefsTitle: '🛡️ Налаштування приватності й Cookies',
   cookiePrefsIntro: 'Керуйте категоріями локального сховища (localStorage / IndexedDB). Необхідне сховище забезпечує гру, FSRS-5 і колоди Anki.',
   cookieCatEssentialTitle: 'Необхідні (Завжди активні)',
-  cookieCatEssentialDesc: 'Прогрес уроків, рекорди, стан FSRS-5 (zlingo_fsrs_cards_v1), колоди Anki в IndexedDB і ваш вибір згоди.',
+  cookieCatEssentialDesc: 'Прогрес уроків, рекорди, стан FSRS-5 (lexorift_fsrs_cards_v1), колоди Anki в IndexedDB і ваш вибір згоди.',
   cookieCatAlwaysOn: 'Завжди увімк.',
   cookieCatFuncTitle: 'Функціональні (Озвучення й інтерфейс)',
   cookieCatFuncDesc: 'Збереження вибраного голосу Gemini TTS, екранної клавіатури, мовної пари й фільтрів.',
   cookieCatAnalyticsTitle: 'Опціональна телеметрія якості',
-  cookieCatAnalyticsDesc: 'Наразі VOCANOVA не використовує сторонню рекламу чи аналітику. Перемикач зарезервовано лише для опційної діагностики за вашою згодою.',
+  cookieCatAnalyticsDesc: 'Наразі LEXORIFT не використовує сторонню рекламу чи аналітику. Перемикач зарезервовано лише для опційної діагностики за вашою згодою.',
   cookieBtnSavePrefs: '💾 Зберегти налаштування',
 
   // Добровільна реєстрація Google (Gmail)

@@ -1,6 +1,6 @@
 // ============================================================================
 // Сервис FSRS-5 памяти слов (persistence, due queue & summary metrics — SRP / DIP)
-// Хранит DSR-состояния карточек в localStorage под ключом zlingo_fsrs_cards_v1.
+// Хранит DSR-состояния карточек в localStorage под ключом lexorift_fsrs_cards_v1.
 // ============================================================================
 
 import { bus } from '../core/events.js';

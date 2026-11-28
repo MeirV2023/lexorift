@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Automated Z-LINGO / VOCANOVA Vertical Shorts Recorder (1080x1920 @ 60fps CFR).
+Automated LEXORIFT Vertical Shorts Recorder (1080x1920 @ 60fps CFR).
 
 Records real browser gameplay against the deployed app with live Web Audio
 capture (SoundEngine SFX + Gemini 3.8 TTS pronunciation) and produces both
@@ -32,7 +32,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 VIDEOS_DIR = ROOT_DIR / "videos"
 PREVIEWS_DIR = VIDEOS_DIR / "previews"
 
-DEFAULT_URL = "https://z-deutsch-auto.vercel.app"
+DEFAULT_URL = "https://www.lexorift.com"
 VIEWPORT_W = 540
 VIEWPORT_H = 960
 DPR = 2
@@ -77,9 +77,9 @@ def build_init_script() -> str:
 (() => {{
   try {{
     localStorage.clear();
-    localStorage.setItem('zdeutsch_save_v2', {json.dumps(json.dumps(save_v2))});
-    localStorage.setItem('zlingo_learned_words_v1', {json.dumps(json.dumps(learned))});
-    localStorage.setItem('zlingo_daily_progress_v1', {json.dumps(json.dumps(daily_progress))});
+    localStorage.setItem('lexorift_save_v1', {json.dumps(json.dumps(save_v2))});
+    localStorage.setItem('lexorift_learned_words_v1', {json.dumps(json.dumps(learned))});
+    localStorage.setItem('lexorift_daily_progress_v1', {json.dumps(json.dumps(daily_progress))});
   }} catch (_) {{}}
 
   const OrigAudioContext = window.AudioContext || window.webkitAudioContext;
@@ -962,7 +962,7 @@ async def run_scenario_1(page, base_url: str, tmp_dir: Path) -> dict:
     )
     render_cta_card(
         ov_dir / "ov5.png",
-        "VOCANOVA",
+        "LEXORIFT",
         "Учи языки, играя в космосе · Бесплатно в браузере",
         y_top=960,
     )
@@ -1118,7 +1118,7 @@ async def run_scenario_2(page, base_url: str, tmp_dir: Path) -> dict:
     )
     render_cta_card(
         ov_dir / "ov7.png",
-        "VOCANOVA",
+        "LEXORIFT",
         "DE · EN · ES · 8 языков · Играй в браузере",
         y_top=960,
     )
@@ -1227,7 +1227,7 @@ async def main_async(url: str, only: str):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Record VOCANOVA vertical Shorts videos")
+    parser = argparse.ArgumentParser(description="Record LEXORIFT vertical Shorts videos")
     parser.add_argument("--url", default=DEFAULT_URL, help="App URL to record")
     parser.add_argument(
         "--only",
