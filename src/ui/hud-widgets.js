@@ -177,23 +177,23 @@ export function updateTodayLearnedUI() {
 export function getLangFlagSvg(code) {
   switch (code) {
     case 'de':
-      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" aria-hidden="true"><clipPath id="flgDe"><rect width="24" height="16" rx="3"/></clipPath><g clip-path="url(#flgDe)"><rect width="24" height="5.4" y="0" fill="#111827"/><rect width="24" height="5.4" y="5.3" fill="#dc2626"/><rect width="24" height="5.4" y="10.6" fill="#facc15"/></g></svg>`;
+      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="24" height="5.5" y="0" fill="#111827"/><rect width="24" height="5.5" y="5.25" fill="#dc2626"/><rect width="24" height="5.5" y="10.5" fill="#facc15"/></svg>`;
     case 'en':
-      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" aria-hidden="true"><clipPath id="flgEn"><rect width="24" height="16" rx="3"/></clipPath><g clip-path="url(#flgEn)"><rect width="24" height="16" fill="#1e3a8a"/><path d="M0 0l24 16M24 0L0 16" stroke="#ffffff" stroke-width="3.2"/><path d="M0 0l24 16M24 0L0 16" stroke="#dc2626" stroke-width="1.6"/><path d="M12 0v16M0 8h24" stroke="#ffffff" stroke-width="5"/><path d="M12 0v16M0 8h24" stroke="#dc2626" stroke-width="3"/></g></svg>`;
+      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="24" height="16" fill="#1e3a8a"/><path d="M0 0l24 16M24 0L0 16" stroke="#ffffff" stroke-width="3.2"/><path d="M0 0l24 16M24 0L0 16" stroke="#dc2626" stroke-width="1.6"/><path d="M12 0v16M0 8h24" stroke="#ffffff" stroke-width="5"/><path d="M12 0v16M0 8h24" stroke="#dc2626" stroke-width="3"/></svg>`;
     case 'es':
-      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" aria-hidden="true"><clipPath id="flgEs"><rect width="24" height="16" rx="3"/></clipPath><g clip-path="url(#flgEs)"><rect width="24" height="16" fill="#dc2626"/><rect width="24" height="8" y="4" fill="#facc15"/><circle cx="7.5" cy="8" r="1.9" fill="#b45309"/></g></svg>`;
+      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="24" height="16" fill="#dc2626"/><rect width="24" height="8" y="4" fill="#facc15"/><circle cx="8.2" cy="8" r="1.9" fill="#b45309"/></svg>`;
     case 'ru':
-      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" aria-hidden="true"><clipPath id="flgRu"><rect width="24" height="16" rx="3"/></clipPath><g clip-path="url(#flgRu)"><rect width="24" height="5.4" y="0" fill="#f8fafc"/><rect width="24" height="5.4" y="5.3" fill="#2563eb"/><rect width="24" height="5.4" y="10.6" fill="#dc2626"/></g></svg>`;
+      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="24" height="5.5" y="0" fill="#f8fafc"/><rect width="24" height="5.5" y="5.25" fill="#2563eb"/><rect width="24" height="5.5" y="10.5" fill="#dc2626"/></svg>`;
     case 'uk':
-      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" aria-hidden="true"><clipPath id="flgUk"><rect width="24" height="16" rx="3"/></clipPath><g clip-path="url(#flgUk)"><rect width="24" height="8" y="0" fill="#0057b7"/><rect width="24" height="8" y="8" fill="#ffd700"/></g></svg>`;
+      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="24" height="8.2" y="0" fill="#0057b7"/><rect width="24" height="8" y="8" fill="#ffd700"/></svg>`;
     case 'tr':
-      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" aria-hidden="true"><clipPath id="flgTr"><rect width="24" height="16" rx="3"/></clipPath><g clip-path="url(#flgTr)"><rect width="24" height="16" fill="#e30a17"/><circle cx="10.2" cy="8" r="4" fill="#ffffff"/><circle cx="11.3" cy="8" r="3.2" fill="#e30a17"/><path d="M15.4 6.2l.5 1.3 1.4.1-1.1.8.4 1.3-1.2-.8-1.1.8.4-1.3-1.1-.8 1.4-.1.4-1.3Z" fill="#ffffff"/></g></svg>`;
+      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="24" height="16" fill="#e30a17"/><circle cx="10.2" cy="8" r="4" fill="#ffffff"/><circle cx="11.3" cy="8" r="3.2" fill="#e30a17"/><path d="M15.4 6.2l.5 1.3 1.4.1-1.1.8.4 1.3-1.2-.8-1.1.8.4-1.3-1.1-.8 1.4-.1.4-1.3Z" fill="#ffffff"/></svg>`;
     case 'he':
-      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" aria-hidden="true"><clipPath id="flgHe"><rect width="24" height="16" rx="3"/></clipPath><g clip-path="url(#flgHe)"><rect width="24" height="16" fill="#f8fafc"/><rect width="24" height="2.4" y="2" fill="#2563eb"/><rect width="24" height="2.4" y="11.6" fill="#2563eb"/><path d="M12 5.2l2.3 4H9.7l2.3-4Zm0 5.6l-2.3-4h4.6l-2.3 4Z" fill="none" stroke="#1d4ed8" stroke-width="0.9"/></g></svg>`;
+      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="24" height="16" fill="#f8fafc"/><rect width="24" height="2.4" y="2" fill="#2563eb"/><rect width="24" height="2.4" y="11.6" fill="#2563eb"/><path d="M12 5.2l2.3 4H9.7l2.3-4Zm0 5.6l-2.3-4h4.6l-2.3 4Z" fill="none" stroke="#1d4ed8" stroke-width="0.9"/></svg>`;
     case 'ar':
-      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" aria-hidden="true"><clipPath id="flgAr"><rect width="24" height="16" rx="3"/></clipPath><g clip-path="url(#flgAr)"><rect width="24" height="16" fill="#15803d"/><path d="M5.5 7.2h13" stroke="#f8fafc" stroke-width="1.5" stroke-linecap="round"/><path d="M6.5 10.6h11" stroke="#f8fafc" stroke-width="1.3" stroke-linecap="round"/><circle cx="9" cy="5" r="0.8" fill="#f8fafc"/><circle cx="12" cy="4.7" r="0.8" fill="#f8fafc"/><circle cx="15" cy="5" r="0.8" fill="#f8fafc"/></g></svg>`;
+      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="24" height="16" fill="#15803d"/><path d="M5.5 7.2h13" stroke="#f8fafc" stroke-width="1.5" stroke-linecap="round"/><path d="M6.5 10.6h11" stroke="#f8fafc" stroke-width="1.3" stroke-linecap="round"/><circle cx="9" cy="5" r="0.8" fill="#f8fafc"/><circle cx="12" cy="4.7" r="0.8" fill="#f8fafc"/><circle cx="15" cy="5" r="0.8" fill="#f8fafc"/></svg>`;
     default:
-      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" rx="3" fill="#1e293b"/></svg>`;
+      return `<svg class="svg-flag-icon" viewBox="0 0 24 16" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="24" height="16" fill="#1e293b"/></svg>`;
   }
 }
 

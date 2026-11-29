@@ -610,6 +610,25 @@ export const labelSettingsAuthBtn = document.getElementById('labelSettingsAuthBt
 export const btnAnkiSyncAuthHint = document.getElementById('btnAnkiSyncAuthHint');
 export const labelAnkiSyncAuthHint = document.getElementById('labelAnkiSyncAuthHint');
 
+// Мобильная панель быстрого выбора языка интерфейса и изучаемого языка
+export const mobileHomeLangBar = document.getElementById('mobileHomeLangBar');
+export const btnMobHomeNativeLang = document.getElementById('btnMobHomeNativeLang');
+export const labelMobLangUiPrefix = document.getElementById('labelMobLangUiPrefix');
+export const mobHomeNativeLangVal = document.getElementById('mobHomeNativeLangVal');
+export const btnMobHomeTargetLang = document.getElementById('btnMobHomeTargetLang');
+export const mobHomeTargetLangFlag = document.getElementById('mobHomeTargetLangFlag');
+export const labelMobLangLearnPrefix = document.getElementById('labelMobLangLearnPrefix');
+export const mobHomeTargetLangVal = document.getElementById('mobHomeTargetLangVal');
+export const mobileLangPickerDialog = document.getElementById('mobileLangPickerDialog');
+export const mobLangPickerBody = document.getElementById('mobLangPickerBody');
+export const mobLangPickerIcon = document.getElementById('mobLangPickerIcon');
+export const mobLangPickerTitle = document.getElementById('mobLangPickerTitle');
+export const mobLangPickerSub = document.getElementById('mobLangPickerSub');
+export const btnCloseMobLangPicker = document.getElementById('btnCloseMobLangPicker');
+export const mobLangPickerList = document.getElementById('mobLangPickerList');
+export const btnMobLangMoreCustom = document.getElementById('btnMobLangMoreCustom');
+export const labelMobLangMoreCustom = document.getElementById('labelMobLangMoreCustom');
+
 export const dom = {
   canvas,
   ctx,
@@ -1167,5 +1186,22 @@ export const dom = {
   btnOpenAuthFromSettings,
   labelSettingsAuthBtn,
   btnAnkiSyncAuthHint,
-  labelAnkiSyncAuthHint
+  labelAnkiSyncAuthHint,
+  mobileHomeLangBar,
+  btnMobHomeNativeLang,
+  labelMobLangUiPrefix,
+  mobHomeNativeLangVal,
+  btnMobHomeTargetLang,
+  mobHomeTargetLangFlag,
+  labelMobLangLearnPrefix,
+  mobHomeTargetLangVal,
+  mobileLangPickerDialog,
+  mobLangPickerBody,
+  mobLangPickerIcon,
+  mobLangPickerTitle,
+  mobLangPickerSub,
+  btnCloseMobLangPicker,
+  mobLangPickerList,
+  btnMobLangMoreCustom,
+  labelMobLangMoreCustom
 };

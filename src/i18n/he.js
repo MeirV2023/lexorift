@@ -425,5 +425,15 @@ export const HE_TEXT = {
   navAuthSignIn: 'כניסה',
   navAuthAccount: 'חשבון',
   settingsAuthBtn: 'התחברות עם Google',
-  ankiAuthSyncHint: 'התחברו עם Google (Gmail) כדי לסנכרן חפיסות Anki ו-FSRS-5 בין מכשירים ←'
+  ankiAuthSyncHint: 'התחברו עם Google (Gmail) כדי לסנכרן חפיסות Anki ו-FSRS-5 בין מכשירים ←',
+
+  // בורר שפות מהיר במסך הבית בנייד
+  mobLangUiPrefix: 'ממשק:',
+  mobLangLearnPrefix: 'לומד:',
+  mobLangUiModalTitle: 'שפת הממשק',
+  mobLangUiModalSub: 'בחרו את השפה לתפריטים ולממשק האפליקציה.',
+  mobLangTargetModalTitle: 'שפה ללימוד',
+  mobLangTargetModalSub: 'בחרו את השפה שברצונכם ללמוד.',
+  mobLangMoreCustom: 'שפות נוספות / חפיסת Anki…',
+  mobLangBarAria: 'שפת ממשק ושפת לימוד'
 };

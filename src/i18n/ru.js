@@ -463,5 +463,15 @@ export const RU_TEXT = {
   navAuthSignIn: 'Войти',
   navAuthAccount: 'Аккаунт',
   settingsAuthBtn: 'Войти через Google',
-  ankiAuthSyncHint: 'Войдите через Google (Gmail), чтобы ваши колоды Anki и FSRS-5 синхронизировались между устройствами →'
+  ankiAuthSyncHint: 'Войдите через Google (Gmail), чтобы ваши колоды Anki и FSRS-5 синхронизировались между устройствами →',
+
+  // Мобильный быстрый выбор языков на главном экране
+  mobLangUiPrefix: 'Меню:',
+  mobLangLearnPrefix: 'Учу:',
+  mobLangUiModalTitle: 'Язык интерфейса',
+  mobLangUiModalSub: 'Выберите язык для меню, кнопок и текстов приложения.',
+  mobLangTargetModalTitle: 'Язык для изучения',
+  mobLangTargetModalSub: 'Выберите язык, слова и курсы которого хотите учить.',
+  mobLangMoreCustom: 'Другой язык / своя колода Anki…',
+  mobLangBarAria: 'Язык интерфейса и изучаемый язык'
 };

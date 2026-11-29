@@ -205,6 +205,40 @@
 
       <!-- ПОДЭКРАН А: ГЛАВНЫЙ ДАШБОРД С ПРОМО-БОЕМ -->
       <div class="home-dashboard-view" id="homeDashboardView">
+      <!-- Мобильная панель быстрого выбора языка интерфейса и изучаемого языка (<= 768px) -->
+      <div class="mobile-home-lang-bar" id="mobileHomeLangBar" role="group" aria-label="Язык интерфейса и изучаемый язык">
+        <button type="button" class="mob-lang-trigger mob-lang-trigger-ui" id="btnMobHomeNativeLang" aria-haspopup="dialog" aria-controls="mobileLangPickerDialog">
+          <svg class="mob-lang-icon mob-lang-icon-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4.5" width="18" height="12.5" rx="2.2" />
+            <path d="M8.5 20h7M12 17v3" />
+          </svg>
+          <span class="mob-lang-copy">
+            <span class="mob-lang-prefix" id="labelMobLangUiPrefix">Меню:</span>
+            <strong class="mob-lang-val" id="mobHomeNativeLangVal">Русский</strong>
+          </span>
+          <svg class="mob-lang-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </button>
+
+        <span class="mob-lang-divider" aria-hidden="true"></span>
+
+        <button type="button" class="mob-lang-trigger mob-lang-trigger-learn" id="btnMobHomeTargetLang" aria-haspopup="dialog" aria-controls="mobileLangPickerDialog">
+          <svg class="mob-lang-icon mob-lang-icon-learn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 10L12 5 2 10l10 5 10-5Z" />
+            <path d="M6 12.2v4.3c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.3" />
+          </svg>
+          <span class="mob-lang-flag" id="mobHomeTargetLangFlag" aria-hidden="true"></span>
+          <span class="mob-lang-copy">
+            <span class="mob-lang-prefix" id="labelMobLangLearnPrefix">Учу:</span>
+            <strong class="mob-lang-val" id="mobHomeTargetLangVal">Немецкий</strong>
+          </span>
+          <svg class="mob-lang-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6l4 4 4-4" />
+          </svg>
+        </button>
+      </div>
+
       <!-- 2. Hero-секция: призыв к игре / карточка миссии слева + ЖИВОЕ ПРОМО-ОКНО КОРАБЛЯ справа -->
       <div class="home-hero-grid">
         <div class="home-hero-copy">
@@ -2273,6 +2307,36 @@
         </button>
       </div>
       <div id="dictFullList" class="overlay-Words-preview scrollable" style="max-height: 58vh;"></div>
+    </div>
+  </dialog>
+
+  <!-- Модальное окно: Быстрый выбор языка интерфейса / изучаемого языка (мобильный главный экран) -->
+  <dialog class="modern-dialog mob-lang-picker-dialog" id="mobileLangPickerDialog" closedby="any" aria-labelledby="mobLangPickerTitle">
+    <div class="mob-lang-picker-surface" id="mobLangPickerBody">
+      <div class="mob-lang-picker-header">
+        <div class="mob-lang-picker-title-wrap">
+          <span class="mob-lang-picker-icon" id="mobLangPickerIcon" aria-hidden="true"></span>
+          <h2 class="mob-lang-picker-title" id="mobLangPickerTitle">Язык интерфейса</h2>
+        </div>
+        <button type="button" class="mob-lang-picker-close" id="btnCloseMobLangPicker" aria-label="Закрыть">✕</button>
+      </div>
+      <p class="mob-lang-picker-sub" id="mobLangPickerSub">Выберите язык для меню, кнопок и текстов приложения.</p>
+      <div class="mob-lang-picker-list scrollable" id="mobLangPickerList" role="listbox"></div>
+      <button type="button" class="mob-lang-more-btn hidden" id="btnMobLangMoreCustom">
+        <span class="mob-lang-more-left">
+          <span class="mob-lang-more-globe" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <ellipse cx="12" cy="12" rx="4" ry="9" />
+              <path d="M3.5 9.2h17M3.5 14.8h17" />
+            </svg>
+          </span>
+          <span id="labelMobLangMoreCustom">Другой язык / своя колода Anki…</span>
+        </span>
+        <svg class="mob-lang-more-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7.5 4.5L13 10l-5.5 5.5" />
+        </svg>
+      </button>
     </div>
   </dialog>
 

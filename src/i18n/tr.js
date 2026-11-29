@@ -425,5 +425,15 @@ export const TR_TEXT = {
   navAuthSignIn: 'Giriş',
   navAuthAccount: 'Hesap',
   settingsAuthBtn: 'Google ile Giriş Yap',
-  ankiAuthSyncHint: 'Anki destelerinizi ve FSRS-5 belleğinizi cihazlar arasında eşitlemek için Google (Gmail) ile giriş yapın →'
+  ankiAuthSyncHint: 'Anki destelerinizi ve FSRS-5 belleğinizi cihazlar arasında eşitlemek için Google (Gmail) ile giriş yapın →',
+
+  // Mobil ana ekran hızlı dil seçici
+  mobLangUiPrefix: 'Menü:',
+  mobLangLearnPrefix: 'Öğren:',
+  mobLangUiModalTitle: 'Arayüz Dili',
+  mobLangUiModalSub: 'Uygulama menüleri ve arayüz için dili seçin.',
+  mobLangTargetModalTitle: 'Öğrenilecek Dil',
+  mobLangTargetModalSub: 'Öğrenmek istediğiniz dili seçin.',
+  mobLangMoreCustom: 'Diğer diller / Anki destesi…',
+  mobLangBarAria: 'Arayüz ve öğrenme dili'
 };

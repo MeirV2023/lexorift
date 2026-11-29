@@ -195,9 +195,26 @@ import {
   linkFooterCookies,
   linkFooterPrivacy,
   linkFooterTerms,
+  btnCloseMobLangPicker,
+  btnMobHomeNativeLang,
+  btnMobHomeTargetLang,
+  btnMobLangMoreCustom,
+  labelMobLangLearnPrefix,
+  labelMobLangMoreCustom,
+  labelMobLangUiPrefix,
   mobileHeroArtArticle,
   mobileHeroArtWord,
+  mobileHomeLangBar,
+  mobileLangPickerDialog,
+  mobHomeNativeLangVal,
+  mobHomeTargetLangFlag,
+  mobHomeTargetLangVal,
   mobHudWaveText,
+  mobLangPickerBody,
+  mobLangPickerIcon,
+  mobLangPickerList,
+  mobLangPickerSub,
+  mobLangPickerTitle,
   navLangCode,
   navLangDropdownMenu,
   navLangDropdownWrap,
@@ -255,6 +272,7 @@ import {
 import { openDecksPage, renderCourseBrowserModal, renderDecksPage } from './decks-page.js';
 import {
   onTtsStatusChanged,
+  openCustomWordsModal,
   openGameSettingsModal,
   openStatsModal,
   renderFullDictionary,
@@ -269,6 +287,110 @@ import { openAuthPage, renderAuthPage, updateAuthNavButton } from './auth-page.j
 import { applyCookieConsentLocalization, openCookiePrefsModal } from './cookie-consent.js';
 
 let _resizeBound = false;
+let _mobLangPickerMode = 'native';
+
+const NATIVE_ENDONYMS = {
+  en: 'English',
+  de: 'Deutsch',
+  ru: 'Русский',
+  es: 'Español',
+  uk: 'Українська',
+  tr: 'Türkçe',
+  he: 'עברית',
+  ar: 'العربية'
+};
+
+const NATIVE_PICKER_ORDER = ['en', 'de', 'ru', 'es', 'uk', 'tr', 'he', 'ar'];
+
+const MOB_PICKER_MONITOR_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12.5" rx="2.2"/><path d="M8.5 20h7M12 17v3"/></svg>`;
+const MOB_PICKER_GRADCAP_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5Z"/><path d="M6 12.2v4.3c0 1.6 2.7 3 6 3s6-1.4 6-3v-4.3"/><path d="M22 10v5"/></svg>`;
+const MOB_PICKER_CHECK_SVG = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.4l3 3 6-6.2"/></svg>`;
+
+function renderMobileLangPicker(mode = _mobLangPickerMode) {
+  if (!mobileLangPickerDialog || !mobLangPickerList) return;
+  const isNative = mode !== 'target';
+  _mobLangPickerMode = isNative ? 'native' : 'target';
+  const tr = t();
+
+  if (mobLangPickerBody) {
+    mobLangPickerBody.dir = isRtlUI() ? 'rtl' : 'ltr';
+  }
+  if (mobLangPickerIcon) {
+    mobLangPickerIcon.innerHTML = isNative ? MOB_PICKER_MONITOR_SVG : MOB_PICKER_GRADCAP_SVG;
+  }
+  if (mobLangPickerTitle) {
+    mobLangPickerTitle.textContent = isNative
+      ? (tr.mobLangUiModalTitle || 'Interface Language')
+      : (tr.mobLangTargetModalTitle || 'Language to Learn');
+  }
+  if (mobLangPickerSub) {
+    mobLangPickerSub.textContent = isNative
+      ? (tr.mobLangUiModalSub || '')
+      : (tr.mobLangTargetModalSub || '');
+  }
+  if (btnMobLangMoreCustom) {
+    btnMobLangMoreCustom.classList.toggle('hidden', isNative);
+  }
+  if (labelMobLangMoreCustom && tr.mobLangMoreCustom) {
+    labelMobLangMoreCustom.textContent = tr.mobLangMoreCustom;
+  }
+
+  const codes = isNative ? NATIVE_PICKER_ORDER : ALL_LANG_CODES;
+  const activeCode = isNative ? state.nativeLang : state.targetLang;
+
+  mobLangPickerList.innerHTML = '';
+  codes.forEach(code => {
+    const isSelected = code === activeCode;
+    const tMeta = TARGET_LANG_META[code];
+    const displayName = isNative
+      ? (NATIVE_ENDONYMS[code] || code.toUpperCase())
+      : ((tMeta && (tMeta.names[state.nativeLang] || tMeta.names.en)) || code.toUpperCase());
+    const itemDir = isNative
+      ? (code === 'he' || code === 'ar' ? 'rtl' : 'ltr')
+      : (isRtlUI() ? 'rtl' : 'ltr');
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mob-lang-option' + (isSelected ? ' active' : '');
+    btn.setAttribute('role', 'option');
+    btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+    btn.dataset.langCode = code;
+    btn.innerHTML = `
+      <span class="mob-lang-opt-left">
+        <span class="mob-lang-opt-flag" aria-hidden="true">${getLangFlagSvg(code)}</span>
+        <span class="mob-lang-opt-name" lang="${escapeHtml(isNative ? code : state.nativeLang)}" dir="${itemDir}">${escapeHtml(displayName)}</span>
+      </span>
+      <span class="mob-lang-opt-check" aria-hidden="true">${MOB_PICKER_CHECK_SVG}</span>
+    `;
+    btn.addEventListener('click', () => {
+      sound.init();
+      if (mobileLangPickerDialog.open) {
+        mobileLangPickerDialog.close();
+      }
+      if (isNative) {
+        setNativeLanguage(code);
+      } else {
+        setTargetLanguage(code);
+      }
+    });
+    mobLangPickerList.appendChild(btn);
+  });
+}
+
+function openMobileLangPicker(mode) {
+  if (!mobileLangPickerDialog) return;
+  closeAllHomeDropdowns();
+  renderMobileLangPicker(mode);
+  if (!mobileLangPickerDialog.open) {
+    mobileLangPickerDialog.showModal();
+  }
+  requestAnimationFrame(() => {
+    const activeBtn = mobLangPickerList && mobLangPickerList.querySelector('.mob-lang-option.active');
+    if (activeBtn && activeBtn.scrollIntoView) {
+      activeBtn.scrollIntoView({ block: 'nearest' });
+    }
+  });
+}
 
 function closeAllHomeDropdowns() {
   if (navLangDropdownMenu) {
@@ -344,6 +466,38 @@ function syncDropdownTriggerLabels() {
         flagEl.innerHTML = getLangFlagSvg(code);
       }
     });
+  }
+
+  // Мобильная панель быстрого выбора языков на главном экране
+  const tr = t();
+  const nativeEndonym = NATIVE_ENDONYMS[state.nativeLang] || state.nativeLang.toUpperCase();
+  const targetDisplayName = targetMeta.names[state.nativeLang] || targetMeta.names.en;
+  if (mobileHomeLangBar && tr.mobLangBarAria) {
+    mobileHomeLangBar.setAttribute('aria-label', tr.mobLangBarAria);
+  }
+  if (labelMobLangUiPrefix && tr.mobLangUiPrefix) {
+    labelMobLangUiPrefix.textContent = tr.mobLangUiPrefix;
+  }
+  if (mobHomeNativeLangVal) {
+    mobHomeNativeLangVal.textContent = nativeEndonym;
+  }
+  if (btnMobHomeNativeLang) {
+    btnMobHomeNativeLang.setAttribute('aria-label', `${tr.mobLangUiModalTitle || 'UI'}: ${nativeEndonym}`);
+  }
+  if (mobHomeTargetLangFlag) {
+    mobHomeTargetLangFlag.innerHTML = getLangFlagSvg(state.targetLang);
+  }
+  if (labelMobLangLearnPrefix && tr.mobLangLearnPrefix) {
+    labelMobLangLearnPrefix.textContent = tr.mobLangLearnPrefix;
+  }
+  if (mobHomeTargetLangVal) {
+    mobHomeTargetLangVal.textContent = targetDisplayName;
+  }
+  if (btnMobHomeTargetLang) {
+    btnMobHomeTargetLang.setAttribute('aria-label', `${tr.mobLangTargetModalTitle || 'Learn'}: ${targetDisplayName}`);
+  }
+  if (mobileLangPickerDialog && mobileLangPickerDialog.open) {
+    renderMobileLangPicker(_mobLangPickerMode);
   }
 }
 
@@ -519,6 +673,7 @@ export function applyStaticUILocalization() {
   if (gameSettingsDialogBody) gameSettingsDialogBody.dir = isRtl ? 'rtl' : 'ltr';
   if (statsDialogBody) statsDialogBody.dir = isRtl ? 'rtl' : 'ltr';
   if (leaderboardDialogBody) leaderboardDialogBody.dir = isRtl ? 'rtl' : 'ltr';
+  if (mobLangPickerBody) mobLangPickerBody.dir = isRtl ? 'rtl' : 'ltr';
 
   if (labelNativeFilter) labelNativeFilter.textContent = tr.nativeFilterLabel;
   if (labelTargetFilter) labelTargetFilter.textContent = tr.chooseLangTitle;
@@ -868,7 +1023,8 @@ export function resumePlayIfAllDialogsClosed() {
     (gameSettingsDialog && gameSettingsDialog.open) ||
     (statsDialog && statsDialog.open) ||
     (leaderboardDialog && leaderboardDialog.open) ||
-    (cookiePrefsDialog && cookiePrefsDialog.open)
+    (cookiePrefsDialog && cookiePrefsDialog.open) ||
+    (mobileLangPickerDialog && mobileLangPickerDialog.open)
   );
   syncMobileBottomNavUI();
   if (!anyOpen && state.screenMode === 'play' && state.running && centerOverlay.classList.contains('hidden')) {
@@ -885,7 +1041,8 @@ export function closeAllTopDialogs() {
     gameSettingsDialog,
     statsDialog,
     leaderboardDialog,
-    cookiePrefsDialog
+    cookiePrefsDialog,
+    mobileLangPickerDialog
   ].forEach(dlg => {
     if (dlg && dlg.open) dlg.close();
   });
@@ -1168,6 +1325,43 @@ export function bindNavigationEvents() {
   bindInteractiveStep(homeStepItem2, () => launchFromTitleScreen());
   bindInteractiveStep(homeStepItem3, () => openGameSettingsModal());
 
+  // Мобильная панель быстрого выбора языка интерфейса и изучаемого языка
+  if (btnMobHomeNativeLang) {
+    btnMobHomeNativeLang.addEventListener('click', () => {
+      sound.init();
+      openMobileLangPicker('native');
+      btnMobHomeNativeLang.blur();
+    });
+  }
+  if (btnMobHomeTargetLang) {
+    btnMobHomeTargetLang.addEventListener('click', () => {
+      sound.init();
+      openMobileLangPicker('target');
+      btnMobHomeTargetLang.blur();
+    });
+  }
+  if (btnCloseMobLangPicker && mobileLangPickerDialog) {
+    btnCloseMobLangPicker.addEventListener('click', () => {
+      mobileLangPickerDialog.close();
+    });
+  }
+  if (mobileLangPickerDialog) {
+    mobileLangPickerDialog.addEventListener('click', (e) => {
+      if (e.target === mobileLangPickerDialog) {
+        mobileLangPickerDialog.close();
+      }
+    });
+  }
+  if (btnMobLangMoreCustom) {
+    btnMobLangMoreCustom.addEventListener('click', () => {
+      sound.init();
+      if (mobileLangPickerDialog && mobileLangPickerDialog.open) {
+        mobileLangPickerDialog.close();
+      }
+      openCustomWordsModal('anki');
+      btnMobLangMoreCustom.blur();
+    });
+  }
 
   [
     courseBrowserDialog,
@@ -1176,7 +1370,8 @@ export function bindNavigationEvents() {
     dictDialog,
     gameSettingsDialog,
     statsDialog,
-    leaderboardDialog
+    leaderboardDialog,
+    mobileLangPickerDialog
   ].forEach(dlg => {
     if (!dlg) return;
     dlg.addEventListener('close', resumePlayIfAllDialogsClosed);

@@ -425,5 +425,15 @@ export const ES_TEXT = {
   navAuthSignIn: 'Entrar',
   navAuthAccount: 'Cuenta',
   settingsAuthBtn: 'Entrar con Google',
-  ankiAuthSyncHint: 'Inicia sesión con Google (Gmail) para sincronizar tus mazos Anki y FSRS-5 entre dispositivos →'
+  ankiAuthSyncHint: 'Inicia sesión con Google (Gmail) para sincronizar tus mazos Anki y FSRS-5 entre dispositivos →',
+
+  // Selector rápido de idiomas en inicio móvil
+  mobLangUiPrefix: 'Menú:',
+  mobLangLearnPrefix: 'Aprendo:',
+  mobLangUiModalTitle: 'Idioma de la interfaz',
+  mobLangUiModalSub: 'Elige el idioma para los menús y la interfaz de la app.',
+  mobLangTargetModalTitle: 'Idioma para aprender',
+  mobLangTargetModalSub: 'Elige el idioma que quieres estudiar.',
+  mobLangMoreCustom: 'Más idiomas / mazo Anki…',
+  mobLangBarAria: 'Idioma de interfaz y aprendizaje'
 };

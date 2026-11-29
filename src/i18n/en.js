@@ -425,5 +425,15 @@ export const EN_TEXT = {
   navAuthSignIn: 'Sign in',
   navAuthAccount: 'Account',
   settingsAuthBtn: 'Sign in with Google',
-  ankiAuthSyncHint: 'Sign in with Google (Gmail) to sync your Anki decks & FSRS-5 across devices →'
+  ankiAuthSyncHint: 'Sign in with Google (Gmail) to sync your Anki decks & FSRS-5 across devices →',
+
+  // Mobile Home Quick Language Switcher
+  mobLangUiPrefix: 'UI:',
+  mobLangLearnPrefix: 'Learn:',
+  mobLangUiModalTitle: 'Interface Language',
+  mobLangUiModalSub: 'Choose the language for the app menus and interface.',
+  mobLangTargetModalTitle: 'Language to Learn',
+  mobLangTargetModalSub: 'Choose the language you want to study.',
+  mobLangMoreCustom: 'More languages / Anki deck…',
+  mobLangBarAria: 'Interface and learning language'
 };

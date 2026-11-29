@@ -427,5 +427,15 @@ export const AR_TEXT = {
   navAuthSignIn: 'دخول',
   navAuthAccount: 'الحساب',
   settingsAuthBtn: 'تسجيل عبر Google',
-  ankiAuthSyncHint: 'سجّل الدخول عبر Google (Gmail) لمزامنة مجموعات Anki وذاكرة FSRS-5 بين أجهزتك ←'
+  ankiAuthSyncHint: 'سجّل الدخول عبر Google (Gmail) لمزامنة مجموعات Anki وذاكرة FSRS-5 بين أجهزتك ←',
+
+  // محدد اللغات السريع في الشاشة الرئيسية للجوال
+  mobLangUiPrefix: 'واجهة:',
+  mobLangLearnPrefix: 'أتعلّم:',
+  mobLangUiModalTitle: 'لغة الواجهة',
+  mobLangUiModalSub: 'اختر اللغة لقوائم وواجهة التطبيق.',
+  mobLangTargetModalTitle: 'اللغة التي تتعلمها',
+  mobLangTargetModalSub: 'اختر اللغة التي تريد دراستها.',
+  mobLangMoreCustom: 'لغات أخرى / مجموعة Anki…',
+  mobLangBarAria: 'لغة الواجهة ولغة التعلم'
 };

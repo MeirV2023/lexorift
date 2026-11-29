@@ -425,5 +425,15 @@ export const DE_TEXT = {
   navAuthSignIn: 'Anmelden',
   navAuthAccount: 'Konto',
   settingsAuthBtn: 'Mit Google anmelden',
-  ankiAuthSyncHint: 'Melde dich mit Google (Gmail) an, um Anki-Decks & FSRS-5 geräteübergreifend zu sichern →'
+  ankiAuthSyncHint: 'Melde dich mit Google (Gmail) an, um Anki-Decks & FSRS-5 geräteübergreifend zu sichern →',
+
+  // Mobile Sprachauswahl auf dem Startbildschirm
+  mobLangUiPrefix: 'Menü:',
+  mobLangLearnPrefix: 'Lerne:',
+  mobLangUiModalTitle: 'App-Sprache',
+  mobLangUiModalSub: 'Wähle die Sprache für Menüs und die Benutzeroberfläche.',
+  mobLangTargetModalTitle: 'Lernsprache',
+  mobLangTargetModalSub: 'Wähle die Sprache aus, die du lernen möchtest.',
+  mobLangMoreCustom: 'Weitere Sprachen / Anki-Deck…',
+  mobLangBarAria: 'Oberflächen- und Lernsprache'
 };
