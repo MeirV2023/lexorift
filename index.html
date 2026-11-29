@@ -132,21 +132,6 @@
             </svg>
             <span id="labelNavDecks">Мои колоды</span>
           </button>
-          <button type="button" class="home-nav-pill" id="btnNavStats">
-            <svg class="nav-pill-svg icon-stats" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="4" y="13" width="3.5" height="7" rx="1" fill="#818cf8"/>
-              <rect x="10.25" y="9" width="3.5" height="11" rx="1" fill="#a78bfa"/>
-              <rect x="16.5" y="4.5" width="3.5" height="15.5" rx="1" fill="#38bdf8"/>
-            </svg>
-            <span id="labelNavStats">Статистика</span>
-          </button>
-          <button type="button" class="home-nav-pill" id="btnNavLeaderboard">
-            <svg class="nav-pill-svg icon-trophy" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M7 4.5h10v5a5 5 0 0 1-10 0v-5Z" fill="#fbbf24" fill-opacity="0.22" stroke="#fcd34d" stroke-width="1.7"/>
-              <path d="M7 6.5H4.5a1.5 1.5 0 0 0-1.5 1.5v1.2A3 3 0 0 0 6 12h1M17 6.5h2.5A1.5 1.5 0 0 1 21 8v1.2A3 3 0 0 1 18 12h-1M12 14.5V19M8.5 19.5h7" stroke="#fcd34d" stroke-width="1.7" stroke-linecap="round"/>
-            </svg>
-            <span id="labelNavLeaderboard">Рейтинг</span>
-          </button>
           <button type="button" class="home-nav-pill" id="btnNavBlog">
             <svg class="nav-pill-svg icon-blog" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <rect x="4" y="4" width="16" height="16" rx="3" fill="#2dd4bf" fill-opacity="0.2" stroke="#5eead4" stroke-width="1.7"/>
@@ -161,15 +146,55 @@
             </svg>
             <span id="labelNavSurvey">Опрос</span>
           </button>
-          <button type="button" class="home-nav-pill" id="btnNavAbout">
-            <svg class="nav-pill-svg icon-about" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M12 3.2l2.1 5.3 5.7.5-4.3 3.7 1.3 5.6L12 15.3l-4.8 3 1.3-5.6-4.3-3.7 5.7-.5L12 3.2Z" fill="#c084fc" fill-opacity="0.24" stroke="#d8b4fe" stroke-width="1.7" stroke-linejoin="round"/>
-            </svg>
-            <span id="labelNavAbout">О проекте</span>
-          </button>
-          <button type="button" class="home-nav-pill admin-nav-pill" id="btnNavAdmin" title="Супер-Админ: создание уроков, AI-перевод и распределение категорий">
-            👑 <span id="labelNavAdmin">Админ</span>
-          </button>
+
+          <div class="nav-more-dropdown" id="navMoreDropdownWrap">
+            <button type="button" class="home-nav-pill nav-more-trigger" id="btnNavMoreToggle" aria-expanded="false" aria-haspopup="menu" aria-controls="navMoreDropdownMenu">
+              <svg class="nav-pill-svg icon-more" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="6.5" height="6.5" rx="1.8" fill="#38bdf8" fill-opacity="0.24" stroke="#7dd3fc" stroke-width="1.6"/>
+                <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8" fill="#a78bfa" fill-opacity="0.24" stroke="#c4b5fd" stroke-width="1.6"/>
+                <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8" fill="#fbbf24" fill-opacity="0.22" stroke="#fcd34d" stroke-width="1.6"/>
+                <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8" fill="#2dd4bf" fill-opacity="0.24" stroke="#5eead4" stroke-width="1.6"/>
+              </svg>
+              <span id="labelNavMore">Ещё</span>
+              <svg class="nav-more-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 6l4 4 4-4"/>
+              </svg>
+            </button>
+
+            <div class="nav-more-menu hidden" id="navMoreDropdownMenu" role="menu">
+              <button type="button" class="nav-more-item" id="btnNavStats" role="menuitem">
+                <span class="nav-more-item-icon is-stats" aria-hidden="true">
+                  <svg class="nav-pill-svg icon-stats" viewBox="0 0 24 24" fill="none">
+                    <rect x="4" y="13" width="3.5" height="7" rx="1" fill="#818cf8"/>
+                    <rect x="10.25" y="9" width="3.5" height="11" rx="1" fill="#a78bfa"/>
+                    <rect x="16.5" y="4.5" width="3.5" height="15.5" rx="1" fill="#38bdf8"/>
+                  </svg>
+                </span>
+                <span class="nav-more-item-label" id="labelNavStats">Статистика</span>
+              </button>
+              <button type="button" class="nav-more-item" id="btnNavLeaderboard" role="menuitem">
+                <span class="nav-more-item-icon is-trophy" aria-hidden="true">
+                  <svg class="nav-pill-svg icon-trophy" viewBox="0 0 24 24" fill="none">
+                    <path d="M7 4.5h10v5a5 5 0 0 1-10 0v-5Z" fill="#fbbf24" fill-opacity="0.22" stroke="#fcd34d" stroke-width="1.7"/>
+                    <path d="M7 6.5H4.5a1.5 1.5 0 0 0-1.5 1.5v1.2A3 3 0 0 0 6 12h1M17 6.5h2.5A1.5 1.5 0 0 1 21 8v1.2A3 3 0 0 1 18 12h-1M12 14.5V19M8.5 19.5h7" stroke="#fcd34d" stroke-width="1.7" stroke-linecap="round"/>
+                  </svg>
+                </span>
+                <span class="nav-more-item-label" id="labelNavLeaderboard">Рейтинг</span>
+              </button>
+              <button type="button" class="nav-more-item" id="btnNavAbout" role="menuitem">
+                <span class="nav-more-item-icon is-about" aria-hidden="true">
+                  <svg class="nav-pill-svg icon-about" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3.2l2.1 5.3 5.7.5-4.3 3.7 1.3 5.6L12 15.3l-4.8 3 1.3-5.6-4.3-3.7 5.7-.5L12 3.2Z" fill="#c084fc" fill-opacity="0.24" stroke="#d8b4fe" stroke-width="1.7" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span class="nav-more-item-label" id="labelNavAbout">О проекте</span>
+              </button>
+              <button type="button" class="nav-more-item admin-nav-pill" id="btnNavAdmin" role="menuitem" title="Супер-Админ: создание уроков, AI-перевод и распределение категорий">
+                <span class="nav-more-item-icon is-admin" aria-hidden="true">👑</span>
+                <span class="nav-more-item-label" id="labelNavAdmin">Админ</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="home-nav-right">
@@ -1349,7 +1374,73 @@
     <!-- Всплывающее меню быстрых действий колоды по кнопке ⋮ -->
     <div class="deck-action-menu hidden" id="deckContextMenu" role="menu" aria-label="Действия с колодой"></div>
 
-    <!-- Мобильная нижняя панель навигации (5 вкладок: Главная · Играть · Колоды · Статистика · О проекте) -->
+    <!-- Выдвижное мобильное меню (Блог · Опрос · Рейтинг · О проекте · Настройки) -->
+    <div class="mobile-more-backdrop hidden" id="mobileMoreBackdrop" aria-hidden="true"></div>
+    <div class="mobile-more-sheet hidden" id="mobileMoreSheet" role="dialog" aria-modal="false" aria-labelledby="mobileMoreSheetTitle">
+      <div class="mob-more-sheet-handle" aria-hidden="true"></div>
+      <div class="mob-more-sheet-header">
+        <span class="mob-more-sheet-title" id="mobileMoreSheetTitle">Меню</span>
+        <button type="button" class="mob-more-sheet-close" id="btnCloseMobMoreSheet" aria-label="Закрыть">✕</button>
+      </div>
+
+      <div class="mob-more-sheet-featured">
+        <button type="button" class="mob-more-card is-blog" id="btnMobSheetBlog">
+          <span class="mob-more-card-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="4" width="16" height="16" rx="3" fill="#2dd4bf" fill-opacity="0.22" stroke="#5eead4" stroke-width="1.8"/>
+              <path d="M8 9h8M8 13h8M8 16.5h5" stroke="#99f6e4" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="mob-more-card-label" id="labelMobSheetBlog">Блог</span>
+        </button>
+
+        <button type="button" class="mob-more-card is-survey" id="btnMobSheetSurvey">
+          <span class="mob-more-card-orb" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16H10l-4 3.5V16H7a2.5 2.5 0 0 1-2.5-2.5v-7Z" fill="#a78bfa" fill-opacity="0.24" stroke="#c4b5fd" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M8.5 9.5h7M8.5 12.5h4.5" stroke="#ddd6fe" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="mob-more-card-label" id="labelMobSheetSurvey">Опрос</span>
+        </button>
+      </div>
+
+      <div class="mob-more-sheet-list">
+        <button type="button" class="mob-more-row" id="btnMobSheetLeaderboard">
+          <span class="mob-more-row-icon is-trophy" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7 4.5h10v5a5 5 0 0 1-10 0v-5Z" fill="#fbbf24" fill-opacity="0.24" stroke="#fcd34d" stroke-width="1.75"/>
+              <path d="M7 6.5H4.5a1.5 1.5 0 0 0-1.5 1.5v1.2A3 3 0 0 0 6 12h1M17 6.5h2.5A1.5 1.5 0 0 1 21 8v1.2A3 3 0 0 1 18 12h-1M12 14.5V19M8.5 19.5h7" stroke="#fcd34d" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="mob-more-row-label" id="labelMobSheetLeaderboard">Рейтинг</span>
+          <span class="mob-more-row-arrow dir-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <button type="button" class="mob-more-row" id="btnMobSheetAbout">
+          <span class="mob-more-row-icon is-about" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3.2l2.1 5.3 5.7.5-4.3 3.7 1.3 5.6L12 15.3l-4.8 3 1.3-5.6-4.3-3.7 5.7-.5L12 3.2Z" fill="#c084fc" fill-opacity="0.24" stroke="#d8b4fe" stroke-width="1.75" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="mob-more-row-label" id="labelMobSheetAbout">О проекте</span>
+          <span class="mob-more-row-arrow dir-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <button type="button" class="mob-more-row" id="btnMobSheetSettings">
+          <span class="mob-more-row-icon is-settings" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8.5" r="3.4" fill="#38bdf8" fill-opacity="0.22"/>
+              <path d="M5.5 19.2c1.1-3 3.5-4.5 6.5-4.5s5.4 1.5 6.5 4.5"/>
+            </svg>
+          </span>
+          <span class="mob-more-row-label" id="labelMobSheetSettings">Профиль и настройки</span>
+          <span class="mob-more-row-arrow dir-arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильная нижняя панель навигации (5 вкладок: Главная · Играть · Колоды · Статистика · Меню) -->
     <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Мобильная навигация">
       <button type="button" class="mob-nav-item active" id="btnMobNavHome" data-mob-tab="home">
         <span class="mob-nav-icon-wrap">
@@ -1394,15 +1485,16 @@
         <span class="mob-nav-label" id="labelMobNavStats">Статистика</span>
       </button>
 
-      <button type="button" class="mob-nav-item" id="btnMobNavAbout" data-mob-tab="about">
+      <button type="button" class="mob-nav-item" id="btnMobNavAbout" data-mob-tab="more" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobileMoreSheet">
         <span class="mob-nav-icon-wrap">
           <svg class="mob-nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M12 16v-4" />
-            <circle cx="12" cy="8.2" r="0.7" fill="currentColor" stroke="none" />
+            <rect x="3.5" y="3.5" width="7" height="7" rx="2" />
+            <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+            <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
+            <rect x="13.5" y="13.5" width="7" height="7" rx="2" />
           </svg>
         </span>
-        <span class="mob-nav-label" id="labelMobNavAbout">О проекте</span>
+        <span class="mob-nav-label" id="labelMobNavAbout">Меню</span>
       </button>
     </nav>
   </section>

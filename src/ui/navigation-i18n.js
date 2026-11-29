@@ -55,10 +55,30 @@ import {
   btnNavDecks,
   btnNavHome,
   btnNavLangToggle,
+  btnNavLeaderboard,
+  btnNavMoreToggle,
   btnNavPlay,
+  btnNavStats,
   btnNavSurvey,
   blogPageView,
   surveyPageView,
+  navMoreDropdownWrap,
+  labelNavMore,
+  navMoreDropdownMenu,
+  mobileMoreBackdrop,
+  mobileMoreSheet,
+  mobileMoreSheetTitle,
+  btnCloseMobMoreSheet,
+  btnMobSheetBlog,
+  labelMobSheetBlog,
+  btnMobSheetSurvey,
+  labelMobSheetSurvey,
+  btnMobSheetLeaderboard,
+  labelMobSheetLeaderboard,
+  btnMobSheetAbout,
+  labelMobSheetAbout,
+  btnMobSheetSettings,
+  labelMobSheetSettings,
   btnOpenCookiePrefs,
   btnSaveAnkiToDecks,
   btnSaveCustomWords,
@@ -280,6 +300,7 @@ import {
   onTtsStatusChanged,
   openCustomWordsModal,
   openGameSettingsModal,
+  openLeaderboardModal,
   openStatsModal,
   renderFullDictionary,
   renderGameSettingsModal,
@@ -399,6 +420,43 @@ function openMobileLangPicker(mode) {
   });
 }
 
+function closeMobileMoreSheet() {
+  if (mobileMoreSheet) {
+    mobileMoreSheet.classList.add('hidden');
+  }
+  if (mobileMoreBackdrop) {
+    mobileMoreBackdrop.classList.add('hidden');
+  }
+  if (btnMobNavAbout) {
+    btnMobNavAbout.setAttribute('aria-expanded', 'false');
+  }
+}
+
+function openMobileMoreSheet() {
+  if (!mobileMoreSheet) return;
+  closeAllHomeDropdowns();
+  mobileMoreSheet.dir = isRtlUI() ? 'rtl' : 'ltr';
+  mobileMoreSheet.classList.remove('hidden');
+  if (mobileMoreBackdrop) {
+    mobileMoreBackdrop.classList.remove('hidden');
+  }
+  if (btnMobNavAbout) {
+    btnMobNavAbout.setAttribute('aria-expanded', 'true');
+  }
+  syncMobileBottomNavUI('about');
+}
+
+function toggleMobileMoreSheet() {
+  if (!mobileMoreSheet) return;
+  const isHidden = mobileMoreSheet.classList.contains('hidden');
+  if (isHidden) {
+    openMobileMoreSheet();
+  } else {
+    closeMobileMoreSheet();
+    syncMobileBottomNavUI();
+  }
+}
+
 function closeAllHomeDropdowns() {
   if (navLangDropdownMenu) {
     navLangDropdownMenu.classList.add('hidden');
@@ -406,6 +464,13 @@ function closeAllHomeDropdowns() {
   if (btnNavLangToggle) {
     btnNavLangToggle.setAttribute('aria-expanded', 'false');
   }
+  if (navMoreDropdownMenu) {
+    navMoreDropdownMenu.classList.add('hidden');
+  }
+  if (btnNavMoreToggle) {
+    btnNavMoreToggle.setAttribute('aria-expanded', 'false');
+  }
+  closeMobileMoreSheet();
   if (targetLangDropdownMenu) {
     targetLangDropdownMenu.classList.add('hidden');
   }
@@ -674,6 +739,8 @@ export function applyStaticUILocalization() {
   if (aboutPageView) aboutPageView.dir = isRtl ? 'rtl' : 'ltr';
   if (blogPageView) blogPageView.dir = isRtl ? 'rtl' : 'ltr';
   if (surveyPageView) surveyPageView.dir = isRtl ? 'rtl' : 'ltr';
+  if (navMoreDropdownMenu) navMoreDropdownMenu.dir = isRtl ? 'rtl' : 'ltr';
+  if (mobileMoreSheet) mobileMoreSheet.dir = isRtl ? 'rtl' : 'ltr';
   if (overlayCard) overlayCard.dir = isRtl ? 'rtl' : 'ltr';
   if (catalogDialogBody) catalogDialogBody.dir = isRtl ? 'rtl' : 'ltr';
   if (customDialogBody) customDialogBody.dir = isRtl ? 'rtl' : 'ltr';
@@ -703,6 +770,7 @@ export function applyStaticUILocalization() {
   if (labelNavLeaderboard) labelNavLeaderboard.textContent = tr.navLeaderboard;
   if (labelNavBlog && tr.navBlog) labelNavBlog.textContent = tr.navBlog;
   if (labelNavSurvey && tr.navSurvey) labelNavSurvey.textContent = tr.navSurvey;
+  if (labelNavMore && tr.navMore) labelNavMore.textContent = tr.navMore;
   if (labelNavAbout && tr.navAbout) labelNavAbout.textContent = tr.navAbout;
   if (labelNavAdmin) labelNavAdmin.textContent = tr.navAdmin;
   if (btnAdminLockMode && tr.adminLockBtn) btnAdminLockMode.textContent = tr.adminLockBtn;
@@ -761,6 +829,12 @@ export function applyStaticUILocalization() {
   if (labelMobNavDecks && tr.mobNavDecks) labelMobNavDecks.textContent = tr.mobNavDecks;
   if (labelMobNavStats && tr.mobNavStats) labelMobNavStats.textContent = tr.mobNavStats;
   if (labelMobNavAbout && tr.mobNavAbout) labelMobNavAbout.textContent = tr.mobNavAbout;
+  if (mobileMoreSheetTitle && tr.mobMoreMenuTitle) mobileMoreSheetTitle.textContent = tr.mobMoreMenuTitle;
+  if (labelMobSheetBlog && tr.navBlog) labelMobSheetBlog.textContent = tr.navBlog;
+  if (labelMobSheetSurvey && tr.navSurvey) labelMobSheetSurvey.textContent = tr.navSurvey;
+  if (labelMobSheetLeaderboard && tr.navLeaderboard) labelMobSheetLeaderboard.textContent = tr.navLeaderboard;
+  if (labelMobSheetAbout && tr.navAbout) labelMobSheetAbout.textContent = tr.navAbout;
+  if (labelMobSheetSettings && tr.mobSheetSettings) labelMobSheetSettings.textContent = tr.mobSheetSettings;
 
   if (labelQuickStartTitle) labelQuickStartTitle.textContent = tr.popularCoursesTitle || tr.quickStartTitle;
   if (labelQuickAnkiBtn) labelQuickAnkiBtn.textContent = tr.quickAnkiBtn;
@@ -956,13 +1030,16 @@ export function applyStaticUILocalization() {
 }
 
 export function syncMobileBottomNavUI(overrideTab = '') {
+  const sheetOpen = Boolean(mobileMoreSheet && !mobileMoreSheet.classList.contains('hidden'));
   let activeTab = overrideTab;
   if (!activeTab) {
-    if ((statsDialog && statsDialog.open) || (leaderboardDialog && leaderboardDialog.open)) {
+    if (sheetOpen) {
+      activeTab = 'about';
+    } else if ((statsDialog && statsDialog.open) || (leaderboardDialog && leaderboardDialog.open)) {
       activeTab = 'stats';
     } else if (state.homeSubView === 'decks') {
       activeTab = 'decks';
-    } else if (state.homeSubView === 'about') {
+    } else if (state.homeSubView === 'about' || state.homeSubView === 'blog' || state.homeSubView === 'survey') {
       activeTab = 'about';
     } else if (state.homeSubView === 'admin') {
       activeTab = 'profile';
@@ -975,9 +1052,24 @@ export function syncMobileBottomNavUI(overrideTab = '') {
   if (btnMobNavDecks) btnMobNavDecks.classList.toggle('active', activeTab === 'decks');
   if (btnMobNavStats) btnMobNavStats.classList.toggle('active', activeTab === 'stats');
   if (btnMobNavAbout) btnMobNavAbout.classList.toggle('active', activeTab === 'about');
+
+  if (btnMobSheetBlog) btnMobSheetBlog.classList.toggle('active', state.homeSubView === 'blog');
+  if (btnMobSheetSurvey) btnMobSheetSurvey.classList.toggle('active', state.homeSubView === 'survey');
+  if (btnMobSheetAbout) btnMobSheetAbout.classList.toggle('active', state.homeSubView === 'about');
+
+  if (btnNavMoreToggle) {
+    const moreActive = (
+      state.homeSubView === 'about' ||
+      state.homeSubView === 'admin' ||
+      Boolean(statsDialog && statsDialog.open) ||
+      Boolean(leaderboardDialog && leaderboardDialog.open)
+    );
+    btnNavMoreToggle.classList.toggle('active', moreActive);
+  }
 }
 
 export function switchHomeSubView(subView) {
+  closeAllHomeDropdowns();
   state.homeSubView = (
     subView === 'decks' ||
     subView === 'admin' ||
@@ -1009,6 +1101,7 @@ export function switchHomeSubView(subView) {
   if (btnNavAuth) btnNavAuth.classList.toggle('active', onAuth);
   if (btnNavBlog) btnNavBlog.classList.toggle('active', onBlog);
   if (btnNavSurvey) btnNavSurvey.classList.toggle('active', onSurvey);
+  if (btnNavMoreToggle) btnNavMoreToggle.classList.toggle('active', onAbout || onAdmin);
   syncMobileBottomNavUI();
 
   if (btnDecksReturnBattle) {
@@ -1105,15 +1198,50 @@ export function bindNavigationEvents() {
     document.addEventListener('click', (e) => {
       const target = e.target;
       if (!target || !target.closest) return;
-      if (!target.closest('#navLangDropdownWrap') && !target.closest('#targetLangDropdownWrap') && !target.closest('#homeThemeDropdownWrap')) {
+      const inMoreMenu = Boolean(navMoreDropdownWrap && navMoreDropdownWrap.contains(target));
+      const inMobileSheet = Boolean(target.closest('#mobileMoreSheet') || target.closest('#btnMobNavAbout'));
+      if (
+        !target.closest('#navLangDropdownWrap') &&
+        !inMoreMenu &&
+        !inMobileSheet &&
+        !target.closest('#targetLangDropdownWrap') &&
+        !target.closest('#homeThemeDropdownWrap')
+      ) {
+        const sheetWasOpen = Boolean(mobileMoreSheet && !mobileMoreSheet.classList.contains('hidden'));
         closeAllHomeDropdowns();
+        if (sheetWasOpen) syncMobileBottomNavUI();
       }
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeAllHomeDropdowns();
+      if (e.key === 'Escape') {
+        const sheetWasOpen = Boolean(mobileMoreSheet && !mobileMoreSheet.classList.contains('hidden'));
+        closeAllHomeDropdowns();
+        if (sheetWasOpen) syncMobileBottomNavUI();
+      }
     });
     _resizeBound = true;
   }
+
+  if (btnNavMoreToggle && navMoreDropdownMenu) {
+    btnNavMoreToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = navMoreDropdownMenu.classList.contains('hidden');
+      closeAllHomeDropdowns();
+      if (willOpen) {
+        navMoreDropdownMenu.dir = isRtlUI() ? 'rtl' : 'ltr';
+        navMoreDropdownMenu.classList.remove('hidden');
+        btnNavMoreToggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+
+  [btnNavStats, btnNavLeaderboard, btnNavAdmin].forEach(el => {
+    if (!el) return;
+    el.addEventListener('click', () => {
+      closeAllHomeDropdowns();
+      requestAnimationFrame(() => syncMobileBottomNavUI());
+    });
+  });
 
   if (btnNavLangToggle && navLangDropdownMenu) {
     btnNavLangToggle.addEventListener('click', (e) => {
@@ -1240,6 +1368,7 @@ export function bindNavigationEvents() {
 
   if (btnNavPlay) {
     btnNavPlay.addEventListener('click', () => {
+      closeAllHomeDropdowns();
       launchFromTitleScreen();
       btnNavPlay.blur();
     });
@@ -1326,6 +1455,7 @@ export function bindNavigationEvents() {
   if (btnMobNavHome) {
     btnMobNavHome.addEventListener('click', () => {
       sound.init();
+      closeAllHomeDropdowns();
       closeAllTopDialogs();
       if (state.decksOpenedFromPlay) {
         returnToTitleScreen();
@@ -1342,6 +1472,7 @@ export function bindNavigationEvents() {
   if (btnMobNavPlay) {
     btnMobNavPlay.addEventListener('click', () => {
       sound.init();
+      closeAllHomeDropdowns();
       closeAllTopDialogs();
       launchFromTitleScreen();
       btnMobNavPlay.blur();
@@ -1351,6 +1482,7 @@ export function bindNavigationEvents() {
   if (btnMobNavDecks) {
     btnMobNavDecks.addEventListener('click', () => {
       sound.init();
+      closeAllHomeDropdowns();
       closeAllTopDialogs();
       openDecksPage({ sourceFilter: 'all', onlyFavorites: false });
       syncMobileBottomNavUI('decks');
@@ -1361,6 +1493,7 @@ export function bindNavigationEvents() {
   if (btnMobNavStats) {
     btnMobNavStats.addEventListener('click', () => {
       sound.init();
+      closeAllHomeDropdowns();
       if (gameSettingsDialog && gameSettingsDialog.open) gameSettingsDialog.close();
       openStatsModal();
       btnMobNavStats.blur();
@@ -1368,12 +1501,70 @@ export function bindNavigationEvents() {
   }
 
   if (btnMobNavAbout) {
-    btnMobNavAbout.addEventListener('click', () => {
+    btnMobNavAbout.addEventListener('click', (e) => {
+      e.stopPropagation();
       sound.init();
       closeAllTopDialogs();
-      switchHomeSubView('about');
-      syncMobileBottomNavUI('about');
+      toggleMobileMoreSheet();
       btnMobNavAbout.blur();
+    });
+  }
+
+  [mobileMoreBackdrop, btnCloseMobMoreSheet].forEach(el => {
+    if (!el) return;
+    el.addEventListener('click', () => {
+      closeMobileMoreSheet();
+      syncMobileBottomNavUI();
+    });
+  });
+
+  if (btnMobSheetBlog) {
+    btnMobSheetBlog.addEventListener('click', () => {
+      sound.init();
+      closeMobileMoreSheet();
+      closeAllTopDialogs();
+      openBlogPage();
+      btnMobSheetBlog.blur();
+    });
+  }
+
+  if (btnMobSheetSurvey) {
+    btnMobSheetSurvey.addEventListener('click', () => {
+      sound.init();
+      closeMobileMoreSheet();
+      closeAllTopDialogs();
+      openSurveyPage();
+      btnMobSheetSurvey.blur();
+    });
+  }
+
+  if (btnMobSheetLeaderboard) {
+    btnMobSheetLeaderboard.addEventListener('click', () => {
+      sound.init();
+      closeMobileMoreSheet();
+      closeAllTopDialogs();
+      openLeaderboardModal();
+      btnMobSheetLeaderboard.blur();
+    });
+  }
+
+  if (btnMobSheetAbout) {
+    btnMobSheetAbout.addEventListener('click', () => {
+      sound.init();
+      closeMobileMoreSheet();
+      closeAllTopDialogs();
+      switchHomeSubView('about');
+      btnMobSheetAbout.blur();
+    });
+  }
+
+  if (btnMobSheetSettings) {
+    btnMobSheetSettings.addEventListener('click', () => {
+      sound.init();
+      closeMobileMoreSheet();
+      closeAllTopDialogs();
+      openGameSettingsModal();
+      btnMobSheetSettings.blur();
     });
   }
 

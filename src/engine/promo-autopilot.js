@@ -9,14 +9,22 @@ import {
   aboutPageView,
   adminStudioView,
   arcadeTitleScreen,
+  authPageView,
+  blogPageView,
   btnNavAbout,
   btnNavAdmin,
+  btnNavBlog,
   btnNavDecks,
   btnNavHome,
+  btnNavMoreToggle,
+  btnNavSurvey,
   canvas,
   centerOverlay,
   decksPageView,
-  homeDashboardView
+  homeDashboardView,
+  mobileMoreBackdrop,
+  mobileMoreSheet,
+  surveyPageView
 } from '../ui/dom.js';
 import {
   computeWordLengthSpeedFactor,
@@ -43,10 +51,18 @@ export function launchFromTitleScreen() {
   if (decksPageView) decksPageView.classList.add('hidden');
   if (adminStudioView) adminStudioView.classList.add('hidden');
   if (aboutPageView) aboutPageView.classList.add('hidden');
+  if (authPageView) authPageView.classList.add('hidden');
+  if (blogPageView) blogPageView.classList.add('hidden');
+  if (surveyPageView) surveyPageView.classList.add('hidden');
+  if (mobileMoreSheet) mobileMoreSheet.classList.add('hidden');
+  if (mobileMoreBackdrop) mobileMoreBackdrop.classList.add('hidden');
   if (btnNavHome) btnNavHome.classList.add('active');
   if (btnNavDecks) btnNavDecks.classList.remove('active');
   if (btnNavAdmin) btnNavAdmin.classList.remove('active');
   if (btnNavAbout) btnNavAbout.classList.remove('active');
+  if (btnNavBlog) btnNavBlog.classList.remove('active');
+  if (btnNavSurvey) btnNavSurvey.classList.remove('active');
+  if (btnNavMoreToggle) btnNavMoreToggle.classList.remove('active');
 
   state.screenMode = 'play';
   state.warpTimer = 0.65;

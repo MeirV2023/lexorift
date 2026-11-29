@@ -622,6 +622,26 @@ export const labelSettingsSurveyBtn = document.getElementById('labelSettingsSurv
 export const blogPageView = document.getElementById('blogPageView');
 export const surveyPageView = document.getElementById('surveyPageView');
 
+// Выпадающее меню «Ещё» на ПК и выдвижная мобильная шторка «Меню»
+export const navMoreDropdownWrap = document.getElementById('navMoreDropdownWrap');
+export const btnNavMoreToggle = document.getElementById('btnNavMoreToggle');
+export const labelNavMore = document.getElementById('labelNavMore');
+export const navMoreDropdownMenu = document.getElementById('navMoreDropdownMenu');
+export const mobileMoreBackdrop = document.getElementById('mobileMoreBackdrop');
+export const mobileMoreSheet = document.getElementById('mobileMoreSheet');
+export const mobileMoreSheetTitle = document.getElementById('mobileMoreSheetTitle');
+export const btnCloseMobMoreSheet = document.getElementById('btnCloseMobMoreSheet');
+export const btnMobSheetBlog = document.getElementById('btnMobSheetBlog');
+export const labelMobSheetBlog = document.getElementById('labelMobSheetBlog');
+export const btnMobSheetSurvey = document.getElementById('btnMobSheetSurvey');
+export const labelMobSheetSurvey = document.getElementById('labelMobSheetSurvey');
+export const btnMobSheetLeaderboard = document.getElementById('btnMobSheetLeaderboard');
+export const labelMobSheetLeaderboard = document.getElementById('labelMobSheetLeaderboard');
+export const btnMobSheetAbout = document.getElementById('btnMobSheetAbout');
+export const labelMobSheetAbout = document.getElementById('labelMobSheetAbout');
+export const btnMobSheetSettings = document.getElementById('btnMobSheetSettings');
+export const labelMobSheetSettings = document.getElementById('labelMobSheetSettings');
+
 export const dom = {
   canvas,
   ctx,
@@ -1189,5 +1209,23 @@ export const dom = {
   btnOpenSurveyFromSettings,
   labelSettingsSurveyBtn,
   blogPageView,
-  surveyPageView
+  surveyPageView,
+  navMoreDropdownWrap,
+  btnNavMoreToggle,
+  labelNavMore,
+  navMoreDropdownMenu,
+  mobileMoreBackdrop,
+  mobileMoreSheet,
+  mobileMoreSheetTitle,
+  btnCloseMobMoreSheet,
+  btnMobSheetBlog,
+  labelMobSheetBlog,
+  btnMobSheetSurvey,
+  labelMobSheetSurvey,
+  btnMobSheetLeaderboard,
+  labelMobSheetLeaderboard,
+  btnMobSheetAbout,
+  labelMobSheetAbout,
+  btnMobSheetSettings,
+  labelMobSheetSettings
 };

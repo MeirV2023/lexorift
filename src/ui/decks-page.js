@@ -56,8 +56,13 @@ import {
   btnMobFilterUser,
   btnNavAbout,
   btnNavAdmin,
+  btnNavBlog,
   btnNavDecks,
   btnNavHome,
+  btnNavMoreToggle,
+  btnNavSurvey,
+  blogPageView,
+  surveyPageView,
   btnOpenCatalogHud,
   btnOpenCatalogTitle,
   btnOverlayCatalog,
@@ -244,10 +249,15 @@ export function resumeBattleFromDecksPage() {
   if (decksPageView) decksPageView.classList.add('hidden');
   if (adminStudioView) adminStudioView.classList.add('hidden');
   if (aboutPageView) aboutPageView.classList.add('hidden');
+  if (blogPageView) blogPageView.classList.add('hidden');
+  if (surveyPageView) surveyPageView.classList.add('hidden');
   if (btnNavHome) btnNavHome.classList.add('active');
   if (btnNavDecks) btnNavDecks.classList.remove('active');
   if (btnNavAdmin) btnNavAdmin.classList.remove('active');
   if (btnNavAbout) btnNavAbout.classList.remove('active');
+  if (btnNavBlog) btnNavBlog.classList.remove('active');
+  if (btnNavSurvey) btnNavSurvey.classList.remove('active');
+  if (btnNavMoreToggle) btnNavMoreToggle.classList.remove('active');
 
   state.screenMode = 'play';
   if (arcadeTitleScreen) arcadeTitleScreen.hidden = true;
