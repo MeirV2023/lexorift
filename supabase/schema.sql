@@ -48,3 +48,17 @@ CREATE INDEX IF NOT EXISTS idx_lexorift_users_marketing ON public.lexorift_users
 -- FROM public.lexorift_users
 -- WHERE marketing_opt_in = TRUE
 -- ORDER BY marketing_opt_in_at DESC;
+
+-- ============================================================================
+-- Permanent TTS Audio Storage Bucket (auto-created by api/_lib/tts-storage.js,
+-- also safe to pre-create idempotently via SQL)
+-- ============================================================================
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES (
+  'tts-audio',
+  'tts-audio',
+  FALSE,
+  2097152,
+  ARRAY['audio/wav', 'audio/x-wav', 'audio/mpeg', 'audio/ogg']
+)
+ON CONFLICT (id) DO NOTHING;

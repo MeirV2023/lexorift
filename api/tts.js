@@ -1,5 +1,6 @@
 /**
- * Vercel Serverless Function: Gemini 3.8 TTS Proxy & Edge Cache
+ * Vercel Serverless Function: Gemini 3.8 TTS Proxy + Permanent Supabase Storage + Edge Cache
+ * Cache layers: Browser RAM -> Browser IndexedDB -> Vercel Edge CDN -> Supabase Storage -> Gemini 3.8 TTS
  * Primary: gemini-3.8-flash-tts | Automatic failover: gemini-3.8-flash-lite-tts
  * Default studio male narrator voice: Charon (24 kHz WAV)
  */
@@ -14,6 +15,12 @@ const {
   extractAudioFromInteraction,
   postGeminiInteraction
 } = require('./_lib/gemini');
+const {
+  STORAGE_CACHE_VERSION,
+  buildTtsObjectPath,
+  readTtsFromStorage,
+  writeTtsToStorage
+} = require('./_lib/tts-storage');
 
 const PRIMARY_MODEL = 'gemini-3.8-flash-tts';
 const FALLBACK_MODEL = 'gemini-3.8-flash-lite-tts';
@@ -56,6 +63,21 @@ function sanitizeSpeechText(input) {
 
 function isRetryableStatus(status) {
   return status === 429 || status === 500 || status === 502 || status === 503 || status === 504;
+}
+
+function sendAudioResponse(res, { req, headerKey, serverKey, buffer, mimeType, model, voice, cacheTag }) {
+  if (req.method === 'GET' && !headerKey && (serverKey || cacheTag === 'HIT-SUPABASE')) {
+    res.setHeader('Cache-Control', 'public, max-age=31536000, s-maxage=31536000, stale-while-revalidate=86400, immutable');
+  } else {
+    res.setHeader('Cache-Control', 'private, max-age=86400');
+  }
+
+  res.setHeader('Content-Type', mimeType || 'audio/wav');
+  res.setHeader('Content-Length', String(buffer.length));
+  res.setHeader('X-TTS-Model', model || 'storage');
+  res.setHeader('X-TTS-Voice', voice);
+  res.setHeader('X-TTS-Cache', cacheTag);
+  return res.status(200).send(buffer);
 }
 
 async function synthesizeWithModel(apiKey, model, text, voice, speechStyle) {
@@ -142,9 +164,35 @@ module.exports = async function handler(req, res) {
   const voice = ALLOWED_VOICES.has(requestedVoice) ? requestedVoice : DEFAULT_VOICE;
 
   const requestedLang = String(body.lang || query.lang || 'de').trim().toLowerCase().slice(0, 2);
-  const speechStyle = LANG_SPEECH_STYLE[requestedLang] || LANG_SPEECH_STYLE.de;
+  const lang = LANG_SPEECH_STYLE[requestedLang] ? requestedLang : 'de';
+  const speechStyle = LANG_SPEECH_STYLE[lang];
 
   const { apiKey, headerKey, serverKey } = resolveGeminiApiKey(req);
+  const usePersistentStorage = !headerKey;
+  const objectPath = buildTtsObjectPath({
+    version: STORAGE_CACHE_VERSION,
+    voice,
+    lang,
+    text: cleanText
+  });
+
+  // 1. Check permanent Supabase Storage cache first (0 Gemini API calls!)
+  if (usePersistentStorage) {
+    const cached = await readTtsFromStorage(objectPath);
+    if (cached && cached.hit && cached.buffer) {
+      return sendAudioResponse(res, {
+        req,
+        headerKey,
+        serverKey,
+        buffer: cached.buffer,
+        mimeType: cached.mimeType,
+        model: 'supabase-storage',
+        voice,
+        cacheTag: 'HIT-SUPABASE'
+      });
+    }
+  }
+
   if (!apiKey) {
     setNoStore(res);
     return res.status(503).json({
@@ -153,7 +201,7 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  // Order candidate models: skip cooled-down primary first, still fall back to it if secondary fails
+  // 2. Synthesize via Gemini 3.8 TTS (primary + automatic failover)
   const now = Date.now();
   const primaryCooled = (modelCooldownUntil.get(preferredModel) || 0) > now;
   const candidates = primaryCooled
@@ -177,17 +225,24 @@ module.exports = async function handler(req, res) {
       }
 
       if (result.ok) {
-        if (req.method === 'GET' && !headerKey && serverKey) {
-          res.setHeader('Cache-Control', 'public, max-age=31536000, s-maxage=31536000, stale-while-revalidate=86400, immutable');
-        } else {
-          res.setHeader('Cache-Control', 'private, max-age=86400');
+        let cacheTag = 'MISS-NOSTORE';
+        if (usePersistentStorage) {
+          const saved = await writeTtsToStorage(objectPath, result.buffer, result.mimeType);
+          cacheTag = saved.stored
+            ? 'MISS-STORED'
+            : `MISS-${saved.reason || 'skip'}`;
         }
 
-        res.setHeader('Content-Type', result.mimeType);
-        res.setHeader('Content-Length', String(result.buffer.length));
-        res.setHeader('X-TTS-Model', result.model);
-        res.setHeader('X-TTS-Voice', voice);
-        return res.status(200).send(result.buffer);
+        return sendAudioResponse(res, {
+          req,
+          headerKey,
+          serverKey,
+          buffer: result.buffer,
+          mimeType: result.mimeType,
+          model: result.model,
+          voice,
+          cacheTag
+        });
       }
 
       lastFailure = result;

@@ -144,6 +144,21 @@ function clearSessionCookie(req, res) {
   );
 }
 
+function buildSupabaseServiceHeaders(cfg, extra = {}) {
+  const isLegacyJwtKey = cfg.serviceKey.split('.').length === 3 && !cfg.serviceKey.startsWith('sb_');
+  const headers = {
+    apikey: cfg.serviceKey,
+    'User-Agent': 'LEXORIFT-Server/1.0',
+    ...extra
+  };
+  // New Supabase opaque keys (`sb_secret_...`) are NOT JWTs and must NOT be sent
+  // in `Authorization: Bearer` (PostgREST / Storage reject them); legacy JWT `service_role` keys need Bearer.
+  if (isLegacyJwtKey) {
+    headers.Authorization = `Bearer ${cfg.serviceKey}`;
+  }
+  return headers;
+}
+
 async function supabaseRequest(path, { method = 'GET', body, prefer = '' } = {}) {
   const cfg = getSupabaseConfig();
   if (!cfg.configured) {
@@ -159,20 +174,11 @@ async function supabaseRequest(path, { method = 'GET', body, prefer = '' } = {})
       }
     };
   }
-  const isLegacyJwtKey = cfg.serviceKey.split('.').length === 3 && !cfg.serviceKey.startsWith('sb_');
-  const headers = {
-    apikey: cfg.serviceKey,
-    'Content-Type': 'application/json',
-    'User-Agent': 'LEXORIFT-Server/1.0'
-  };
-  // New Supabase opaque keys (`sb_secret_...`) are NOT JWTs and must NOT be sent
-  // in `Authorization: Bearer` (PostgREST rejects them); legacy JWT `service_role` keys need Bearer.
-  if (isLegacyJwtKey) {
-    headers.Authorization = `Bearer ${cfg.serviceKey}`;
-  }
+  const extra = { 'Content-Type': 'application/json' };
   if (prefer) {
-    headers.Prefer = prefer;
+    extra.Prefer = prefer;
   }
+  const headers = buildSupabaseServiceHeaders(cfg, extra);
 
   const resp = await fetch(`${cfg.url}/rest/v1/${path}`, {
     method,
@@ -202,5 +208,6 @@ module.exports = {
   clearSessionCookie,
   getGoogleClientId,
   getSupabaseConfig,
+  buildSupabaseServiceHeaders,
   supabaseRequest
 };
