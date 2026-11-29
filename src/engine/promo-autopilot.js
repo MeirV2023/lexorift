@@ -112,7 +112,7 @@ export function returnToTitleScreen() {
 
 // Мгновенный запуск промо-боя на стартовом экране: сразу спавнит слова в центре космоса, чтобы корабль стрелял с первой секунды!
 export function seedTitleDemoWords() {
-  if (state.screenMode !== 'title' || state.homeSubView !== 'home') return;
+  if (state.screenMode !== 'title' || state.homeSubView !== 'home' || document.body.classList.contains('onboarding-active')) return;
   const bounds = getPlayBounds();
   const corridorH = bounds.bottom - bounds.top;
   if (corridorH < 64) return;

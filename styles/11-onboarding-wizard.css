@@ -1,0 +1,942 @@
+/* ==========================================================================
+   LEXORIFT STYLES · 11-onboarding-wizard.css
+   5-шаговый игровой мастер быстрого старта для новичков и пользователей 60+
+   ========================================================================== */
+
+body.onboarding-active .arcade-title-screen,
+body.onboarding-active .mobile-bottom-nav,
+body.onboarding-active .mobile-more-backdrop,
+body.onboarding-active .mobile-more-sheet,
+body.onboarding-active .cookie-consent-banner {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.onboarding-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: max(14px, env(safe-area-inset-top)) 14px max(18px, env(safe-area-inset-bottom));
+  background: radial-gradient(circle at 50% 0%, rgba(30, 58, 138, 0.28) 0%, rgba(4, 9, 22, 0.62) 65%, rgba(2, 6, 16, 0.82) 100%);
+  pointer-events: auto;
+}
+
+.onboarding-overlay.hidden {
+  display: none !important;
+}
+
+/* Мягкий светящийся планетарный горизонт под карточкой (как на макете) */
+.onb-planet-horizon {
+  position: fixed;
+  left: 50%;
+  bottom: -240px;
+  width: min(960px, 155vw);
+  height: 360px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 18%, rgba(56, 189, 248, 0.34) 0%, rgba(124, 58, 237, 0.24) 44%, rgba(6, 12, 28, 0) 76%);
+  filter: blur(18px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.onb-shell {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 100%);
+  margin: auto;
+}
+
+.onb-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px 22px 22px;
+  border-radius: 28px;
+  background: linear-gradient(165deg, rgba(11, 21, 46, 0.92) 0%, rgba(7, 14, 32, 0.95) 60%, rgba(10, 17, 40, 0.94) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1.5px solid rgba(96, 165, 250, 0.34);
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.72),
+    0 0 42px rgba(56, 189, 248, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* --- Верхняя полоса прогресса (Лого · Шаг X из 5 + точки · Пропустить) --- */
+.onb-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.onb-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.onb-logo-img {
+  height: 38px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 10px rgba(56, 189, 248, 0.45));
+}
+
+.onb-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.onb-step-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(15, 27, 56, 0.88);
+  border: 1px solid rgba(112, 168, 255, 0.34);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #e2e8f0;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.onb-dots-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+.onb-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 2px solid rgba(148, 163, 184, 0.42);
+  background: rgba(15, 23, 42, 0.9);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.onb-dot.is-done {
+  border-color: #34d399;
+  background: #34d399;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.65);
+}
+
+.onb-dot.is-current {
+  border-color: #6ee7b7;
+  background: #10b981;
+  transform: scale(1.2);
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.95);
+}
+
+.onb-dot-line {
+  width: 22px;
+  height: 2.5px;
+  background: rgba(148, 163, 184, 0.28);
+  transition: background 0.2s ease;
+}
+
+.onb-dot-line.is-done {
+  background: linear-gradient(90deg, #34d399, #2dd4bf);
+}
+
+.onb-skip-btn {
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  background: rgba(15, 23, 42, 0.65);
+  color: #94a3b8;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.onb-skip-btn:hover {
+  color: #ffffff;
+  border-color: rgba(148, 163, 184, 0.55);
+  background: rgba(30, 41, 59, 0.85);
+}
+
+/* --- Контент шага --- */
+.onb-content-area {
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+}
+
+.onb-step-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1 1 auto;
+}
+
+.onb-step-body.is-step-anim {
+  animation: onbStepIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes onbStepIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.onb-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.55rem, 3.2vw, 2.05rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.onb-subtitle {
+  margin: -4px auto 2px;
+  max-width: 44ch;
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+  text-align: center;
+}
+
+/* --- Шаг 1: Выбор языков (крупные карточки с SVG-флагами) --- */
+.onb-lang-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.onb-lang-field {
+  border-radius: 18px;
+  background: rgba(10, 19, 42, 0.86);
+  border: 1.5px solid rgba(96, 165, 250, 0.3);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  overflow: hidden;
+}
+
+.onb-lang-field.is-open {
+  border-color: rgba(52, 211, 153, 0.72);
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.18);
+}
+
+.onb-lang-trigger {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 15px 16px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  text-align: start;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.onb-lang-trigger:hover {
+  background: rgba(30, 41, 59, 0.45);
+}
+
+.onb-lang-flag-lg {
+  width: 44px;
+  height: 32px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.onb-lang-flag-lg .svg-flag-icon {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.onb-lang-trigger-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.onb-lang-trigger-cap {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.onb-lang-trigger-val {
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.onb-lang-trigger-chev {
+  width: 24px;
+  height: 24px;
+  color: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.onb-lang-field.is-open .onb-lang-trigger-chev {
+  transform: rotate(180deg);
+  color: #34d399;
+}
+
+.onb-lang-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0 12px 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  padding-top: 12px;
+}
+
+.onb-lang-opt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  border: 1.3px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.8);
+  color: #e2e8f0;
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+.onb-lang-opt:hover {
+  border-color: rgba(56, 189, 248, 0.58);
+  color: #ffffff;
+}
+
+.onb-lang-opt.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.26), rgba(14, 165, 233, 0.14));
+  border-color: #34d399;
+  color: #ffffff;
+}
+
+.onb-opt-flag {
+  width: 24px;
+  height: 17px;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.onb-opt-flag .svg-flag-icon {
+  width: 24px;
+  height: 17px;
+}
+
+.onb-opt-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.onb-opt-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #10b981;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.onb-opt-check svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* --- Шаг 2: Выбор уровня (A1 · A2 · B1 · B2 — 2×2 крупные плитки) --- */
+.onb-level-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.onb-level-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 20px 14px 18px;
+  border-radius: 20px;
+  border: 1.8px solid rgba(112, 168, 255, 0.28);
+  background: linear-gradient(160deg, rgba(15, 28, 58, 0.88), rgba(9, 17, 36, 0.94));
+  color: #f8fafc;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.onb-level-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.62);
+}
+
+.onb-level-tile.active {
+  background: linear-gradient(155deg, rgba(14, 58, 56, 0.72), rgba(10, 26, 46, 0.94));
+  border-color: #34d399;
+  box-shadow: 0 0 28px rgba(52, 211, 153, 0.34), inset 0 1px 0 rgba(167, 243, 208, 0.35);
+}
+
+.onb-level-code {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 3.6vw, 2.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+.onb-level-sub {
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #6ee7b7;
+}
+
+.onb-level-hint {
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: #94a3b8;
+}
+
+.onb-check-badge {
+  position: absolute;
+  top: -8px;
+  inset-inline-end: -8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #34d399, #10b981);
+  border: 2.5px solid #091326;
+  color: #022c22;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.55);
+}
+
+.onb-check-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* --- Шаг 3: Выбор сложности (5 понятных строчек с описанием) --- */
+.onb-diff-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.onb-diff-row {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 17px;
+  border: 1.6px solid rgba(112, 168, 255, 0.24);
+  background: linear-gradient(155deg, rgba(13, 24, 52, 0.88), rgba(9, 17, 36, 0.94));
+  color: #f8fafc;
+  text-align: start;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.onb-diff-row:hover {
+  transform: translateY(-1px);
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.onb-diff-row.active {
+  background: linear-gradient(135deg, rgba(14, 62, 58, 0.72), rgba(11, 25, 48, 0.95));
+  border-color: #34d399;
+  box-shadow: 0 0 24px rgba(52, 211, 153, 0.3), inset 0 1px 0 rgba(167, 243, 208, 0.3);
+}
+
+.onb-diff-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(7, 15, 34, 0.84);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.32rem;
+  flex-shrink: 0;
+}
+
+.onb-diff-row.active .onb-diff-icon {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(16, 185, 129, 0.18);
+}
+
+.onb-diff-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.onb-diff-name-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.onb-diff-name {
+  font-family: var(--font-heading);
+  font-size: 1.06rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.onb-diff-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #bae6fd;
+}
+
+.onb-diff-row.active .onb-diff-badge {
+  background: rgba(52, 211, 153, 0.22);
+  border-color: rgba(52, 211, 153, 0.6);
+  color: #a7f3d0;
+}
+
+.onb-diff-desc {
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: #cbd5e1;
+}
+
+.onb-diff-radio {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(148, 163, 184, 0.38);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #022c22;
+}
+
+.onb-diff-radio.active {
+  border-color: #34d399;
+  background: #34d399;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.65);
+}
+
+.onb-diff-radio svg {
+  width: 14px;
+  height: 14px;
+}
+
+.onb-footnote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 2px;
+  font-size: 0.84rem;
+  color: #94a3b8;
+}
+
+.onb-footnote-i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #cbd5e1;
+}
+
+/* --- Шаг 4: Выбор темы (плитки реальных курсов выбранного уровня) --- */
+.onb-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 6px 4px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.35) transparent;
+}
+
+.onb-topic-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 15px 10px 13px;
+  border-radius: 18px;
+  border: 1.6px solid rgba(112, 168, 255, 0.26);
+  background: linear-gradient(160deg, rgba(15, 28, 58, 0.88), rgba(9, 17, 36, 0.94));
+  color: #f8fafc;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.onb-topic-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(56, 189, 248, 0.6);
+}
+
+.onb-topic-tile.active {
+  background: linear-gradient(155deg, rgba(14, 58, 56, 0.72), rgba(10, 26, 46, 0.94));
+  border-color: #34d399;
+  box-shadow: 0 0 22px rgba(52, 211, 153, 0.32), inset 0 1px 0 rgba(167, 243, 208, 0.3);
+}
+
+.onb-topic-icon {
+  font-size: 1.85rem;
+  line-height: 1;
+}
+
+.onb-topic-name {
+  font-family: var(--font-heading);
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.24;
+  color: #ffffff;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.onb-topic-count {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+/* --- Шаг 5: Финальный экран «Всё готово!» + робот-маскот --- */
+.onb-step-body.is-ready-step {
+  align-items: center;
+  gap: 10px;
+}
+
+.onb-mascot-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -6px;
+}
+
+.onb-mascot-svg {
+  width: 112px;
+  height: 100px;
+  display: block;
+  filter: drop-shadow(0 6px 18px rgba(56, 189, 248, 0.35));
+  animation: onbFloat 3.4s ease-in-out infinite;
+}
+
+.onb-summary-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px 16px;
+  border-radius: 18px;
+  background: rgba(8, 16, 36, 0.86);
+  border: 1.4px solid rgba(96, 165, 250, 0.3);
+  margin-top: 2px;
+}
+
+.onb-summary-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+
+.onb-sum-icon {
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.onb-sum-icon.is-emoji {
+  font-size: 1.15rem;
+}
+
+.onb-sum-label {
+  color: #94a3b8;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.onb-sum-val {
+  color: #ffffff;
+  font-weight: 800;
+  margin-inline-start: auto;
+  text-align: end;
+}
+
+/* --- Иллюстрации на шагах 1 и 2 --- */
+.onb-art-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.onb-hero-art-svg {
+  width: 142px;
+  height: 76px;
+  display: block;
+  filter: drop-shadow(0 6px 18px rgba(56, 189, 248, 0.28));
+  animation: onbFloat 3.8s ease-in-out infinite;
+}
+
+@keyframes onbFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* --- Нижняя панель кнопок (Назад + Крупная зелёная кнопка Далее / Начать) --- */
+.onb-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.onb-actions-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+}
+
+.onb-actions-row.is-single {
+  grid-template-columns: 1fr;
+}
+
+.onb-back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 15px 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(148, 163, 184, 0.34);
+  background: rgba(15, 23, 42, 0.84);
+  color: #e2e8f0;
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.onb-back-btn:hover {
+  border-color: rgba(148, 163, 184, 0.65);
+  background: rgba(30, 41, 59, 0.92);
+  color: #ffffff;
+}
+
+.onb-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(167, 243, 208, 0.72);
+  background: linear-gradient(180deg, #4ade80 0%, #22c55e 48%, #10b981 100%);
+  color: #032217;
+  font-family: var(--font-heading);
+  font-size: 1.16rem;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow:
+    0 12px 30px rgba(16, 185, 129, 0.45),
+    0 0 24px rgba(74, 222, 128, 0.32),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.onb-primary-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 16px 34px rgba(16, 185, 129, 0.56),
+    0 0 32px rgba(74, 222, 128, 0.42),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5);
+}
+
+.onb-primary-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.onb-play-tri {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.onb-dashboard-link {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 4px;
+  align-self: center;
+}
+
+.onb-dashboard-link:hover {
+  color: #e2e8f0;
+}
+
+/* Акцентная кнопка «Мастер старта» в окне Настроек */
+.onboarding-accent-btn {
+  border-color: rgba(52, 211, 153, 0.52) !important;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(14, 165, 233, 0.14)) !important;
+  color: #a7f3d0 !important;
+}
+
+.onboarding-accent-btn:hover {
+  border-color: rgba(52, 211, 153, 0.82) !important;
+  color: #ffffff !important;
+}
+
+/* --- Адаптив для смартфонов (<= 640px) --- */
+@media (max-width: 640px) {
+  .onboarding-overlay {
+    align-items: flex-start;
+    padding: max(10px, env(safe-area-inset-top)) 10px max(16px, env(safe-area-inset-bottom));
+  }
+
+  .onb-card {
+    padding: 16px 15px 18px;
+    border-radius: 24px;
+    gap: 15px;
+  }
+
+  .onb-logo-img {
+    height: 32px;
+  }
+
+  .onb-dot-line {
+    width: 14px;
+  }
+
+  .onb-topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 340px;
+  }
+
+  .onb-level-tile {
+    padding: 16px 10px 14px;
+  }
+
+  .onb-diff-row {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .onb-diff-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.18rem;
+  }
+
+  .onb-primary-btn {
+    padding: 15px 18px;
+    font-size: 1.08rem;
+  }
+
+  .onb-back-btn {
+    padding: 14px 14px;
+    font-size: 0.92rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onb-step-body.is-step-anim,
+  .onb-mascot-svg,
+  .onb-hero-art-svg {
+    animation: none !important;
+  }
+}

@@ -92,6 +92,12 @@ import {
   bindSurveyPageEvents
 } from './ui/survey-page.js';
 import {
+  shouldShowFirstTimeOnboarding,
+  openOnboardingWizard,
+  renderOnboardingWizard,
+  bindOnboardingWizardEvents
+} from './ui/onboarding-wizard.js';
+import {
   fetchAuthRuntimeConfig,
   scheduleAuthCloudSync
 } from './services/auth-service.js';
@@ -143,6 +149,8 @@ registerActions({
   renderBlogPage,
   openSurveyPage,
   renderSurveyPage,
+  openOnboardingWizard,
+  renderOnboardingWizard,
   openCookiePrefsModal,
   setNativeLanguage,
   setTargetLanguage,
@@ -233,6 +241,7 @@ bindAboutPageEvents();
 bindAuthPageEvents();
 bindBlogPageEvents();
 bindSurveyPageEvents();
+bindOnboardingWizardEvents();
 bindNavigationEvents();
 initCookieConsent();
 updateAuthNavButton();
@@ -243,6 +252,13 @@ fetchAuthRuntimeConfig().then(() => {
 
 // 5. Асинхронная инициализация пользовательских колод, облачного каталога и 60 FPS цикла
 async function initGame() {
+  const showOnboarding = shouldShowFirstTimeOnboarding();
+  if (showOnboarding) {
+    openOnboardingWizard({ initialStep: 1 });
+  }
+  resizeCanvas();
+  requestAnimationFrame(gameLoop);
+
   if (AnkiImporter) {
     state.userCourses = await AnkiImporter.loadUserCourses();
   }
@@ -262,10 +278,17 @@ async function initGame() {
 
   updatePilotRankUI();
   renderHomeDashboardWidgets();
+
+  if (document.body.classList.contains('onboarding-active')) {
+    renderOnboardingWizard();
+  }
+
   resizeCanvas();
   requestAnimationFrame(() => {
     resizeCanvas();
-    seedTitleDemoWords();
+    if (!document.body.classList.contains('onboarding-active')) {
+      seedTitleDemoWords();
+    }
   });
 
   if (document.fonts && document.fonts.ready) {
@@ -279,8 +302,6 @@ async function initGame() {
       }
     }).catch(() => {});
   }
-
-  requestAnimationFrame(gameLoop);
 }
 
 initGame();

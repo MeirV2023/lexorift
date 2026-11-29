@@ -5,6 +5,7 @@ import { allocateEntityId, escapeHtml } from '../core/utils.js';
 import { WEAPONS } from '../config/weapons.js';
 import { sound } from '../services/sound-engine.js';
 import {
+  getActiveDifficultyPreset,
   getCurrentWeapon,
   getWeaponDesc,
   getWeaponName,
@@ -68,7 +69,9 @@ export function equipWeapon(weaponId, withPreviewShot = true) {
     if (state.screenMode === 'play') {
       if (found.id === 'gravity' && state.running && !state.paused && state.gravityEquipCooldown <= 0) {
         const bounds = getPlayBounds();
-        const needExtra = Math.min(Math.max(0, 4 - state.activeWords.length), state.wordQueue.length);
+        const diffPreset = getActiveDifficultyPreset();
+        const maxGravityCap = diffPreset.maxWordsDesk <= 1 ? 1 : Math.min(4, diffPreset.maxWordsDesk);
+        const needExtra = Math.min(Math.max(0, maxGravityCap - state.activeWords.length), state.wordQueue.length);
         for (let k = 0; k < needExtra; k++) {
           if (actions.spawnNextWord(true)) {
             const spawned = state.activeWords[state.activeWords.length - 1];

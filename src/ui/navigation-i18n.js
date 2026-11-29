@@ -5,6 +5,7 @@ import { ALL_LANG_CODES, TARGET_LANG_META } from '../config/constants.js';
 import { UI_TEXT } from '../i18n/index.js';
 import { sound } from '../services/sound-engine.js';
 import {
+  getDifficultyDisplayLabel,
   getLocalizedField,
   isRtlUI,
   state,
@@ -850,12 +851,12 @@ export function applyStaticUILocalization() {
   syncDropdownTriggerLabels();
 
   const courseWords = course ? getAllWordsInCourse(course) : [];
-  const preset = state.speedPresets[state.speedPresetIndex] || state.speedPresets[0];
+  const diffLabel = getDifficultyDisplayLabel();
 
   // Нижняя полоса возможностей (сохраняем дочерние иконки .feat-icon!)
   if (labelFeatCourses) labelFeatCourses.textContent = tr.featCourses;
   if (labelFeatAnki) labelFeatAnki.textContent = tr.featAnki;
-  if (labelFeatSettings) labelFeatSettings.textContent = tr.featSpeed(preset.label);
+  if (labelFeatSettings) labelFeatSettings.textContent = tr.featSpeed(diffLabel);
   if (labelFeatVoice) labelFeatVoice.textContent = tr.featVoice;
   if (labelTitleDict) labelTitleDict.textContent = tr.titleDictLink(courseWords.length);
   if (labelTitleCustom) labelTitleCustom.textContent = tr.titleCustomLink;
@@ -978,7 +979,7 @@ export function applyStaticUILocalization() {
   if (labelDecksContinueHeading) labelDecksContinueHeading.textContent = tr.decksContinueHeading;
   if (labelDecksAllHeading) labelDecksAllHeading.textContent = tr.decksAllHeading;
 
-  if (btnSpeedMode) btnSpeedMode.textContent = preset.label;
+  if (btnSpeedMode) btnSpeedMode.textContent = diffLabel;
   if (btnTargetLangHud) btnTargetLangHud.textContent = `${targetMeta.flag} ${targetMeta.code}`;
 
   if (course && hudLevelTitle) {

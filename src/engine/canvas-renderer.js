@@ -54,8 +54,8 @@ export function render(now = 0) {
     drawDesktopCosmicBackdrop();
   }
 
-  // На полноэкранной странице «Мои колоды» рендерим только звёздное небо, туманности и горизонт на фоне
-  if (state.screenMode === 'title' && state.homeSubView !== 'home') {
+  // На полноэкранных подэкранах и в мастере старта рендерим только звёздное небо, туманности и горизонт
+  if (state.screenMode === 'title' && (state.homeSubView !== 'home' || document.body.classList.contains('onboarding-active'))) {
     return;
   }
 

@@ -8,6 +8,7 @@ import { sound } from '../services/sound-engine.js';
 import { ttsManager } from '../services/tts-service.js';
 import {
   dailyProgress,
+  getDifficultyDisplayLabel,
   getPinnedEntriesForTargetLang,
   getWordTranslation,
   isEntryPinned,
@@ -67,6 +68,7 @@ import {
   btnOpenLeaderboardCard,
   btnOpenLeaderboardFromSettings,
   btnOpenLeaderboardFromStats,
+  btnOpenOnboardingFromSettings,
   btnOpenStatsCard,
   btnOpenStatsFromSettings,
   btnOpenSurveyFromSettings,
@@ -108,6 +110,7 @@ import {
   labelSettingsAnkiBtn,
   labelSettingsBlogBtn,
   labelSettingsLeaderboardBtn,
+  labelSettingsOnboardingBtn,
   labelSettingsStatsBtn,
   labelSettingsSurveyBtn,
   leaderboardDialog,
@@ -378,6 +381,7 @@ export function renderGameSettingsModal() {
   if (labelSettingsStatsBtn && tr.settingsStatsBtn) labelSettingsStatsBtn.textContent = tr.settingsStatsBtn;
   if (labelSettingsBlogBtn && tr.settingsBlogBtn) labelSettingsBlogBtn.textContent = tr.settingsBlogBtn;
   if (labelSettingsSurveyBtn && tr.settingsSurveyBtn) labelSettingsSurveyBtn.textContent = tr.settingsSurveyBtn;
+  if (labelSettingsOnboardingBtn && tr.settingsOnboardingBtn) labelSettingsOnboardingBtn.textContent = tr.settingsOnboardingBtn;
   if (labelSettingsAnkiBtn && tr.settingsAnkiBtn) labelSettingsAnkiBtn.textContent = tr.settingsAnkiBtn;
   if (labelSettingsAdminBtn && tr.settingsAdminBtn) labelSettingsAdminBtn.textContent = tr.settingsAdminBtn;
 
@@ -422,7 +426,7 @@ export function renderGameSettingsModal() {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'hud-btn' + (idx === state.speedPresetIndex ? ' active' : '');
-      b.textContent = sp.label;
+      b.textContent = getDifficultyDisplayLabel(idx);
       b.addEventListener('click', () => {
         sound.init();
         applySpeedPresetByIndex(idx);
@@ -796,6 +800,15 @@ export function bindModalEvents() {
     btnOpenSurveyFromSettings.addEventListener('click', () => {
       gameSettingsDialog.close();
       actions.openSurveyPage();
+    });
+  }
+  if (btnOpenOnboardingFromSettings) {
+    btnOpenOnboardingFromSettings.addEventListener('click', () => {
+      gameSettingsDialog.close();
+      if (state.screenMode === 'play') {
+        actions.returnToTitleScreen();
+      }
+      actions.openOnboardingWizard({ fromSettings: true, initialStep: 1 });
     });
   }
   if (btnAnkiSyncAuthHint) {

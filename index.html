@@ -58,6 +58,7 @@
   <link rel="stylesheet" href="styles/08-mobile.css" />
   <link rel="stylesheet" href="styles/09-about-page.css" />
   <link rel="stylesheet" href="styles/10-blog-survey.css" />
+  <link rel="stylesheet" href="styles/11-onboarding-wizard.css" />
 
   <!-- Параллельная предзагрузка графа ES-модулей (0 сетевого водопада) -->
   <link rel="modulepreload" href="src/main.js" />
@@ -71,6 +72,7 @@
   <link rel="modulepreload" href="src/data/about-content.js" />
   <link rel="modulepreload" href="src/data/blog-content.js" />
   <link rel="modulepreload" href="src/data/survey-content.js" />
+  <link rel="modulepreload" href="src/data/onboarding-content.js" />
   <link rel="modulepreload" href="src/anki/index.js" />
   <link rel="modulepreload" href="src/services/sound-engine.js" />
   <link rel="modulepreload" href="src/services/tts-service.js" />
@@ -83,6 +85,7 @@
   <link rel="modulepreload" href="src/ui/about-page.js" />
   <link rel="modulepreload" href="src/ui/blog-page.js" />
   <link rel="modulepreload" href="src/ui/survey-page.js" />
+  <link rel="modulepreload" href="src/ui/onboarding-wizard.js" />
   <link rel="modulepreload" href="src/ui/modals.js" />
   <link rel="modulepreload" href="src/ui/admin-studio.js" />
   <link rel="modulepreload" href="src/engine/arena-physics.js" />
@@ -94,6 +97,9 @@
 <body class="mode-title">
   <!-- Живой космический холст (отрисовка звёзд, корабля, выстрелов и слов) -->
   <canvas id="gameCanvas" aria-label="Игровое поле космического клавиатурного шутера LEXORIFT"></canvas>
+
+  <!-- 5-шаговый игровой мастер быстрого старта (показывается новым игрокам при первом заходе) -->
+  <section class="onboarding-overlay hidden" id="onboardingOverlay" aria-label="Быстрая настройка LEXORIFT"></section>
 
   <!-- ========================================================================
        ЭКРАН 1: ГЛАВНАЯ ПАНЕЛЬ LEXORIFT (Дашборд + Живое промо-окно боя справа в Hero)
@@ -2228,6 +2234,9 @@
           </button>
           <button type="button" class="hud-btn" id="btnOpenSurveyFromSettings">
             💬 <span id="labelSettingsSurveyBtn">Опрос</span>
+          </button>
+          <button type="button" class="hud-btn onboarding-accent-btn" id="btnOpenOnboardingFromSettings">
+            🚀 <span id="labelSettingsOnboardingBtn">Мастер старта</span>
           </button>
         </div>
       </div>

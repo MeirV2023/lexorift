@@ -7,7 +7,9 @@ import { WEAPONS } from '../config/weapons.js';
 import { sound } from '../services/sound-engine.js';
 import { ttsManager } from '../services/tts-service.js';
 import {
+  getActiveDifficultyPreset,
   getCurrentWeapon,
+  getDifficultyDisplayLabel,
   getLocalizedField,
   getPinnedEntriesForTargetLang,
   getWordTranslation,
@@ -567,6 +569,31 @@ export function buildRoundWordPool(basePool, isCustomPool = false) {
   return shuffleArray([...cleanBase, ...extras]);
 }
 
+export function computeDifficultyRuntime(preset = getActiveDifficultyPreset()) {
+  const safe = preset || state.speedPresets[0];
+  const progress = state.totalWordsInLevel > 0
+    ? Math.max(0, Math.min(1, state.wordsDestroyedInLevel / state.totalWordsInLevel))
+    : 0;
+  const effectiveMult = safe.mult * (1 + (safe.maxRamp || 0) * progress);
+  const isCompact = canvas.width < 520;
+  const capMax = Math.max(1, isCompact ? (safe.maxWordsMob || 1) : (safe.maxWordsDesk || 1));
+  const capMin = Math.max(1, Math.min(capMax, safe.minWords || 1));
+  const span = capMax - capMin;
+  const step = span > 0 ? Math.min(span, Math.floor((progress + 0.15) * (span + 0.5))) : 0;
+  const maxActive = Math.min(capMax, capMin + step);
+  const spawnIntervalSec = (safe.spawnIntervalSec || 3.2) / (1 + (safe.maxRamp || 0) * progress * 0.7);
+  return {
+    preset: safe,
+    progress,
+    effectiveMult,
+    maxActive,
+    capMax,
+    spawnIntervalSec,
+    soloPauseSec: safe.soloPauseSec || 0.5,
+    secondWordMinY: safe.secondWordMinY || 0
+  };
+}
+
 export function startLevelNow(customWordPool = null, customTitle = '') {
   const { course, mod, lesson } = getActiveSelection();
   if (!course || !mod || !lesson) return;
@@ -605,9 +632,11 @@ export function startLevelNow(customWordPool = null, customTitle = '') {
   state.particles = [];
   state.shockwaves = [];
   state.floatingTranslations = [];
+  const diffRt = computeDifficultyRuntime();
+  state.maxShields = diffRt.preset.shields || 4;
   state.shields = state.maxShields;
   state.empCharges = 2;
-  state.spawnTimer = 0.25;
+  state.spawnTimer = 0.32;
   state.running = true;
   state.paused = false;
   state.gameOver = false;
@@ -615,7 +644,8 @@ export function startLevelNow(customWordPool = null, customTitle = '') {
 
   if (state.weaponId === 'gravity' && state.wordQueue.length > 0) {
     const bounds = getPlayBounds();
-    const waveCount = Math.min(4, state.wordQueue.length);
+    const gravityCap = diffRt.capMax <= 1 ? 1 : Math.min(4, diffRt.maxActive);
+    const waveCount = Math.min(gravityCap, state.wordQueue.length);
     for (let k = 0; k < waveCount; k++) {
       if (spawnNextWord(true)) {
         const spawned = state.activeWords[state.activeWords.length - 1];
@@ -625,7 +655,7 @@ export function startLevelNow(customWordPool = null, customTitle = '') {
       }
     }
     scatterWordsToTop(state.activeWords, bounds, 1.0, 34);
-    state.spawnTimer = 3.0;
+    state.spawnTimer = Math.max(2.6, diffRt.spawnIntervalSec);
   }
 
   centerOverlay.classList.add('hidden');
@@ -675,7 +705,7 @@ export function spawnNextWord(forceSpawn = false) {
   }
 
   const { lesson } = getActiveSelection();
-  const speedPreset = state.speedPresets[state.speedPresetIndex].mult;
+  const speedPreset = computeDifficultyRuntime().effectiveMult;
   const lengthFactor = computeWordLengthSpeedFactor(targetText.length);
   const playHeight = bounds.bottom - bounds.top;
   const heightScale = Math.max(0.68, Math.min(1.05, playHeight / 560));
@@ -843,6 +873,11 @@ export function explodeWord(wordObj, byPlayer = true, viaEmp = false) {
   updateHudStats();
   updateBottomTargetUI();
   updateKeyboardNextHint();
+
+  if (state.activeWords.length === 0 && state.wordQueue.length > 0) {
+    const diffRt = computeDifficultyRuntime();
+    state.spawnTimer = diffRt.soloPauseSec;
+  }
 
   if (state.wordQueue.length === 0 && state.activeWords.length === 0 && state.shields > 0) {
     setTimeout(() => {
@@ -1331,7 +1366,7 @@ export function update(dt, now) {
   state.ship.recoil = Math.max(0, state.ship.recoil - dt * 35);
 
   if (state.screenMode === 'title') {
-    if (state.homeSubView === 'home') {
+    if (state.homeSubView === 'home' && !document.body.classList.contains('onboarding-active')) {
       updateTitleDemo(dt, now);
     }
     return;
@@ -1339,28 +1374,38 @@ export function update(dt, now) {
 
   if (!state.running || state.paused) return;
 
-  const { lesson } = getActiveSelection();
-  const speedPreset = state.speedPresets[state.speedPresetIndex].mult;
+  const diffRt = computeDifficultyRuntime();
   state.spawnTimer -= dt;
+  if (state.activeWords.length === 0 && state.wordQueue.length > 0 && state.spawnTimer > diffRt.soloPauseSec) {
+    state.spawnTimer = diffRt.soloPauseSec;
+  }
 
   const maxActiveOnScreen = state.weaponId === 'gravity'
-    ? (canvas.width < 520 ? 5 : 7)
-    : (canvas.width < 520 ? 4 : 6);
+    ? (diffRt.capMax <= 1 ? 1 : Math.min(diffRt.maxActive + 1, canvas.width < 520 ? 5 : 7))
+    : diffRt.maxActive;
 
-  if (state.spawnTimer <= 0 && state.wordQueue.length > 0 && state.activeWords.length < maxActiveOnScreen) {
-    const didSpawn = spawnNextWord(false);
+  let canSpawnSecondWord = true;
+  if (diffRt.secondWordMinY > 0 && state.activeWords.length >= 1) {
+    const minYThreshold = bounds.top + (bounds.bottom - bounds.top) * diffRt.secondWordMinY;
+    const lowestWordY = state.activeWords.reduce((best, cur) => Math.max(best, cur.y), bounds.top);
+    canSpawnSecondWord = lowestWordY >= minYThreshold;
+  }
+
+  if (
+    state.spawnTimer <= 0 &&
+    state.wordQueue.length > 0 &&
+    state.activeWords.length < maxActiveOnScreen &&
+    canSpawnSecondWord
+  ) {
+    const didSpawn = spawnNextWord(state.activeWords.length === 0);
     if (didSpawn) {
       const lastSpawned = state.activeWords[state.activeWords.length - 1];
       const longWordBonus = lastSpawned && lastSpawned.text.length > 15 ? 0.55 : 0;
-      const baseInterval = ((lesson && lesson.spawnIntervalMs) || 2650) / 1000 + longWordBonus;
-      state.spawnTimer = baseInterval / Math.pow(speedPreset, 0.72);
+      state.spawnTimer = diffRt.spawnIntervalSec + longWordBonus;
     } else {
       // Если все верхние дорожки заняты, ждём 0.45 сек, чтобы плашки не наслаивались!
       state.spawnTimer = 0.45;
     }
-  } else if (state.activeWords.length === 0 && state.wordQueue.length > 0) {
-    spawnNextWord(true);
-    state.spawnTimer = 1.85;
   }
 
   const minStartY = bounds.top + 32;
@@ -1476,21 +1521,32 @@ export function applySpeedPresetByIndex(newIndex) {
   if (newIndex < 0 || newIndex >= state.speedPresets.length) return;
   state.speedPresetIndex = newIndex;
   const preset = state.speedPresets[state.speedPresetIndex];
+  const diffLabel = getDifficultyDisplayLabel(preset);
   saveSettingsPatch({
     speedPresetIndex: state.speedPresetIndex,
     speedMult: preset.mult
   });
-  if (btnSpeedMode) btnSpeedMode.textContent = preset.label;
-  if (labelFeatSettings) labelFeatSettings.textContent = t().featSpeed(preset.label);
+  if (btnSpeedMode) btnSpeedMode.textContent = diffLabel;
+  if (labelFeatSettings) labelFeatSettings.textContent = t().featSpeed(diffLabel);
 
+  const prevMaxShields = state.maxShields;
+  state.maxShields = preset.shields || 4;
+  if (state.shields >= prevMaxShields) {
+    state.shields = state.maxShields;
+  } else {
+    state.shields = Math.min(state.shields, state.maxShields);
+  }
+  updateHudStats();
+
+  const effectiveMult = computeDifficultyRuntime(preset).effectiveMult;
   state.activeWords.forEach(w => {
     if (w.baseSpeedUnscaled) {
-      w.vy = w.baseSpeedUnscaled * preset.mult;
+      w.vy = w.baseSpeedUnscaled * effectiveMult;
     }
   });
 
   if (state.screenMode === 'play') {
-    state.weaponBannerText = t().speedBanner(preset.label);
+    state.weaponBannerText = t().speedBanner(diffLabel);
     state.weaponBannerColor = '#38bdf8';
     state.weaponBannerTimer = 1.45;
   }
@@ -1548,6 +1604,7 @@ export function toggleDesktopKeyboard(forceState) {
 export function bindGameplayEvents() {
   window.addEventListener('keydown', (e) => {
     if (
+      document.body.classList.contains('onboarding-active') ||
       (dictDialog && dictDialog.open) ||
       (customWordsDialog && customWordsDialog.open) ||
       (courseBrowserDialog && courseBrowserDialog.open) ||

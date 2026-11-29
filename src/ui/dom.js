@@ -642,6 +642,11 @@ export const labelMobSheetAbout = document.getElementById('labelMobSheetAbout');
 export const btnMobSheetSettings = document.getElementById('btnMobSheetSettings');
 export const labelMobSheetSettings = document.getElementById('labelMobSheetSettings');
 
+// 5-шаговый игровой мастер быстрого старта
+export const onboardingOverlay = document.getElementById('onboardingOverlay');
+export const btnOpenOnboardingFromSettings = document.getElementById('btnOpenOnboardingFromSettings');
+export const labelSettingsOnboardingBtn = document.getElementById('labelSettingsOnboardingBtn');
+
 export const dom = {
   canvas,
   ctx,
@@ -1227,5 +1232,8 @@ export const dom = {
   btnMobSheetAbout,
   labelMobSheetAbout,
   btnMobSheetSettings,
-  labelMobSheetSettings
+  labelMobSheetSettings,
+  onboardingOverlay,
+  btnOpenOnboardingFromSettings,
+  labelSettingsOnboardingBtn
 };

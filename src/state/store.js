@@ -242,22 +242,101 @@ export const state = {
   weaponBannerColor: '',
   weaponBannerTimer: 0,
 
-  // Скорость и режим ввода артикля
+  // Прохождение 5-шагового мастера быстрого старта при первом входе
+  onboardingDone: Boolean(initialSave.onboardingDone),
+
+  // 5 уровней сложности и тетрис-скорости (Новичок → Ботан) и режим ввода артикля
   typeWithArticle: Boolean(initialSave.typeWithArticle),
   speedPresetIndex: (() => {
-    const presets = [0.25, 0.5, 0.75, 1.0, 1.35];
-    if (typeof initialSave.speedMult === 'number') {
-      const idx = presets.findIndex(m => Math.abs(m - initialSave.speedMult) < 0.03);
-      if (idx !== -1) return idx;
+    if (typeof initialSave.speedPresetIndex === 'number' && initialSave.speedPresetIndex >= 0 && initialSave.speedPresetIndex <= 4) {
+      return Math.floor(initialSave.speedPresetIndex);
     }
-    return 1; // 0.5x по умолчанию, 0.25x в один клик
+    if (typeof initialSave.speedMult === 'number') {
+      const mults = [0.35, 0.55, 0.80, 1.05, 1.35];
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      mults.forEach((m, i) => {
+        const d = Math.abs(m - initialSave.speedMult);
+        if (d < bestDist) {
+          bestDist = d;
+          bestIdx = i;
+        }
+      });
+      return bestIdx;
+    }
+    return 0; // По умолчанию 🌱 Новичок (1 слово за раз — максимально комфортно)
   })(),
   speedPresets: [
-    { mult: 0.25, label: '🦥 0.25x' },
-    { mult: 0.5, label: '🐌 0.5x' },
-    { mult: 0.75, label: '🐢 0.75x' },
-    { mult: 1.0, label: '🚀 1.0x' },
-    { mult: 1.35, label: '⚡ 1.35x' }
+    {
+      id: 'novice',
+      icon: '🌱',
+      mult: 0.35,
+      maxRamp: 0.0,
+      minWords: 1,
+      maxWordsMob: 1,
+      maxWordsDesk: 1,
+      spawnIntervalSec: 0.9,
+      soloPauseSec: 0.85,
+      secondWordMinY: 0,
+      shields: 5,
+      label: '🌱 0.35x'
+    },
+    {
+      id: 'learner',
+      icon: '🎓',
+      mult: 0.55,
+      maxRamp: 0.06,
+      minWords: 1,
+      maxWordsMob: 2,
+      maxWordsDesk: 2,
+      spawnIntervalSec: 5.4,
+      soloPauseSec: 0.55,
+      secondWordMinY: 0.42,
+      shields: 4,
+      label: '🎓 0.55x'
+    },
+    {
+      id: 'medium',
+      icon: '⭐',
+      mult: 0.80,
+      maxRamp: 0.12,
+      minWords: 2,
+      maxWordsMob: 3,
+      maxWordsDesk: 3,
+      spawnIntervalSec: 3.5,
+      soloPauseSec: 0.45,
+      secondWordMinY: 0,
+      shields: 4,
+      label: '⭐ 0.80x'
+    },
+    {
+      id: 'smart',
+      icon: '🏆',
+      mult: 1.05,
+      maxRamp: 0.18,
+      minWords: 3,
+      maxWordsMob: 4,
+      maxWordsDesk: 5,
+      spawnIntervalSec: 2.45,
+      soloPauseSec: 0.35,
+      secondWordMinY: 0,
+      shields: 3,
+      label: '🏆 1.05x'
+    },
+    {
+      id: 'nerd',
+      icon: '💎',
+      mult: 1.35,
+      maxRamp: 0.26,
+      minWords: 4,
+      maxWordsMob: 5,
+      maxWordsDesk: 6,
+      spawnIntervalSec: 1.8,
+      soloPauseSec: 0.25,
+      secondWordMinY: 0,
+      shields: 3,
+      label: '💎 1.35x'
+    }
   ],
 
   // Очки и боевые показатели
@@ -267,8 +346,8 @@ export const state = {
   maxCombo: 1,
   shotsFired: 0,
   shotsHit: 0,
-  shields: 4,
-  maxShields: 4,
+  shields: 5,
+  maxShields: 5,
   empCharges: 2,
 
   warpTimer: 0,
@@ -593,3 +672,26 @@ export function formatDeckLessonsCountFull(n) {
       return `${count.toLocaleString('en-US')} ${count === 1 ? 'lesson' : 'lessons'}`;
   }
 }
+
+export function getActiveDifficultyPreset() {
+  return state.speedPresets[state.speedPresetIndex] || state.speedPresets[0];
+}
+
+export function getDifficultyDisplayLabel(presetOrIndex = state.speedPresetIndex) {
+  const idx = typeof presetOrIndex === 'number'
+    ? presetOrIndex
+    : state.speedPresets.indexOf(presetOrIndex);
+  const safeIdx = (idx >= 0 && idx < state.speedPresets.length) ? idx : 0;
+  const preset = state.speedPresets[safeIdx];
+  const tr = t();
+  const localName = tr && Array.isArray(tr.difficultyNames) && tr.difficultyNames[safeIdx];
+  if (localName) {
+    return `${preset.icon} ${localName}`;
+  }
+  return preset.label;
+}
+
+// Синхронизируем стартовое число щитов с выбранной сложностью
+const _initDiffPreset = getActiveDifficultyPreset();
+state.maxShields = _initDiffPreset.shields || 4;
+state.shields = state.maxShields;
