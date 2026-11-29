@@ -608,6 +608,20 @@ export const mobLangPickerList = document.getElementById('mobLangPickerList');
 export const btnMobLangMoreCustom = document.getElementById('btnMobLangMoreCustom');
 export const labelMobLangMoreCustom = document.getElementById('labelMobLangMoreCustom');
 
+// Блог и Опрос пилотов
+export const btnNavBlog = document.getElementById('btnNavBlog');
+export const labelNavBlog = document.getElementById('labelNavBlog');
+export const btnNavSurvey = document.getElementById('btnNavSurvey');
+export const labelNavSurvey = document.getElementById('labelNavSurvey');
+export const btnFooterBlog = document.getElementById('btnFooterBlog');
+export const btnFooterSurvey = document.getElementById('btnFooterSurvey');
+export const btnOpenBlogFromSettings = document.getElementById('btnOpenBlogFromSettings');
+export const labelSettingsBlogBtn = document.getElementById('labelSettingsBlogBtn');
+export const btnOpenSurveyFromSettings = document.getElementById('btnOpenSurveyFromSettings');
+export const labelSettingsSurveyBtn = document.getElementById('labelSettingsSurveyBtn');
+export const blogPageView = document.getElementById('blogPageView');
+export const surveyPageView = document.getElementById('surveyPageView');
+
 export const dom = {
   canvas,
   ctx,
@@ -1163,5 +1177,17 @@ export const dom = {
   btnCloseMobLangPicker,
   mobLangPickerList,
   btnMobLangMoreCustom,
-  labelMobLangMoreCustom
+  labelMobLangMoreCustom,
+  btnNavBlog,
+  labelNavBlog,
+  btnNavSurvey,
+  labelNavSurvey,
+  btnFooterBlog,
+  btnFooterSurvey,
+  btnOpenBlogFromSettings,
+  labelSettingsBlogBtn,
+  btnOpenSurveyFromSettings,
+  labelSettingsSurveyBtn,
+  blogPageView,
+  surveyPageView
 };

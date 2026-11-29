@@ -62,3 +62,43 @@ VALUES (
   ARRAY['audio/wav', 'audio/x-wav', 'audio/mpeg', 'audio/ogg']
 )
 ON CONFLICT (id) DO NOTHING;
+
+-- ============================================================================
+-- Player Survey & Feedback Responses (POST /api/survey)
+-- ============================================================================
+CREATE TABLE IF NOT EXISTS public.lexorift_survey_responses (
+  id BIGSERIAL PRIMARY KEY,
+  rating SMALLINT CHECK (rating IS NULL OR (rating >= 1 AND rating <= 5)),
+  liked_tags TEXT[] NOT NULL DEFAULT '{}',
+  liked_text TEXT NOT NULL DEFAULT '',
+  disliked_tags TEXT[] NOT NULL DEFAULT '{}',
+  disliked_text TEXT NOT NULL DEFAULT '',
+  wish_tags TEXT[] NOT NULL DEFAULT '{}',
+  wish_text TEXT NOT NULL DEFAULT '',
+  contact TEXT NOT NULL DEFAULT '',
+  google_sub TEXT,
+  ui_lang TEXT NOT NULL DEFAULT 'ru',
+  target_lang TEXT NOT NULL DEFAULT 'de',
+  device_type TEXT NOT NULL DEFAULT 'desktop',
+  learned_count INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.lexorift_survey_responses ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON TABLE public.lexorift_survey_responses FROM anon, authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.lexorift_survey_responses TO service_role;
+GRANT USAGE, SELECT ON SEQUENCE public.lexorift_survey_responses_id_seq TO service_role;
+
+CREATE INDEX IF NOT EXISTS idx_lexorift_survey_created_at
+  ON public.lexorift_survey_responses (created_at DESC);
+
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES (
+  'survey-responses',
+  'survey-responses',
+  FALSE,
+  262144,
+  ARRAY['application/json']
+)
+ON CONFLICT (id) DO NOTHING;

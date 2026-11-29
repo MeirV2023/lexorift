@@ -57,6 +57,7 @@
   <link rel="stylesheet" href="styles/07-admin-studio.css" />
   <link rel="stylesheet" href="styles/08-mobile.css" />
   <link rel="stylesheet" href="styles/09-about-page.css" />
+  <link rel="stylesheet" href="styles/10-blog-survey.css" />
 
   <!-- Параллельная предзагрузка графа ES-модулей (0 сетевого водопада) -->
   <link rel="modulepreload" href="src/main.js" />
@@ -68,6 +69,8 @@
   <link rel="modulepreload" href="src/i18n/index.js" />
   <link rel="modulepreload" href="src/data/index.js" />
   <link rel="modulepreload" href="src/data/about-content.js" />
+  <link rel="modulepreload" href="src/data/blog-content.js" />
+  <link rel="modulepreload" href="src/data/survey-content.js" />
   <link rel="modulepreload" href="src/anki/index.js" />
   <link rel="modulepreload" href="src/services/sound-engine.js" />
   <link rel="modulepreload" href="src/services/tts-service.js" />
@@ -78,6 +81,8 @@
   <link rel="modulepreload" href="src/ui/navigation-i18n.js" />
   <link rel="modulepreload" href="src/ui/decks-page.js" />
   <link rel="modulepreload" href="src/ui/about-page.js" />
+  <link rel="modulepreload" href="src/ui/blog-page.js" />
+  <link rel="modulepreload" href="src/ui/survey-page.js" />
   <link rel="modulepreload" href="src/ui/modals.js" />
   <link rel="modulepreload" href="src/ui/admin-studio.js" />
   <link rel="modulepreload" href="src/engine/arena-physics.js" />
@@ -141,6 +146,20 @@
               <path d="M7 6.5H4.5a1.5 1.5 0 0 0-1.5 1.5v1.2A3 3 0 0 0 6 12h1M17 6.5h2.5A1.5 1.5 0 0 1 21 8v1.2A3 3 0 0 1 18 12h-1M12 14.5V19M8.5 19.5h7" stroke="#fcd34d" stroke-width="1.7" stroke-linecap="round"/>
             </svg>
             <span id="labelNavLeaderboard">Рейтинг</span>
+          </button>
+          <button type="button" class="home-nav-pill" id="btnNavBlog">
+            <svg class="nav-pill-svg icon-blog" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="3" fill="#2dd4bf" fill-opacity="0.2" stroke="#5eead4" stroke-width="1.7"/>
+              <path d="M8 9h8M8 13h8M8 16.5h5" stroke="#99f6e4" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span id="labelNavBlog">Блог</span>
+          </button>
+          <button type="button" class="home-nav-pill" id="btnNavSurvey">
+            <svg class="nav-pill-svg icon-survey" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v7A2.5 2.5 0 0 1 17 16H10l-4 3.5V16H7a2.5 2.5 0 0 1-2.5-2.5v-7Z" fill="#a78bfa" fill-opacity="0.22" stroke="#c4b5fd" stroke-width="1.7" stroke-linejoin="round"/>
+              <path d="M8.5 9.5h7M8.5 12.5h4.5" stroke="#ddd6fe" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span id="labelNavSurvey">Опрос</span>
           </button>
           <button type="button" class="home-nav-pill" id="btnNavAbout">
             <svg class="nav-pill-svg icon-about" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -686,6 +705,10 @@
 
       <!-- 4В. Правовой футер (GDPR / ePrivacy / FSRS-5) -->
       <footer class="home-legal-footer" id="homeLegalFooter">
+        <button type="button" class="home-legal-link-btn" id="btnFooterBlog">📰 Блог</button>
+        <span class="home-legal-sep" aria-hidden="true">·</span>
+        <button type="button" class="home-legal-link-btn" id="btnFooterSurvey">💬 Опрос</button>
+        <span class="home-legal-sep" aria-hidden="true">·</span>
         <button type="button" class="home-legal-link-btn" id="btnFooterAboutFsrs">🧠 FSRS-5</button>
         <span class="home-legal-sep" aria-hidden="true">·</span>
         <a href="privacy.html" class="home-legal-link" id="linkFooterPrivacy" target="_blank" rel="noopener">Конфиденциальность</a>
@@ -1315,6 +1338,12 @@
 
       <!-- ПОДЭКРАН Д: ДОБРОВОЛЬНАЯ РЕГИСТРАЦИЯ GOOGLE (GMAIL) И ОБЛАЧНЫЙ АККАУНТ -->
       <div class="auth-page-view hidden" id="authPageView" aria-label="Аккаунт LEXORIFT"></div>
+
+      <!-- ПОДЭКРАН Е: БЛОГ И ОБНОВЛЕНИЯ -->
+      <div class="blog-page-view hidden" id="blogPageView" aria-label="Блог LEXORIFT"></div>
+
+      <!-- ПОДЭКРАН Ж: ОПРОС И ОБРАТНАЯ СВЯЗЬ ПИЛОТОВ -->
+      <div class="survey-page-view hidden" id="surveyPageView" aria-label="Опрос LEXORIFT"></div>
     </div>
 
     <!-- Всплывающее меню быстрых действий колоды по кнопке ⋮ -->
@@ -2101,6 +2130,12 @@
           </button>
           <button type="button" class="hud-btn auth-accent-btn" id="btnOpenAuthFromSettings">
             ☁️ <span id="labelSettingsAuthBtn">Войти через Google</span>
+          </button>
+          <button type="button" class="hud-btn" id="btnOpenBlogFromSettings">
+            📰 <span id="labelSettingsBlogBtn">Блог</span>
+          </button>
+          <button type="button" class="hud-btn" id="btnOpenSurveyFromSettings">
+            💬 <span id="labelSettingsSurveyBtn">Опрос</span>
           </button>
         </div>
       </div>

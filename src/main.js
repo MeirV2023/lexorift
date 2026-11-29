@@ -82,6 +82,16 @@ import {
   updateAuthNavButton
 } from './ui/auth-page.js';
 import {
+  openBlogPage,
+  renderBlogPage,
+  bindBlogPageEvents
+} from './ui/blog-page.js';
+import {
+  openSurveyPage,
+  renderSurveyPage,
+  bindSurveyPageEvents
+} from './ui/survey-page.js';
+import {
   fetchAuthRuntimeConfig,
   scheduleAuthCloudSync
 } from './services/auth-service.js';
@@ -129,6 +139,10 @@ registerActions({
   renderAboutPage,
   openAuthPage,
   renderAuthPage,
+  openBlogPage,
+  renderBlogPage,
+  openSurveyPage,
+  renderSurveyPage,
   openCookiePrefsModal,
   setNativeLanguage,
   setTargetLanguage,
@@ -151,6 +165,8 @@ bus.on('pins:changed', () => {
   }
   if (state.homeSubView === 'decks') {
     renderDecksPage();
+  } else if (state.homeSubView === 'blog') {
+    renderBlogPage();
   }
 });
 
@@ -169,12 +185,16 @@ bus.on('learned:updated', ({ alreadyKnown } = {}) => {
   renderHomeDashboardWidgets();
   if (state.homeSubView === 'decks') {
     renderDecksPage();
+  } else if (state.homeSubView === 'blog') {
+    renderBlogPage();
   }
 });
 
 bus.on('favorites:changed', () => {
   if (state.homeSubView === 'decks') {
     renderDecksPage();
+  } else if (state.homeSubView === 'blog') {
+    renderBlogPage();
   }
 });
 
@@ -211,6 +231,8 @@ bindModalEvents();
 bindAdminStudioEvents();
 bindAboutPageEvents();
 bindAuthPageEvents();
+bindBlogPageEvents();
+bindSurveyPageEvents();
 bindNavigationEvents();
 initCookieConsent();
 updateAuthNavButton();

@@ -213,8 +213,9 @@ export const state = {
   catalogSourceFilter: 'all', // 'all' | 'official' | 'user'
   decksOnlyFavorites: false,
   decksOnlyRecent: false,
-  homeSubView: 'home', // 'home' | 'decks' | 'admin' | 'about' | 'auth'
+  homeSubView: 'home', // 'home' | 'decks' | 'admin' | 'about' | 'auth' | 'blog' | 'survey'
   aboutActiveTab: 'story', // 'story' | 'guide' | 'fsrs' | 'roadmap' | 'legal' | 'contact'
+  blogActiveCategory: 'all', // 'all' | 'gameplay' | 'audio' | 'learning'
   authUser: loadJsonStorage(AUTH_PROFILE_KEY, null),
   decksViewMode: 'grid', // 'grid' | 'list'
   decksCategoryFilter: 'all',

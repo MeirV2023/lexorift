@@ -61,6 +61,7 @@ import {
   btnOpenAnkiFromCatalog,
   btnOpenAnkiFromSettings,
   btnOpenAuthFromSettings,
+  btnOpenBlogFromSettings,
   btnOpenCustom,
   btnOpenDictFromSettings,
   btnOpenLeaderboardCard,
@@ -68,6 +69,7 @@ import {
   btnOpenLeaderboardFromStats,
   btnOpenStatsCard,
   btnOpenStatsFromSettings,
+  btnOpenSurveyFromSettings,
   btnOpenTtsSettings,
   btnOpenVoiceFromSettings,
   btnQuickStartAnki,
@@ -104,8 +106,10 @@ import {
   labelSettingWeapon,
   labelSettingsAdminBtn,
   labelSettingsAnkiBtn,
+  labelSettingsBlogBtn,
   labelSettingsLeaderboardBtn,
   labelSettingsStatsBtn,
+  labelSettingsSurveyBtn,
   leaderboardDialog,
   leaderboardDialogTitle,
   leaderboardFullList,
@@ -372,6 +376,8 @@ export function renderGameSettingsModal() {
   if (labelSettingWeapon && tr.settingWeapon) labelSettingWeapon.textContent = tr.settingWeapon;
   if (labelSettingsLeaderboardBtn && tr.settingsLeaderboardBtn) labelSettingsLeaderboardBtn.textContent = tr.settingsLeaderboardBtn;
   if (labelSettingsStatsBtn && tr.settingsStatsBtn) labelSettingsStatsBtn.textContent = tr.settingsStatsBtn;
+  if (labelSettingsBlogBtn && tr.settingsBlogBtn) labelSettingsBlogBtn.textContent = tr.settingsBlogBtn;
+  if (labelSettingsSurveyBtn && tr.settingsSurveyBtn) labelSettingsSurveyBtn.textContent = tr.settingsSurveyBtn;
   if (labelSettingsAnkiBtn && tr.settingsAnkiBtn) labelSettingsAnkiBtn.textContent = tr.settingsAnkiBtn;
   if (labelSettingsAdminBtn && tr.settingsAdminBtn) labelSettingsAdminBtn.textContent = tr.settingsAdminBtn;
 
@@ -778,6 +784,18 @@ export function bindModalEvents() {
     btnOpenAuthFromSettings.addEventListener('click', () => {
       gameSettingsDialog.close();
       actions.openAuthPage();
+    });
+  }
+  if (btnOpenBlogFromSettings) {
+    btnOpenBlogFromSettings.addEventListener('click', () => {
+      gameSettingsDialog.close();
+      actions.openBlogPage();
+    });
+  }
+  if (btnOpenSurveyFromSettings) {
+    btnOpenSurveyFromSettings.addEventListener('click', () => {
+      gameSettingsDialog.close();
+      actions.openSurveyPage();
     });
   }
   if (btnAnkiSyncAuthHint) {

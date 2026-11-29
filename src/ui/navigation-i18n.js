@@ -47,12 +47,18 @@ import {
   btnMobNavPlay,
   btnMobNavStats,
   btnNavAbout,
+  btnFooterBlog,
+  btnFooterSurvey,
   btnNavAdmin,
   btnNavAuth,
+  btnNavBlog,
   btnNavDecks,
   btnNavHome,
   btnNavLangToggle,
   btnNavPlay,
+  btnNavSurvey,
+  blogPageView,
+  surveyPageView,
   btnOpenCookiePrefs,
   btnSaveAnkiToDecks,
   btnSaveCustomWords,
@@ -158,11 +164,13 @@ import {
   labelOverlayCatalog,
   labelNavAbout,
   labelNavAdmin,
+  labelNavBlog,
   labelNavDecks,
   labelNavHome,
   labelNavLeaderboard,
   labelNavPlay,
   labelNavStats,
+  labelNavSurvey,
   labelOpenCatalogTitle,
   labelPause,
   labelPerkAnki,
@@ -281,6 +289,8 @@ import {
 import { renderAdminStudio } from './admin-studio.js';
 import { openAboutPage, renderAboutPage } from './about-page.js';
 import { openAuthPage, renderAuthPage, updateAuthNavButton } from './auth-page.js';
+import { openBlogPage, renderBlogPage } from './blog-page.js';
+import { openSurveyPage, renderSurveyPage } from './survey-page.js';
 import { applyCookieConsentLocalization, openCookiePrefsModal } from './cookie-consent.js';
 
 let _resizeBound = false;
@@ -662,6 +672,8 @@ export function applyStaticUILocalization() {
   if (decksPageView) decksPageView.dir = isRtl ? 'rtl' : 'ltr';
   if (adminStudioView) adminStudioView.dir = isRtl ? 'rtl' : 'ltr';
   if (aboutPageView) aboutPageView.dir = isRtl ? 'rtl' : 'ltr';
+  if (blogPageView) blogPageView.dir = isRtl ? 'rtl' : 'ltr';
+  if (surveyPageView) surveyPageView.dir = isRtl ? 'rtl' : 'ltr';
   if (overlayCard) overlayCard.dir = isRtl ? 'rtl' : 'ltr';
   if (catalogDialogBody) catalogDialogBody.dir = isRtl ? 'rtl' : 'ltr';
   if (customDialogBody) customDialogBody.dir = isRtl ? 'rtl' : 'ltr';
@@ -689,6 +701,8 @@ export function applyStaticUILocalization() {
   if (labelNavDecks) labelNavDecks.textContent = tr.navDecks;
   if (labelNavStats) labelNavStats.textContent = tr.navStats;
   if (labelNavLeaderboard) labelNavLeaderboard.textContent = tr.navLeaderboard;
+  if (labelNavBlog && tr.navBlog) labelNavBlog.textContent = tr.navBlog;
+  if (labelNavSurvey && tr.navSurvey) labelNavSurvey.textContent = tr.navSurvey;
   if (labelNavAbout && tr.navAbout) labelNavAbout.textContent = tr.navAbout;
   if (labelNavAdmin) labelNavAdmin.textContent = tr.navAdmin;
   if (btnAdminLockMode && tr.adminLockBtn) btnAdminLockMode.textContent = tr.adminLockBtn;
@@ -921,10 +935,17 @@ export function applyStaticUILocalization() {
     renderAboutPage();
   } else if (state.homeSubView === 'auth') {
     renderAuthPage();
+  } else if (state.homeSubView === 'blog') {
+    renderBlogPage();
+  } else if (state.homeSubView === 'survey') {
+    renderSurveyPage();
   }
   updateAuthNavButton();
   refreshHitSpotlightPinState();
   onTtsStatusChanged();
+
+  if (btnFooterBlog && tr.footerBlog) btnFooterBlog.textContent = `📰 ${tr.footerBlog}`;
+  if (btnFooterSurvey && tr.footerSurvey) btnFooterSurvey.textContent = `💬 ${tr.footerSurvey}`;
 
   if (linkFooterPrivacy && tr.footerPrivacy) linkFooterPrivacy.textContent = tr.footerPrivacy;
   if (linkFooterCookies && tr.footerCookies) linkFooterCookies.textContent = tr.footerCookies;
@@ -957,24 +978,37 @@ export function syncMobileBottomNavUI(overrideTab = '') {
 }
 
 export function switchHomeSubView(subView) {
-  state.homeSubView = (subView === 'decks' || subView === 'admin' || subView === 'about' || subView === 'auth') ? subView : 'home';
+  state.homeSubView = (
+    subView === 'decks' ||
+    subView === 'admin' ||
+    subView === 'about' ||
+    subView === 'auth' ||
+    subView === 'blog' ||
+    subView === 'survey'
+  ) ? subView : 'home';
   const onHome = state.homeSubView === 'home';
   const onDecks = state.homeSubView === 'decks';
   const onAdmin = state.homeSubView === 'admin';
   const onAbout = state.homeSubView === 'about';
   const onAuth = state.homeSubView === 'auth';
+  const onBlog = state.homeSubView === 'blog';
+  const onSurvey = state.homeSubView === 'survey';
 
   if (homeDashboardView) homeDashboardView.classList.toggle('hidden', !onHome);
   if (decksPageView) decksPageView.classList.toggle('hidden', !onDecks);
   if (adminStudioView) adminStudioView.classList.toggle('hidden', !onAdmin);
   if (aboutPageView) aboutPageView.classList.toggle('hidden', !onAbout);
   if (authPageView) authPageView.classList.toggle('hidden', !onAuth);
+  if (blogPageView) blogPageView.classList.toggle('hidden', !onBlog);
+  if (surveyPageView) surveyPageView.classList.toggle('hidden', !onSurvey);
 
   if (btnNavHome) btnNavHome.classList.toggle('active', onHome);
   if (btnNavDecks) btnNavDecks.classList.toggle('active', onDecks);
   if (btnNavAdmin) btnNavAdmin.classList.toggle('active', onAdmin);
   if (btnNavAbout) btnNavAbout.classList.toggle('active', onAbout);
   if (btnNavAuth) btnNavAuth.classList.toggle('active', onAuth);
+  if (btnNavBlog) btnNavBlog.classList.toggle('active', onBlog);
+  if (btnNavSurvey) btnNavSurvey.classList.toggle('active', onSurvey);
   syncMobileBottomNavUI();
 
   if (btnDecksReturnBattle) {
@@ -1001,6 +1035,14 @@ export function switchHomeSubView(subView) {
     state.demoWords = [];
     state.demoTargetId = null;
     renderAuthPage();
+  } else if (onBlog) {
+    state.demoWords = [];
+    state.demoTargetId = null;
+    renderBlogPage();
+  } else if (onSurvey) {
+    state.demoWords = [];
+    state.demoTargetId = null;
+    renderSurveyPage();
   } else if (state.screenMode === 'title') {
     resizeCanvas();
     requestAnimationFrame(() => {
@@ -1211,6 +1253,26 @@ export function bindNavigationEvents() {
       btnNavAbout.blur();
     });
   }
+
+  [btnNavBlog, btnFooterBlog].forEach(el => {
+    if (!el) return;
+    el.addEventListener('click', () => {
+      sound.init();
+      closeAllTopDialogs();
+      openBlogPage();
+      if (el.blur) el.blur();
+    });
+  });
+
+  [btnNavSurvey, btnFooterSurvey].forEach(el => {
+    if (!el) return;
+    el.addEventListener('click', () => {
+      sound.init();
+      closeAllTopDialogs();
+      openSurveyPage();
+      if (el.blur) el.blur();
+    });
+  });
 
   if (btnNavAuth) {
     btnNavAuth.addEventListener('click', () => {
