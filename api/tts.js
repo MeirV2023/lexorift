@@ -22,13 +22,13 @@ const {
   writeTtsToStorage
 } = require('./_lib/tts-storage');
 
-const PRIMARY_MODEL = 'gemini-3.8-flash-tts';
-const FALLBACK_MODEL = 'gemini-3.8-flash-lite-tts';
+const FAST_MODEL = 'gemini-3.8-flash-lite-tts';
+const HQ_MODEL = 'gemini-3.8-flash-tts';
 const DEFAULT_VOICE = 'Charon';
 
 const ALLOWED_MODELS = new Set([
-  PRIMARY_MODEL,
-  FALLBACK_MODEL
+  FAST_MODEL,
+  HQ_MODEL
 ]);
 
 // Concise, natural per-language delivery anchors per Gemini 3.8 TTS prompting guide
@@ -156,16 +156,18 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'INVALID_TEXT' });
   }
 
-  const requestedModel = String(body.model || query.model || PRIMARY_MODEL).trim();
-  const preferredModel = ALLOWED_MODELS.has(requestedModel) ? requestedModel : PRIMARY_MODEL;
-  const secondaryModel = preferredModel === PRIMARY_MODEL ? FALLBACK_MODEL : PRIMARY_MODEL;
-
-  const requestedVoice = String(body.voice || query.voice || DEFAULT_VOICE).trim();
-  const voice = ALLOWED_VOICES.has(requestedVoice) ? requestedVoice : DEFAULT_VOICE;
-
   const requestedLang = String(body.lang || query.lang || 'de').trim().toLowerCase().slice(0, 2);
   const lang = LANG_SPEECH_STYLE[requestedLang] ? requestedLang : 'de';
   const speechStyle = LANG_SPEECH_STYLE[lang];
+
+  // Low-latency gemini-3.8-flash-lite-tts first for rapid arcade speech (uk prefers flash-tts)
+  const defaultModel = lang === 'uk' ? HQ_MODEL : FAST_MODEL;
+  const requestedModel = String(body.model || query.model || defaultModel).trim();
+  const preferredModel = ALLOWED_MODELS.has(requestedModel) ? requestedModel : defaultModel;
+  const secondaryModel = preferredModel === FAST_MODEL ? HQ_MODEL : FAST_MODEL;
+
+  const requestedVoice = String(body.voice || query.voice || DEFAULT_VOICE).trim();
+  const voice = ALLOWED_VOICES.has(requestedVoice) ? requestedVoice : DEFAULT_VOICE;
 
   const { apiKey, headerKey, serverKey } = resolveGeminiApiKey(req);
   const usePersistentStorage = !headerKey;

@@ -264,10 +264,15 @@ export class GeminiTTSManager {
             break;
           }
 
-          if (res.status === 429 || res.status >= 500) {
-            this.prefetchPausedUntil = Date.now() + 12000;
+          if (res.status === 429) {
+            this.prefetchPausedUntil = Date.now() + 15000;
+            break;
+          }
+
+          if (res.status >= 500) {
+            this.prefetchPausedUntil = Date.now() + 10000;
             if (attempt + 1 < maxAttempts) {
-              await new Promise(r => setTimeout(r, 350));
+              await new Promise(r => setTimeout(r, 300));
               continue;
             }
           }
@@ -347,31 +352,74 @@ export class GeminiTTSManager {
     }
   }
 
-  prefetch(text, lang = 'de') {
+  async _decodeAndCacheBuffer(key, wavBytes) {
+    if (!wavBytes) return null;
+    if (this.memoryBufferCache.has(key)) {
+      return this.memoryBufferCache.get(key);
+    }
+    const audioCtx = this.soundEngine.ctx || this.soundEngine.init();
+    if (!audioCtx) return null;
+    try {
+      const decoded = await audioCtx.decodeAudioData(wavBytes.slice(0));
+      this.memoryBufferCache.set(key, decoded);
+      return decoded;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  prefetch(text, lang = 'de', priority = false) {
     if (!this.enabled || !this.canAttemptGemini()) return;
-    if (Date.now() < this.prefetchPausedUntil) return;
+    if (!priority && Date.now() < this.prefetchPausedUntil) return;
     const cleanText = sanitizeTtsText(text);
     if (!cleanText) return;
     const key = this._cacheKey(cleanText, lang);
-    if (this.memoryBufferCache.has(key) || this.memoryWavCache.has(key) || this.inflightPromises.has(key)) return;
-    if (this.prefetchQueue.some(q => q.text === cleanText && q.lang === lang)) return;
+    if (this.memoryBufferCache.has(key)) return;
+    if (this.memoryWavCache.has(key)) {
+      // WAV already in RAM — pre-decode into AudioBuffer for 0ms playback!
+      this._decodeAndCacheBuffer(key, this.memoryWavCache.get(key));
+      return;
+    }
+    if (this.inflightPromises.has(key)) return;
 
-    this.prefetchQueue.push({ text: cleanText, lang });
+    const existingIdx = this.prefetchQueue.findIndex(q => q.text === cleanText && q.lang === lang);
+    if (existingIdx !== -1) {
+      if (priority && existingIdx > 0) {
+        const [item] = this.prefetchQueue.splice(existingIdx, 1);
+        this.prefetchQueue.unshift(item);
+      }
+      return;
+    }
+
+    if (priority) {
+      this.prefetchQueue.unshift({ text: cleanText, lang, priority: true });
+    } else {
+      this.prefetchQueue.push({ text: cleanText, lang, priority: false });
+    }
     this._drainPrefetchQueue();
   }
 
   _drainPrefetchQueue() {
-    while (this.activePrefetches < 2 && this.prefetchQueue.length > 0) {
-      if (Date.now() < this.prefetchPausedUntil) {
-        this.prefetchQueue.length = 0;
-        return;
+    while (this.activePrefetches < 3 && this.prefetchQueue.length > 0) {
+      const nextItem = this.prefetchQueue[0];
+      if (!nextItem.priority && Date.now() < this.prefetchPausedUntil) {
+        this.prefetchQueue = this.prefetchQueue.filter(q => q.priority);
+        if (this.prefetchQueue.length === 0) return;
       }
-      const nextItem = this.prefetchQueue.shift();
+      const item = this.prefetchQueue.shift();
       this.activePrefetches++;
-      this._getOrFetchWavBytes(nextItem.text, nextItem.lang, true).finally(() => {
-        this.activePrefetches--;
-        this._drainPrefetchQueue();
-      });
+      const key = this._cacheKey(item.text, item.lang);
+      this._getOrFetchWavBytes(item.text, item.lang, !item.priority)
+        .then((wavBytes) => {
+          if (wavBytes && this.soundEngine.ctx) {
+            return this._decodeAndCacheBuffer(key, wavBytes);
+          }
+          return null;
+        })
+        .finally(() => {
+          this.activePrefetches--;
+          this._drainPrefetchQueue();
+        });
     }
   }
 
@@ -403,35 +451,27 @@ export class GeminiTTSManager {
     if (!cleanText) return false;
 
     const seq = ++this._speakSeq;
+    const key = this._cacheKey(cleanText, lang);
+
+    // 0 ms synchronous fast-path when AudioBuffer is already pre-decoded in RAM!
+    const cachedBuffer = this.memoryBufferCache.get(key);
+    if (cachedBuffer) {
+      this._startDecodedBufferSyncOrAsync(cachedBuffer, seq);
+      return true;
+    }
 
     if (this.canAttemptGemini()) {
-      const key = this._cacheKey(cleanText, lang);
-      let buffer = this.memoryBufferCache.get(key) || null;
-      let wavBytes = null;
-
-      if (!buffer) {
-        wavBytes = await this._getOrFetchWavBytes(cleanText, lang, false);
-        if (seq !== this._speakSeq) return true;
-        if (wavBytes) {
-          try {
-            const audioCtx = this.soundEngine.init();
-            if (audioCtx) {
-              buffer = await audioCtx.decodeAudioData(wavBytes.slice(0));
-              this.memoryBufferCache.set(key, buffer);
-            }
-          } catch (_) {
-            buffer = null;
-          }
-        }
-      }
-
+      const wavBytes = await this._getOrFetchWavBytes(cleanText, lang, false);
       if (seq !== this._speakSeq) return true;
 
-      if (buffer) {
-        await this._playDecodedBuffer(buffer, seq);
-        return true;
-      }
       if (wavBytes) {
+        const buffer = await this._decodeAndCacheBuffer(key, wavBytes);
+        if (seq !== this._speakSeq) return true;
+
+        if (buffer) {
+          this._startDecodedBufferSyncOrAsync(buffer, seq);
+          return true;
+        }
         const playedHtml = await this._playWavElementFallback(wavBytes, seq);
         if (playedHtml) return true;
       }
@@ -442,37 +482,41 @@ export class GeminiTTSManager {
     return false;
   }
 
-  async _playDecodedBuffer(audioBuffer, seq) {
+  _startDecodedBufferSyncOrAsync(audioBuffer, seq) {
     const audioCtx = this.soundEngine.init();
     if (!audioCtx) return;
 
-    if (audioCtx.state === 'suspended') {
-      try { await audioCtx.resume(); } catch (_) {}
-    }
-    if (seq !== this._speakSeq) return;
+    const launch = () => {
+      if (seq !== this._speakSeq) return;
+      if (this.currentSource) {
+        try { this.currentSource.stop(); } catch (_) {}
+        this.currentSource = null;
+      }
+      if (this.currentHtmlAudio) {
+        try { this.currentHtmlAudio.pause(); } catch (_) {}
+        this.currentHtmlAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
 
-    if (this.currentSource) {
-      try { this.currentSource.stop(); } catch (_) {}
-      this.currentSource = null;
-    }
-    if (this.currentHtmlAudio) {
-      try { this.currentHtmlAudio.pause(); } catch (_) {}
-      this.currentHtmlAudio = null;
-    }
-    if ('speechSynthesis' in window) {
-      try { window.speechSynthesis.cancel(); } catch (_) {}
-    }
+      const src = audioCtx.createBufferSource();
+      src.buffer = audioBuffer;
+      const gain = audioCtx.createGain();
+      const now = audioCtx.currentTime;
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.98, now + 0.004);
+      src.connect(gain);
+      gain.connect(audioCtx.destination);
+      src.start(now);
+      this.currentSource = src;
+    };
 
-    const src = audioCtx.createBufferSource();
-    src.buffer = audioBuffer;
-    const gain = audioCtx.createGain();
-    const now = audioCtx.currentTime;
-    gain.gain.setValueAtTime(0.001, now);
-    gain.gain.linearRampToValueAtTime(0.98, now + 0.004);
-    src.connect(gain);
-    gain.connect(audioCtx.destination);
-    src.start(now);
-    this.currentSource = src;
+    if (audioCtx.state === 'running') {
+      launch();
+    } else {
+      audioCtx.resume().then(launch).catch(launch);
+    }
   }
 
   async _playWavElementFallback(wavBytes, seq) {

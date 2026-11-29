@@ -411,6 +411,10 @@ export function refreshOverlayContent() {
     setStartLabel(tr.startLevelBtn);
     btnStartLevel.style.display = 'inline-flex';
     btnNextLevel.style.display = 'none';
+    // Тихо предзагружаем первые 3 слова урока, пока игрок смотрит экран брифинга
+    previewWords.slice(0, 3).forEach(entry => {
+      ttsManager.prefetch(entry.withArticle || entry.word, state.targetLang, false);
+    });
   } else if (state.overlayMode === 'complete') {
     if (overlayWeaponTitle) overlayWeaponTitle.textContent = tr.ovArsenalShortLabel || tr.overlayWeaponTitle;
     overlayBadge.textContent = tr.completeBadge(state.maxCombo);
@@ -633,9 +637,10 @@ export function startLevelNow(customWordPool = null, customTitle = '') {
   updateBottomTargetUI();
   renderLevelSidebar();
 
-  const previewSlice = state.wordQueue.slice(-3);
-  previewSlice.forEach(entry => {
-    ttsManager.prefetch(entry.withArticle || entry.word, state.targetLang);
+  // wordQueue извлекается через pop() с конца -> реверсируем slice, чтобы слово №1 грузилось ПЕРВЫМ!
+  const previewSlice = state.wordQueue.slice(-5).reverse();
+  previewSlice.forEach((entry, idx) => {
+    ttsManager.prefetch(entry.withArticle || entry.word, state.targetLang, idx < 2);
   });
 
   if (document.activeElement && document.activeElement !== document.body) {
@@ -661,10 +666,12 @@ export function spawnNextWord(forceSpawn = false) {
 
   const entry = state.wordQueue.pop();
 
-  ttsManager.prefetch(entry.withArticle || entry.word, state.targetLang);
-  if (state.wordQueue.length > 0) {
-    const nextUp = state.wordQueue[state.wordQueue.length - 1];
-    ttsManager.prefetch(nextUp.withArticle || nextUp.word, state.targetLang);
+  ttsManager.prefetch(entry.withArticle || entry.word, state.targetLang, true);
+  for (let look = 1; look <= 2; look++) {
+    const upcoming = state.wordQueue[state.wordQueue.length - look];
+    if (upcoming) {
+      ttsManager.prefetch(upcoming.withArticle || upcoming.word, state.targetLang, false);
+    }
   }
 
   const { lesson } = getActiveSelection();
@@ -987,7 +994,7 @@ export function processTypedChar(char) {
     const chosen = candidates[0];
     state.lockedWordId = chosen.id;
 
-    ttsManager.prefetch(chosen.entry.withArticle || chosen.entry.word, state.targetLang);
+    ttsManager.prefetch(chosen.entry.withArticle || chosen.entry.word, state.targetLang, true);
     if (state.studyMode === 'listen') {
       ttsManager.speak(chosen.entry.withArticle || chosen.entry.word, state.targetLang);
     }
