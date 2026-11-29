@@ -105,7 +105,6 @@ import {
   quizScoreText,
   statsDialog,
   studyModeGroup,
-  ttsSettingsDialog,
   riftKeysContainer
 } from '../ui/dom.js';
 import {
@@ -1544,7 +1543,6 @@ export function bindGameplayEvents() {
     if (
       (dictDialog && dictDialog.open) ||
       (customWordsDialog && customWordsDialog.open) ||
-      (ttsSettingsDialog && ttsSettingsDialog.open) ||
       (courseBrowserDialog && courseBrowserDialog.open) ||
       (gameSettingsDialog && gameSettingsDialog.open) ||
       (statsDialog && statsDialog.open) ||

@@ -168,7 +168,7 @@ export const UK_TEXT = {
   featCourses: 'Готові курси за темами',
   featAnki: 'Імпорт колод Anki (.apkg)',
   featSpeed: (lbl) => `Швидкість: ${lbl}`,
-  featVoice: 'Озвучення Gemini 3.8 AI',
+  featVoice: 'Озвучення слів',
   promoMonitorBadge: (num, title) => `УРОК ${num} · ${title}`,
   academySub: 'SPACE LANGUAGE ACADEMY',
   nativeLangNames: {
@@ -210,8 +210,7 @@ export const UK_TEXT = {
   settingDesktopKbd: 'Екранна клавіатура на ПК:',
   kbdShown: '⌨️ Показана',
   kbdHidden: '⌨️ Прихована',
-  settingVoiceStudio: 'Студія озвучення Gemini 3.8 TTS:',
-  openVoiceBtn: '🎙️ Налаштувати голос',
+  settingVoiceStudio: 'Озвучення слів:',
   settingDictLabel: 'Повний словник поточного курсу:',
   openDictBtn: '📚 Відкрити словник',
   statsDialogTitle: '📊 Детальна статистика пілота',
@@ -424,23 +423,9 @@ export const UK_TEXT = {
   ankiManualColsSummary: '⚙️ Налаштувати поля карток вручну',
   ankiSaveToDecksBtn: '📁 Зберегти в «Мої колоди»',
 
-  // Gemini 3.8 TTS
-  ttsDialogTitle: '🎙️ Студія озвучення Gemini 3.8 TTS',
-  ttsEnableLabel: 'Вимова слів при вибуху:',
+  // Озвучення слів
   ttsOn: '🔊 Увімкнено',
   ttsOff: '🔇 Вимкнено',
-  ttsModelLabel: 'Мовна аудіо-модель Gemini 3.8:',
-  ttsModelFlashDesc: 'Максимальна студійна HD-якість і жива дикція носія',
-  ttsModelLiteDesc: 'Надшвидкий відгук для швидкісного друку',
-  ttsVoiceLabel: 'Студійний голос:',
-  ttsTestBtn: (sample) => `▶️ Прослухати голос («${sample}»)`,
-  ttsTestingBtn: '⏳ Генерація аудіо Gemini 3.8...',
-  ttsApiKeySummary: '🔑 Налаштування ключа GEMINI_API_KEY (Vercel / Браузер)',
-  ttsApiKeyHint: 'На Vercel додайте змінну <code>GEMINI_API_KEY</code> у налаштуваннях проєкту — і всі слова озвучуватимуться через серверний кеш <code>/api/tts</code>. Або вставте свій ключ нижче:',
-  ttsStatusReadyServer: (model, voice) => `✨ Активно: ${model} · голос ${voice} (сервер Vercel)`,
-  ttsStatusReadyLocal: (model, voice) => `✨ Активно: ${model} · голос ${voice} (локальний ключ API)`,
-  ttsStatusFallback: '🔊 Активний вбудований системний голос браузера. Додайте GEMINI_API_KEY для Gemini 3.8 TTS!',
-  ttsStatusMuted: '🔇 Озвучення слів вимкнено',
 
   // FSRS-5 Інтервальне повторення
   statFsrsDue: 'До повтору (FSRS)',

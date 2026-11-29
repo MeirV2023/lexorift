@@ -55,7 +55,6 @@ import {
 import {
   onTtsStatusChanged,
   openCustomWordsModal,
-  openTtsStudioDialog,
   renderFullDictionary,
   openDictionaryModal,
   renderGameSettingsModal,
@@ -119,7 +118,6 @@ registerActions({
   resumeBattleFromDecksPage,
   openCourseCatalogModal,
   openCustomWordsModal,
-  openTtsStudioDialog,
   openDictionaryModal,
   renderGameSettingsModal,
   openGameSettingsModal,

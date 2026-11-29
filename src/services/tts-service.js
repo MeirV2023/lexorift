@@ -1,24 +1,45 @@
-// Сервис студийной озвучки Gemini 3.8 TTS + кэш IndexedDB + системный синтез речи (SRP / DIP)
+// Сервис студийной озвучки Gemini 3.8 TTS (мужской голос Charon) + кэш IndexedDB + резервный синтез речи (SRP / DIP)
 import { bus } from '../core/events.js';
 import { KEY_STORAGE_NAME, loadSavedSettings, saveSettingsPatch } from '../core/storage.js';
-import { GEMINI_VOICES, TARGET_LANG_META } from '../config/constants.js';
+import { TARGET_LANG_META } from '../config/constants.js';
 import { sound } from './sound-engine.js';
+
+const PRIMARY_TTS_MODEL = 'gemini-3.8-flash-tts';
+const FALLBACK_TTS_MODEL = 'gemini-3.8-flash-lite-tts';
+const DEFAULT_MALE_VOICE = 'Charon';
+const TTS_CACHE_VERSION = 'v2';
+
+const MALE_FALLBACK_VOICE_RE = /\b(charon|conrad|killian|stefan|florian|markus|daniel|david|guy|christopher|ryan|andrew|brian|george|alex|dmitry|pavel|yuri|alvaro|pablo|jorge|diego|ahmet|asaf|avri|hamed|shakir|ostap|male)\b/i;
+const HIGH_QUALITY_FALLBACK_RE = /\b(natural|neural|online|google|premium|enhanced|wavenet)\b/i;
+
+function sanitizeTtsText(text) {
+  return String(text || '')
+    .replace(/\s*\((?:Sg\.|Pl\.|m\.|f\.|n\.|м\.р\.|ж\.р\.|ср\.р\.)\)\s*/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 export class GeminiTTSManager {
   constructor(soundEngine) {
     this.soundEngine = soundEngine;
     this.enabled = true;
-    this.model = 'gemini-3.8-flash-tts';
-    this.voice = 'Kore';
+    this.model = PRIMARY_TTS_MODEL;
+    this.voice = DEFAULT_MALE_VOICE;
     this.localApiKey = '';
     this.serverAvailable = null;
+    this.serverRetryAt = 0;
+    this.prefetchPausedUntil = 0;
 
     this.memoryBufferCache = new Map();
+    this.memoryWavCache = new Map();
     this.inflightPromises = new Map();
     this.prefetchQueue = [];
     this.activePrefetches = 0;
     this.currentSource = null;
+    this.currentHtmlAudio = null;
+    this.currentHtmlAudioUrl = '';
     this.dbPromise = null;
+    this._speakSeq = 0;
 
     this._loadConfig();
   }
@@ -26,12 +47,8 @@ export class GeminiTTSManager {
   _loadConfig() {
     const saved = loadSavedSettings();
     if (typeof saved.ttsEnabled === 'boolean') this.enabled = saved.ttsEnabled;
-    if (saved.ttsModel === 'gemini-3.8-flash-tts' || saved.ttsModel === 'gemini-3.8-flash-lite-tts') {
-      this.model = saved.ttsModel;
-    }
-    if (saved.ttsVoice && GEMINI_VOICES.some(v => v.id === saved.ttsVoice)) {
-      this.voice = saved.ttsVoice;
-    }
+    this.model = PRIMARY_TTS_MODEL;
+    this.voice = DEFAULT_MALE_VOICE;
     try {
       this.localApiKey = (localStorage.getItem(KEY_STORAGE_NAME) || '').trim();
     } catch (_) {
@@ -41,10 +58,22 @@ export class GeminiTTSManager {
 
   saveConfig() {
     saveSettingsPatch({
-      ttsEnabled: this.enabled,
-      ttsModel: this.model,
-      ttsVoice: this.voice
+      ttsEnabled: this.enabled
     });
+  }
+
+  setEnabled(nextEnabled) {
+    this.enabled = Boolean(nextEnabled);
+    if (!this.enabled) {
+      this.stopCurrent();
+    }
+    this.saveConfig();
+    bus.emit('tts:status');
+    return this.enabled;
+  }
+
+  toggleEnabled() {
+    return this.setEnabled(!this.enabled);
   }
 
   setLocalApiKey(keyStr) {
@@ -58,14 +87,17 @@ export class GeminiTTSManager {
     } catch (_) {}
   }
 
-  canAttemptGemini() {
-    if (this.localApiKey) return true;
+  canAttemptServer() {
     const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
-    return isHttp && this.serverAvailable !== false;
+    return isHttp && Date.now() >= this.serverRetryAt;
+  }
+
+  canAttemptGemini() {
+    return this.canAttemptServer() || Boolean(this.localApiKey);
   }
 
   _cacheKey(text, lang) {
-    return `${this.model}|${this.voice}|${lang || 'de'}|${text.trim()}`;
+    return `${TTS_CACHE_VERSION}|${this.voice}|${lang || 'de'}|${text.trim()}`;
   }
 
   _openDb() {
@@ -74,7 +106,7 @@ export class GeminiTTSManager {
 
     this.dbPromise = new Promise((resolve) => {
       try {
-        const req = indexedDB.open('lexorift_gemini_tts_v1', 1);
+        const req = indexedDB.open('lexorift_gemini_tts_v2', 1);
         req.onupgradeneeded = () => {
           const db = req.result;
           if (!db.objectStoreNames.contains('wavs')) {
@@ -143,10 +175,12 @@ export class GeminiTTSManager {
     return bytes.buffer;
   }
 
-  async _fetchWavArrayBuffer(cleanText, lang = 'de') {
+  async _fetchDirectGemini(cleanText, lang) {
+    if (!this.localApiKey) return null;
     const meta = TARGET_LANG_META[lang] || TARGET_LANG_META.de;
+    const models = [PRIMARY_TTS_MODEL, FALLBACK_TTS_MODEL];
 
-    if (this.localApiKey) {
+    for (const model of models) {
       const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
         method: 'POST',
         headers: {
@@ -154,7 +188,7 @@ export class GeminiTTSManager {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          model: this.model,
+          model,
           store: false,
           input: [{
             type: 'user_input',
@@ -167,50 +201,102 @@ export class GeminiTTSManager {
               }]
             }]
           }],
-          response_format: { type: 'audio' },
+          response_format: {
+            type: 'audio',
+            mime_type: 'audio/wav',
+            sample_rate: 24000
+          },
           generation_config: {
             speech_config: [{ voice: this.voice }]
           }
         })
       });
 
-      if (!res.ok) throw new Error(`Gemini HTTP ${res.status}`);
-      const json = await res.json();
-      const b64 = this._extractBase64Audio(json);
-      if (!b64) throw new Error('No audio data in Gemini response');
-      return this._base64ToArrayBuffer(b64);
+      if (res.ok) {
+        const json = await res.json();
+        const b64 = this._extractBase64Audio(json);
+        if (b64) return this._base64ToArrayBuffer(b64);
+      } else if (res.status !== 429 && res.status < 500) {
+        break;
+      }
     }
+    return null;
+  }
 
-    const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
-    if (isHttp && this.serverAvailable !== false) {
+  async _fetchWavArrayBuffer(cleanText, lang = 'de', isPrefetch = false) {
+    if (this.canAttemptServer()) {
       const params = new URLSearchParams({
         text: cleanText,
         voice: this.voice,
-        model: this.model,
-        lang
+        lang,
+        v: TTS_CACHE_VERSION
       });
-      const res = await fetch(`/api/tts?${params.toString()}`, { method: 'GET' });
-      if (res.status === 503 || res.status === 404) {
-        this.serverAvailable = false;
-        bus.emit('tts:status');
+      const url = `/api/tts?${params.toString()}`;
+      const maxAttempts = isPrefetch ? 1 : 2;
+
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        try {
+          const res = await fetch(url, { method: 'GET' });
+          if (res.ok) {
+            const ct = (res.headers.get('content-type') || '').toLowerCase();
+            if (ct.startsWith('audio/') || ct.includes('octet-stream')) {
+              const buf = await res.arrayBuffer();
+              if (buf && buf.byteLength > 44) {
+                this.serverAvailable = true;
+                this.serverRetryAt = 0;
+                bus.emit('tts:status');
+                return buf;
+              }
+            }
+          }
+
+          if (res.status === 404) {
+            this.serverAvailable = false;
+            this.serverRetryAt = Date.now() + 60000;
+            bus.emit('tts:status');
+            break;
+          }
+
+          if (res.status === 503) {
+            this.serverAvailable = false;
+            this.serverRetryAt = Date.now() + 30000;
+            bus.emit('tts:status');
+            break;
+          }
+
+          if (res.status === 429 || res.status >= 500) {
+            this.prefetchPausedUntil = Date.now() + 12000;
+            if (attempt + 1 < maxAttempts) {
+              await new Promise(r => setTimeout(r, 350));
+              continue;
+            }
+          }
+          break;
+        } catch (_) {
+          if (attempt + 1 < maxAttempts) {
+            await new Promise(r => setTimeout(r, 300));
+            continue;
+          }
+          break;
+        }
+      }
+    }
+
+    if (this.localApiKey && (!this.canAttemptServer() || this.serverAvailable === false)) {
+      try {
+        return await this._fetchDirectGemini(cleanText, lang);
+      } catch (_) {
         return null;
       }
-      if (!res.ok) throw new Error(`Server TTS HTTP ${res.status}`);
-      this.serverAvailable = true;
-      bus.emit('tts:status');
-      return await res.arrayBuffer();
     }
 
     return null;
   }
 
-  async getOrFetchAudioBuffer(text, lang = 'de') {
-    const cleanText = String(text || '').trim();
-    if (!cleanText) return null;
-
+  async _getOrFetchWavBytes(cleanText, lang = 'de', isPrefetch = false) {
     const key = this._cacheKey(cleanText, lang);
-    if (this.memoryBufferCache.has(key)) {
-      return this.memoryBufferCache.get(key);
+    if (this.memoryWavCache.has(key)) {
+      return this.memoryWavCache.get(key);
     }
     if (this.inflightPromises.has(key)) {
       return this.inflightPromises.get(key);
@@ -218,20 +304,15 @@ export class GeminiTTSManager {
 
     const promise = (async () => {
       try {
-        const audioCtx = this.soundEngine.init();
-        if (!audioCtx) return null;
-
         let wavBytes = await this._readFromIdb(key);
         if (!wavBytes) {
           if (!this.canAttemptGemini()) return null;
-          wavBytes = await this._fetchWavArrayBuffer(cleanText, lang);
+          wavBytes = await this._fetchWavArrayBuffer(cleanText, lang, isPrefetch);
           if (!wavBytes) return null;
           this._writeToIdb(key, wavBytes.slice(0));
         }
-
-        const decoded = await audioCtx.decodeAudioData(wavBytes.slice(0));
-        this.memoryBufferCache.set(key, decoded);
-        return decoded;
+        this.memoryWavCache.set(key, wavBytes);
+        return wavBytes;
       } catch (_) {
         return null;
       } finally {
@@ -243,12 +324,36 @@ export class GeminiTTSManager {
     return promise;
   }
 
+  async getOrFetchAudioBuffer(text, lang = 'de', isPrefetch = false) {
+    const cleanText = sanitizeTtsText(text);
+    if (!cleanText) return null;
+
+    const key = this._cacheKey(cleanText, lang);
+    if (this.memoryBufferCache.has(key)) {
+      return this.memoryBufferCache.get(key);
+    }
+
+    const wavBytes = await this._getOrFetchWavBytes(cleanText, lang, isPrefetch);
+    if (!wavBytes) return null;
+
+    try {
+      const audioCtx = this.soundEngine.init();
+      if (!audioCtx) return null;
+      const decoded = await audioCtx.decodeAudioData(wavBytes.slice(0));
+      this.memoryBufferCache.set(key, decoded);
+      return decoded;
+    } catch (_) {
+      return null;
+    }
+  }
+
   prefetch(text, lang = 'de') {
     if (!this.enabled || !this.canAttemptGemini()) return;
-    const cleanText = String(text || '').trim();
+    if (Date.now() < this.prefetchPausedUntil) return;
+    const cleanText = sanitizeTtsText(text);
     if (!cleanText) return;
     const key = this._cacheKey(cleanText, lang);
-    if (this.memoryBufferCache.has(key) || this.inflightPromises.has(key)) return;
+    if (this.memoryBufferCache.has(key) || this.memoryWavCache.has(key) || this.inflightPromises.has(key)) return;
     if (this.prefetchQueue.some(q => q.text === cleanText && q.lang === lang)) return;
 
     this.prefetchQueue.push({ text: cleanText, lang });
@@ -257,39 +362,102 @@ export class GeminiTTSManager {
 
   _drainPrefetchQueue() {
     while (this.activePrefetches < 2 && this.prefetchQueue.length > 0) {
+      if (Date.now() < this.prefetchPausedUntil) {
+        this.prefetchQueue.length = 0;
+        return;
+      }
       const nextItem = this.prefetchQueue.shift();
       this.activePrefetches++;
-      this.getOrFetchAudioBuffer(nextItem.text, nextItem.lang).finally(() => {
+      this._getOrFetchWavBytes(nextItem.text, nextItem.lang, true).finally(() => {
         this.activePrefetches--;
         this._drainPrefetchQueue();
       });
     }
   }
 
+  stopCurrent() {
+    this._speakSeq++;
+    if (this.currentSource) {
+      try { this.currentSource.stop(); } catch (_) {}
+      this.currentSource = null;
+    }
+    if (this.currentHtmlAudio) {
+      try {
+        this.currentHtmlAudio.pause();
+        this.currentHtmlAudio.currentTime = 0;
+      } catch (_) {}
+      this.currentHtmlAudio = null;
+    }
+    if (this.currentHtmlAudioUrl) {
+      try { URL.revokeObjectURL(this.currentHtmlAudioUrl); } catch (_) {}
+      this.currentHtmlAudioUrl = '';
+    }
+    if ('speechSynthesis' in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+  }
+
   async speak(text, lang = 'de', forceSpeak = false) {
     if (!this.enabled && !forceSpeak) return false;
-    const cleanText = String(text || '').trim();
+    const cleanText = sanitizeTtsText(text);
     if (!cleanText) return false;
 
+    const seq = ++this._speakSeq;
+
     if (this.canAttemptGemini()) {
-      const buffer = await this.getOrFetchAudioBuffer(cleanText, lang);
+      const key = this._cacheKey(cleanText, lang);
+      let buffer = this.memoryBufferCache.get(key) || null;
+      let wavBytes = null;
+
+      if (!buffer) {
+        wavBytes = await this._getOrFetchWavBytes(cleanText, lang, false);
+        if (seq !== this._speakSeq) return true;
+        if (wavBytes) {
+          try {
+            const audioCtx = this.soundEngine.init();
+            if (audioCtx) {
+              buffer = await audioCtx.decodeAudioData(wavBytes.slice(0));
+              this.memoryBufferCache.set(key, buffer);
+            }
+          } catch (_) {
+            buffer = null;
+          }
+        }
+      }
+
+      if (seq !== this._speakSeq) return true;
+
       if (buffer) {
-        this._playDecodedBuffer(buffer);
+        await this._playDecodedBuffer(buffer, seq);
         return true;
+      }
+      if (wavBytes) {
+        const playedHtml = await this._playWavElementFallback(wavBytes, seq);
+        if (playedHtml) return true;
       }
     }
 
+    if (seq !== this._speakSeq) return false;
     this._speakBrowserFallback(cleanText, lang);
     return false;
   }
 
-  _playDecodedBuffer(audioBuffer) {
+  async _playDecodedBuffer(audioBuffer, seq) {
     const audioCtx = this.soundEngine.init();
     if (!audioCtx) return;
+
+    if (audioCtx.state === 'suspended') {
+      try { await audioCtx.resume(); } catch (_) {}
+    }
+    if (seq !== this._speakSeq) return;
 
     if (this.currentSource) {
       try { this.currentSource.stop(); } catch (_) {}
       this.currentSource = null;
+    }
+    if (this.currentHtmlAudio) {
+      try { this.currentHtmlAudio.pause(); } catch (_) {}
+      this.currentHtmlAudio = null;
     }
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch (_) {}
@@ -298,11 +466,68 @@ export class GeminiTTSManager {
     const src = audioCtx.createBufferSource();
     src.buffer = audioBuffer;
     const gain = audioCtx.createGain();
-    gain.gain.value = 1.05;
+    const now = audioCtx.currentTime;
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.98, now + 0.004);
     src.connect(gain);
     gain.connect(audioCtx.destination);
-    src.start(0);
+    src.start(now);
     this.currentSource = src;
+  }
+
+  async _playWavElementFallback(wavBytes, seq) {
+    try {
+      if (seq !== this._speakSeq) return false;
+      if (this.currentSource) {
+        try { this.currentSource.stop(); } catch (_) {}
+        this.currentSource = null;
+      }
+      if (this.currentHtmlAudio) {
+        try { this.currentHtmlAudio.pause(); } catch (_) {}
+        this.currentHtmlAudio = null;
+      }
+      if (this.currentHtmlAudioUrl) {
+        try { URL.revokeObjectURL(this.currentHtmlAudioUrl); } catch (_) {}
+        this.currentHtmlAudioUrl = '';
+      }
+      const blob = new Blob([wavBytes], { type: 'audio/wav' });
+      const url = URL.createObjectURL(blob);
+      const audioEl = new Audio(url);
+      audioEl.volume = 0.98;
+      this.currentHtmlAudio = audioEl;
+      this.currentHtmlAudioUrl = url;
+      audioEl.addEventListener('ended', () => {
+        if (this.currentHtmlAudioUrl === url) {
+          URL.revokeObjectURL(url);
+          this.currentHtmlAudioUrl = '';
+        }
+      }, { once: true });
+      await audioEl.play();
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  _pickBestFallbackVoice(lang) {
+    const voices = window.speechSynthesis.getVoices() || [];
+    const matching = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(lang));
+    if (matching.length === 0) return null;
+
+    let best = matching[0];
+    let bestScore = -1;
+    for (const v of matching) {
+      const name = String(v.name || '');
+      let score = 0;
+      if (MALE_FALLBACK_VOICE_RE.test(name)) score += 10;
+      if (HIGH_QUALITY_FALLBACK_RE.test(name)) score += 6;
+      if (!v.localService) score += 2;
+      if (score > bestScore) {
+        bestScore = score;
+        best = v;
+      }
+    }
+    return best;
   }
 
   _speakBrowserFallback(text, lang = 'de') {
@@ -312,10 +537,10 @@ export class GeminiTTSManager {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = meta.bcp47;
-      utter.rate = 0.96;
+      utter.rate = 0.95;
+      utter.pitch = 0.92;
       utter.volume = 0.95;
-      const voices = window.speechSynthesis.getVoices();
-      const matchedVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang));
+      const matchedVoice = this._pickBestFallbackVoice(lang);
       if (matchedVoice) utter.voice = matchedVoice;
       window.speechSynthesis.speak(utter);
     } catch (_) {}

@@ -167,7 +167,7 @@ export const ABOUT_FSRS_LEGAL = {
       subtitle: 'Transparente Local-First-Architektur im Browser plus klare Infos zu Server-Proxys, E-Mail & optionalem Google-Login.',
       cards: [
         { icon: '💾', tone: 'emerald', title: 'Fortschritt, FSRS & Anki bleiben lokal', text: 'Fortschritt, FSRS-5-Daten (lexorift_fsrs_cards_v1) und importierte .apkg-Decks verbleiben ausschließlich in deinem Browser (localStorage & IndexedDB).' },
-        { icon: '☁️', tone: 'cyan', title: 'Vercel-Hosting & Gemini TTS / Übersetzer', text: 'Betrieb über Vercel (kurzzeitige Server-Logs nach Art. 6 Abs. 1 lit. f DSGVO). Bei Audio/Übersetzung wird über /api/tts nur das jeweilige Wort übertragen.' },
+        { icon: '☁️', tone: 'cyan', title: 'Vercel-Hosting & Audio / Übersetzer', text: 'Betrieb über Vercel (kurzzeitige Server-Logs nach Art. 6 Abs. 1 lit. f DSGVO). Bei Audio/Übersetzung wird über /api/tts nur das jeweilige Wort übertragen.' },
         { icon: '🔐', tone: 'amber', title: 'E-Mail & künftiger Google-Login', text: 'Aktuell ist keine Anmeldung nötig. Bei optionalem Google Sign-In dient die E-Mail nur dem Cloud-Sync (Art. 6 Abs. 1 lit. b); Newsletter erfolgen nur nach separater Opt-in-Einwilligung (lit. a).' },
         { icon: '⚖️', tone: 'violet', title: 'Deine DSGVO-Rechte (Art. 15–22)', text: 'Recht auf Auskunft, Export, Berichtigung und Löschung (Art. 17 DSGVO) über alefweb7@gmail.com sowie Beschwerderecht bei einer EU-Aufsichtsbehörde.' }
       ],

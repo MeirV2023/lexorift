@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>LEXORIFT — Космический языковой шутер (DE · EN · ES · RU · UK · TR · HE · AR | Gemini 3.8 TTS | Anki .apkg)</title>
+  <title>LEXORIFT — Космический языковой шутер (DE · EN · ES · RU · UK · TR · HE · AR | Anki .apkg)</title>
   <!-- Google Consent Mode v2 (EU GDPR default: denied until opt-in) + Google Tag Manager (GTM-MBQSG95C) -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -726,8 +726,8 @@
           <span id="labelFeatSettings">Скорость: 0.5x</span>
         </button>
         <button type="button" class="bottom-feat-btn" id="btnTitleVoice">
-          <span class="feat-icon purple">🎙️</span>
-          <span id="labelFeatVoice">Озвучка Gemini 3.8 AI</span>
+          <span class="feat-icon purple">🔊</span>
+          <span id="labelFeatVoice">Озвучка слов</span>
         </button>
         <button type="button" class="bottom-feat-btn" id="btnTitleDict">
           <span class="feat-icon gold">📚</span>
@@ -1471,8 +1471,8 @@
         <div class="sr-only"><div id="hudProgressBar"></div><span id="labelLearnedHud">Выучено</span><span id="hudLearnedCount">0</span></div>
       </div>
 
-      <button type="button" class="hud-gear-btn ai-voice-btn" id="btnOpenTtsSettings" title="Настройки озвучки Gemini 3.8 TTS">
-        🎙️<span class="sr-only" id="hudTtsBadge">3.8 TTS</span>
+      <button type="button" class="hud-gear-btn ai-voice-btn active" id="btnOpenTtsSettings" title="Озвучка слов" aria-pressed="true">
+        🔊<span class="sr-only" id="hudTtsBadge">Озвучка</span>
       </button>
 
       <button type="button" class="hud-gear-btn" id="btnHudGameSettings" title="Настройки игры (Скорость, Режим, Звук)">
@@ -1622,7 +1622,7 @@
             <span class="hit-word-article" id="hitWordArticle">das</span>
             <span class="hit-word-main" id="hitWordMain">Auto</span>
           </div>
-          <button type="button" class="hit-audio-btn" id="btnHitSpeak" title="Прослушать произношение (Gemini 3.8 TTS)">
+          <button type="button" class="hit-audio-btn" id="btnHitSpeak" title="Прослушать произношение">
             🔊
           </button>
         </div>
@@ -2162,8 +2162,8 @@
 
       <div class="settings-group-card">
         <div class="tts-row-between">
-          <span class="tts-field-label" id="labelSettingVoiceStudio">Студия озвучки Gemini 3.8 TTS:</span>
-          <button type="button" class="hud-btn ai-voice-btn active" id="btnOpenVoiceFromSettings">🎙️ Настроить голос</button>
+          <span class="tts-field-label" id="labelSettingVoiceStudio">Озвучка слов:</span>
+          <button type="button" class="hud-btn active" id="btnOpenVoiceFromSettings" aria-pressed="true">🔊 Включено</button>
         </div>
       </div>
 
@@ -2219,72 +2219,6 @@
       <div class="leaderboard-full-list" id="leaderboardFullList"></div>
       <h3 class="achievements-heading" id="labelAchievementsHeading">🎖️ Достижения пилота</h3>
       <div class="achievements-grid" id="achievementsGrid"></div>
-    </div>
-  </dialog>
-
-  <!-- ========================================================================
-       МОДАЛЬНОЕ ОКНО: СТУДИЯ ОЗВУЧКИ GEMINI 3.8 TTS
-       ======================================================================== -->
-  <dialog class="modern-dialog" id="ttsSettingsDialog" closedby="any">
-    <div class="dialog-header">
-      <h2 class="dialog-title" id="ttsDialogTitle">🎙️ Озвучка Gemini 3.8 TTS</h2>
-      <button type="button" class="dialog-close" id="btnCloseTtsDialog" aria-label="Закрыть">✕</button>
-    </div>
-    <div class="dialog-body scrollable" id="ttsDialogBody">
-      <div class="tts-status-banner" id="ttsStatusBanner">
-        ✨ Режим: Gemini 3.8 Flash TTS (авто-кэширование слов)
-      </div>
-
-      <div class="tts-row-between">
-        <span class="tts-field-label" id="ttsEnableLabel">Произношение слов при взрыве:</span>
-        <button type="button" class="hud-btn active" id="btnToggleTtsMaster">🔊 Включено</button>
-      </div>
-
-      <div class="tts-section">
-        <div class="tts-field-label" id="ttsModelLabel">Языковая аудио-модель Gemini 3.8:</div>
-        <div class="tts-model-grid" id="ttsModelGrid">
-          <button type="button" class="tts-option-card active" data-model="gemini-3.8-flash-tts">
-            <span class="tts-opt-title">✨ gemini-3.8-flash-tts</span>
-            <span class="tts-opt-sub" id="ttsModelFlashDesc">Студийное HD качество и живая интонация носителя</span>
-          </button>
-          <button type="button" class="tts-option-card" data-model="gemini-3.8-flash-lite-tts">
-            <span class="tts-opt-title">⚡ gemini-3.8-flash-lite-tts</span>
-            <span class="tts-opt-sub" id="ttsModelLiteDesc">Сверхбыстрый отклик для скоростной печати</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="tts-section">
-        <div class="tts-field-label" id="ttsVoiceLabel">Студийный голос:</div>
-        <div class="tts-voice-grid" id="ttsVoiceGrid"></div>
-      </div>
-
-      <div class="tts-test-row">
-        <button type="button" class="primary-btn" id="btnTestGeminiVoice">
-          ▶️ Проверить голос
-        </button>
-      </div>
-
-      <details class="words-accordion" id="ttsApiKeyAccordion">
-        <summary id="ttsApiKeySummary">🔑 API-ключ Gemini (для Vercel или локального запуска)</summary>
-        <div class="tts-key-box">
-          <p class="tts-key-hint" id="ttsApiKeyHint">
-            На Vercel достаточно добавить переменную окружения <code>GEMINI_API_KEY</code> в настройках проекта — тогда озвучка работает автоматически у всех игроков через серверный кэш <code>/api/tts</code>. Либо вставьте свой ключ ниже (хранится только в вашем браузере):
-          </p>
-          <div class="tts-key-input-row">
-            <input
-              type="password"
-              class="dict-search-input"
-              id="geminiApiKeyInput"
-              placeholder="AIzaSy..."
-              autocomplete="off"
-              dir="ltr"
-            />
-            <button type="button" class="hud-btn active" id="btnSaveApiKey">💾 OK</button>
-            <button type="button" class="hud-btn" id="btnClearApiKey">✕</button>
-          </div>
-        </div>
-      </details>
     </div>
   </dialog>
 

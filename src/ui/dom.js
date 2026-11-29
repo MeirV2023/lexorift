@@ -179,27 +179,6 @@ export const customDialogHint = document.getElementById('customDialogHint');
 export const customWordsInput = document.getElementById('customWordsInput');
 export const btnSaveCustomWords = document.getElementById('btnSaveCustomWords');
 
-// Диалог Gemini 3.8 TTS
-export const ttsSettingsDialog = document.getElementById('ttsSettingsDialog');
-export const ttsDialogBody = document.getElementById('ttsDialogBody');
-export const ttsDialogTitle = document.getElementById('ttsDialogTitle');
-export const btnCloseTtsDialog = document.getElementById('btnCloseTtsDialog');
-export const ttsStatusBanner = document.getElementById('ttsStatusBanner');
-export const ttsEnableLabel = document.getElementById('ttsEnableLabel');
-export const btnToggleTtsMaster = document.getElementById('btnToggleTtsMaster');
-export const ttsModelLabel = document.getElementById('ttsModelLabel');
-export const ttsModelGrid = document.getElementById('ttsModelGrid');
-export const ttsModelFlashDesc = document.getElementById('ttsModelFlashDesc');
-export const ttsModelLiteDesc = document.getElementById('ttsModelLiteDesc');
-export const ttsVoiceLabel = document.getElementById('ttsVoiceLabel');
-export const ttsVoiceGrid = document.getElementById('ttsVoiceGrid');
-export const btnTestGeminiVoice = document.getElementById('btnTestGeminiVoice');
-export const ttsApiKeySummary = document.getElementById('ttsApiKeySummary');
-export const ttsApiKeyHint = document.getElementById('ttsApiKeyHint');
-export const geminiApiKeyInput = document.getElementById('geminiApiKeyInput');
-export const btnSaveApiKey = document.getElementById('btnSaveApiKey');
-export const btnClearApiKey = document.getElementById('btnClearApiKey');
-
 // Диалог словаря
 export const dictDialog = document.getElementById('dictDialog');
 export const dictDialogBody = document.getElementById('dictDialogBody');
@@ -791,25 +770,6 @@ export const dom = {
   customDialogHint,
   customWordsInput,
   btnSaveCustomWords,
-  ttsSettingsDialog,
-  ttsDialogBody,
-  ttsDialogTitle,
-  btnCloseTtsDialog,
-  ttsStatusBanner,
-  ttsEnableLabel,
-  btnToggleTtsMaster,
-  ttsModelLabel,
-  ttsModelGrid,
-  ttsModelFlashDesc,
-  ttsModelLiteDesc,
-  ttsVoiceLabel,
-  ttsVoiceGrid,
-  btnTestGeminiVoice,
-  ttsApiKeySummary,
-  ttsApiKeyHint,
-  geminiApiKeyInput,
-  btnSaveApiKey,
-  btnClearApiKey,
   dictDialog,
   dictDialogBody,
   dictDialogTitle,

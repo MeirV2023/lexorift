@@ -35,7 +35,7 @@ export const AUTH_CONTENT = {
       { feat: 'Локальный импорт колод Anki .apkg', guest: '✓ Работает сразу', acc: '✓ + Резерв в облаке' },
       { feat: 'Перенос FSRS-5 между ПК и смартфоном', guest: 'Только 1 браузер', acc: '✓ Авто-синхронизация' },
       { feat: 'Сохранность при очистке кэша браузера', guest: 'Нужен JSON-бэкап', acc: '✓ Хранится в облаке ЕС' },
-      { feat: 'Озвучка Gemini 3.8 TTS и блиц-тесты', guest: '✓ Полный доступ', acc: '✓ Полный доступ' },
+      { feat: 'Студийная озвучка слов и блиц-тесты', guest: '✓ Полный доступ', acc: '✓ Полный доступ' },
       { feat: 'Объявления о новинках по email (по желанию)', guest: '—', acc: 'Только по вашей галочке' }
     ],
     guestBackupBtn: '📥 Скачать локальный бэкап (JSON)',
@@ -88,7 +88,7 @@ export const AUTH_CONTENT = {
       { feat: 'Local Anki .apkg deck import', guest: '✓ Instant', acc: '✓ + Cloud Backup' },
       { feat: 'Cross-device FSRS-5 memory sync', guest: 'Single browser', acc: '✓ Automatic Sync' },
       { feat: 'Survives browser cache wipe', guest: 'Manual JSON export', acc: '✓ Saved in EU Cloud' },
-      { feat: 'Gemini 3.8 TTS audio & blitz quizzes', guest: '✓ Full access', acc: '✓ Full access' },
+      { feat: 'Studio voice audio & blitz quizzes', guest: '✓ Full access', acc: '✓ Full access' },
       { feat: 'Product update emails (optional)', guest: '—', acc: 'Only if opted in' }
     ],
     guestBackupBtn: '📥 Download Local Backup (JSON)',
@@ -141,7 +141,7 @@ export const AUTH_CONTENT = {
       { feat: 'Lokaler Anki-.apkg-Import', guest: '✓ Sofort', acc: '✓ + Cloud-Backup' },
       { feat: 'FSRS-5 Sync auf mehreren Geräten', guest: 'Nur 1 Browser', acc: '✓ Automatischer Sync' },
       { feat: 'Schutz vor Browser-Cache-Löschung', guest: 'Manuelles JSON-Backup', acc: '✓ EU-Cloud-Sicherung' },
-      { feat: 'Gemini 3.8 TTS & Blitzquiz', guest: '✓ Vollzugriff', acc: '✓ Vollzugriff' },
+      { feat: 'Studio-Aussprache & Blitzquiz', guest: '✓ Vollzugriff', acc: '✓ Vollzugriff' },
       { feat: 'E-Mail-News zu Updates', guest: '—', acc: 'Nur mit Opt-in' }
     ],
     guestBackupBtn: '📥 Lokales Backup laden (JSON)',
@@ -194,7 +194,7 @@ export const AUTH_CONTENT = {
       { feat: 'Importación Anki .apkg local', guest: '✓ Inmediato', acc: '✓ + Respaldo nube' },
       { feat: 'Sincronizar FSRS-5 entre dispositivos', guest: 'Solo 1 navegador', acc: '✓ Automático' },
       { feat: 'Protección ante borrado de caché', guest: 'Copia JSON manual', acc: '✓ Nube europea' },
-      { feat: 'Voz Gemini 3.8 TTS y test rápido', guest: '✓ Acceso total', acc: '✓ Acceso total' },
+      { feat: 'Voz de estudio y test rápido', guest: '✓ Acceso total', acc: '✓ Acceso total' },
       { feat: 'Avisos por email de novedades', guest: '—', acc: 'Solo si marcas opt-in' }
     ],
     guestBackupBtn: '📥 Descargar copia local (JSON)',
@@ -247,7 +247,7 @@ export const AUTH_CONTENT = {
       { feat: 'Локальний імпорт Anki .apkg', guest: '✓ Миттєво', acc: '✓ + Копія в хмарі' },
       { feat: 'Перенесення FSRS-5 між пристроями', guest: 'Лише 1 браузер', acc: '✓ Автосинхронізація' },
       { feat: 'Збереження при очищенні кешу', guest: 'JSON-бекап вручну', acc: '✓ Хмара в ЄС' },
-      { feat: 'Озвучення Gemini 3.8 TTS і бліц', guest: '✓ Повний доступ', acc: '✓ Повний доступ' },
+      { feat: 'Студійне озвучення і бліц', guest: '✓ Повний доступ', acc: '✓ Повний доступ' },
       { feat: 'Новини проєкту на пошту', guest: '—', acc: 'Лише за галочкою' }
     ],
     guestBackupBtn: '📥 Скачати локальний бекап (JSON)',
@@ -300,7 +300,7 @@ export const AUTH_CONTENT = {
       { feat: 'Yerel Anki .apkg içe aktarma', guest: '✓ Anında', acc: '✓ + Bulut Yedeği' },
       { feat: 'Cihazlar arası FSRS-5 eşitleme', guest: 'Tek tarayıcı', acc: '✓ Otomatik' },
       { feat: 'Önbellek temizlemeye karşı koruma', guest: 'Manuel JSON', acc: '✓ AB Bulutu' },
-      { feat: 'Gemini 3.8 TTS ve blitz test', guest: '✓ Tam erişim', acc: '✓ Tam erişim' },
+      { feat: 'Stüdyo seslendirme ve blitz test', guest: '✓ Tam erişim', acc: '✓ Tam erişim' },
       { feat: 'E-posta güncelleme duyuruları', guest: '—', acc: 'Yalnızca izin verirseniz' }
     ],
     guestBackupBtn: '📥 Yerel Yedeği İndir (JSON)',
@@ -353,7 +353,7 @@ export const AUTH_CONTENT = {
       { feat: 'ייבוא Anki .apkg מקומי', guest: '✓ מיידי', acc: '✓ + גיבוי ענן' },
       { feat: 'סנכרון FSRS-5 בין מכשירים', guest: 'דפדפן אחד בלבד', acc: '✓ סנכרון אוטומטי' },
       { feat: 'הגנה ממחיקת מטמון הדפדפן', guest: 'גיבוי JSON ידני', acc: '✓ שמור בענן באיחוד' },
-      { feat: 'קריינות Gemini 3.8 TTS וחידון בזק', guest: '✓ גישה מלאה', acc: '✓ גישה מלאה' },
+      { feat: 'קריינות אולפן וחידון בזק', guest: '✓ גישה מלאה', acc: '✓ גישה מלאה' },
       { feat: 'עדכונים באימייל על חידושים', guest: '—', acc: 'רק בהסכמה מפורשת' }
     ],
     guestBackupBtn: '📥 הורד גיבוי מקומי (JSON)',
@@ -406,7 +406,7 @@ export const AUTH_CONTENT = {
       { feat: 'استيراد Anki .apkg محلياً', guest: '✓ فوري', acc: '✓ + نسخة سحابية' },
       { feat: 'مزامنة FSRS-5 بين الأجهزة', guest: 'متصفح واحد فقط', acc: '✓ مزامنة تلقائية' },
       { feat: 'الحماية من مسح ذاكرة المتصفح', guest: 'نسخ JSON يدوي', acc: '✓ محفوظ بسحابة أوروبية' },
-      { feat: 'نطق Gemini 3.8 TTS والاختبار السريع', guest: '✓ وصول كامل', acc: '✓ وصول كامل' },
+      { feat: 'نطق استوديو والاختبار السريع', guest: '✓ وصول كامل', acc: '✓ وصول كامل' },
       { feat: 'أخبار الميزات عبر البريد', guest: '—', acc: 'بموافقتك المنفصلة فقط' }
     ],
     guestBackupBtn: '📥 تنزيل نسخة احتياطية (JSON)',

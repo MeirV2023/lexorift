@@ -969,7 +969,7 @@ export function rerenderKillFeed() {
         <span class="kill-de"${wordDirAttr}>${escapeHtml(entry.raw)}</span>
         <div class="kill-card-actions">
           <button type="button" class="pin-star-btn${pinned ? ' pinned' : ''}" title="${escapeHtml(tr.pinTooltip)}" aria-label="${escapeHtml(tr.pinTooltip)}">${pinned ? '⭐' : '☆'}</button>
-          <button type="button" class="kill-speak-btn" title="🔊 Gemini 3.8 TTS" aria-label="🔊">🔊</button>
+          <button type="button" class="kill-speak-btn" title="🔊" aria-label="🔊">🔊</button>
         </div>
       </div>
       <div class="kill-ru"${dirAttr}>${escapeHtml(transText)}</div>

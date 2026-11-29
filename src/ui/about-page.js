@@ -107,10 +107,6 @@ function renderGuideTab(content) {
           <span aria-hidden="true">🗂️</span>
           <span>${escapeHtml(g.ctaDecks)}</span>
         </button>
-        <button type="button" class="about-btn-secondary" data-about-action="tts">
-          <span aria-hidden="true">🎙️</span>
-          <span>${escapeHtml(g.ctaTts)}</span>
-        </button>
       </div>
     </div>
   `;
@@ -632,8 +628,6 @@ export function bindAboutPageEvents() {
         actions.openCustomWordsModal();
       } else if (act === 'decks') {
         actions.openDecksPage({ sourceFilter: 'all', onlyFavorites: false });
-      } else if (act === 'tts') {
-        actions.openTtsStudioDialog();
       } else if (act === 'fsrs-drill') {
         const started = actions.launchFsrsReviewDrill();
         if (!started) actions.launchFromTitleScreen();

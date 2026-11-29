@@ -86,10 +86,10 @@ export function getArticleStyle(article, fallbackLang = 'de') {
 // --- Студийные голоса Gemini 3.8 TTS ---
 export const GEMINI_VOICES = [
   {
-    id: 'Kore',
+    id: 'Charon',
     tones: {
-      ru: 'Чёткий студийный (Ж)', en: 'Crisp studio (F)', de: 'Klar Studio (W)', es: 'Estudio claro (F)',
-      uk: 'Чіткий студійний (Ж)', tr: 'Net stüdyo (K)', he: 'אולפני וברור (נ)', ar: 'استوديو واضح (أنثى)'
+      ru: 'Глубокий диктор (М)', en: 'Deep narrator (M)', de: 'Tiefer Sprecher (M)', es: 'Locutor profundo (M)',
+      uk: 'Глибокий диктор (Ч)', tr: 'Derin spiker (E)', he: 'קריין עמוק (ג)', ar: 'مذيع عميق (ذكر)'
     }
   },
   {
@@ -100,10 +100,17 @@ export const GEMINI_VOICES = [
     }
   },
   {
-    id: 'Charon',
+    id: 'Fenrir',
     tones: {
-      ru: 'Глубокий диктор (М)', en: 'Deep narrator (M)', de: 'Tiefer Sprecher (M)', es: 'Locutor profundo (M)',
-      uk: 'Глибокий диктор (Ч)', tr: 'Derin spiker (E)', he: 'קריין עמוק (ג)', ar: 'مذيع عميق (ذكر)'
+      ru: 'Динамичный драйв (М)', en: 'Dynamic drive (M)', de: 'Dynamisch (M)', es: 'Dinámico (M)',
+      uk: 'Динамічний драйв (Ч)', tr: 'Dinamik ve güçlü (E)', he: 'דינמי ונמרץ (ג)', ar: 'حماسي وديناميكي (ذكر)'
+    }
+  },
+  {
+    id: 'Kore',
+    tones: {
+      ru: 'Чёткий студийный (Ж)', en: 'Crisp studio (F)', de: 'Klar Studio (W)', es: 'Estudio claro (F)',
+      uk: 'Чіткий студійний (Ж)', tr: 'Net stüdyo (K)', he: 'אולפני וברור (נ)', ar: 'استوديو واضح (أنثى)'
     }
   },
   {
@@ -111,13 +118,6 @@ export const GEMINI_VOICES = [
     tones: {
       ru: 'Мягкий и тёплый (Ж)', en: 'Warm & smooth (F)', de: 'Warm & weich (W)', es: 'Suave y cálido (F)',
       uk: 'М’який і теплий (Ж)', tr: 'Sıcak ve yumuşak (K)', he: 'רך ונעים (נ)', ar: 'دافئ وناعم (أنثى)'
-    }
-  },
-  {
-    id: 'Fenrir',
-    tones: {
-      ru: 'Динамичный драйв (М)', en: 'Dynamic drive (M)', de: 'Dynamisch (M)', es: 'Dinámico (M)',
-      uk: 'Динамічний драйв (Ч)', tr: 'Dinamik ve güçlü (E)', he: 'דינמי ונמרץ (ג)', ar: 'حماسي وديناميكي (ذكر)'
     }
   },
   {
@@ -135,7 +135,7 @@ export const TARGET_LANG_META = {
     code: 'DE',
     heroBrand: '🚀 LEXORIFT · DE',
     sampleWord: 'der Start',
-    speechStyle: 'clear, natural Standard German pronunciation, crisp diction, warm studio voice',
+    speechStyle: 'natural, clear Standard German pronunciation, calm native speaker',
     bcp47: 'de-DE',
     dir: 'ltr',
     script: 'latin',
@@ -149,7 +149,7 @@ export const TARGET_LANG_META = {
     code: 'EN',
     heroBrand: '🚀 LEXORIFT · EN',
     sampleWord: 'opportunity',
-    speechStyle: 'clear, natural English pronunciation, crisp diction, warm studio voice',
+    speechStyle: 'natural, clear English pronunciation, calm native speaker',
     bcp47: 'en-US',
     dir: 'ltr',
     script: 'latin',
@@ -163,7 +163,7 @@ export const TARGET_LANG_META = {
     code: 'ES',
     heroBrand: '🚀 LEXORIFT · ES',
     sampleWord: 'la oportunidad',
-    speechStyle: 'clear, natural Spanish pronunciation, crisp diction, warm studio voice',
+    speechStyle: 'natural, clear Standard Spanish pronunciation, calm native speaker',
     bcp47: 'es-ES',
     dir: 'ltr',
     script: 'latin',
@@ -177,7 +177,7 @@ export const TARGET_LANG_META = {
     code: 'RU',
     heroBrand: '🚀 LEXORIFT · RU',
     sampleWord: 'ответственность',
-    speechStyle: 'clear, natural Standard Russian pronunciation, crisp diction, warm studio voice',
+    speechStyle: 'natural, clear Standard Russian pronunciation, calm native speaker',
     bcp47: 'ru-RU',
     dir: 'ltr',
     script: 'cyrillic',
@@ -191,7 +191,7 @@ export const TARGET_LANG_META = {
     code: 'UK',
     heroBrand: '🚀 LEXORIFT · UK',
     sampleWord: 'можливість',
-    speechStyle: 'clear, natural Standard Ukrainian pronunciation, crisp diction, warm studio voice',
+    speechStyle: 'natural, clear Standard Ukrainian pronunciation, calm native speaker',
     bcp47: 'uk-UA',
     dir: 'ltr',
     script: 'cyrillic',
@@ -205,7 +205,7 @@ export const TARGET_LANG_META = {
     code: 'TR',
     heroBrand: '🚀 LEXORIFT · TR',
     sampleWord: 'başlangıç',
-    speechStyle: 'clear, natural Standard Turkish pronunciation, crisp diction, warm studio voice',
+    speechStyle: 'natural, clear Standard Turkish pronunciation, calm native speaker',
     bcp47: 'tr-TR',
     dir: 'ltr',
     script: 'latin',
@@ -219,7 +219,7 @@ export const TARGET_LANG_META = {
     code: 'HE',
     heroBrand: '🚀 LEXORIFT · HE',
     sampleWord: 'התחלה',
-    speechStyle: 'clear, natural Modern Israeli Hebrew pronunciation, crisp diction, warm studio voice',
+    speechStyle: 'natural, clear Modern Israeli Hebrew pronunciation, calm native speaker',
     bcp47: 'he-IL',
     dir: 'rtl',
     script: 'hebrew',
@@ -233,7 +233,7 @@ export const TARGET_LANG_META = {
     code: 'AR',
     heroBrand: '🚀 LEXORIFT · AR',
     sampleWord: 'البداية',
-    speechStyle: 'clear, natural Modern Standard Arabic pronunciation, crisp diction, warm studio voice',
+    speechStyle: 'natural, clear Modern Standard Arabic pronunciation, calm native speaker',
     bcp47: 'ar-SA',
     dir: 'rtl',
     script: 'arabic',

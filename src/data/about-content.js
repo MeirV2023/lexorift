@@ -92,7 +92,7 @@ export const ABOUT_CONTENT = {
         {
           icon: '🎙️',
           tone: 'violet',
-          title: 'Озвучка Gemini 3.8 TTS + Синтез',
+          title: 'Студийная озвучка + Синтез',
           text: 'При каждом точном выстреле слово озвучивается вслух, а процедурный Web Audio звук добавляет аркадной отдачи.'
         },
         {
@@ -123,7 +123,7 @@ export const ABOUT_CONTENT = {
             '40 готовых курсов от A1 до B2 (~15 слов в уроке) + интервальное повторение FSRS-5',
             '8 языков интерфейса и переводов в обе стороны + RTL (иврит, арабский)',
             'Прямой импорт колод Anki (.apkg / .colpkg / .tsv) прямо в браузер',
-            'Озвучка Gemini 3.8 TTS, 6 видов оружия и мобильная сенсорная клавиатура'
+            'Студийная озвучка слов, 6 видов оружия и мобильная сенсорная клавиатура'
           ]
         },
         {
@@ -269,7 +269,7 @@ export const ABOUT_CONTENT = {
         {
           icon: '🎙️',
           tone: 'violet',
-          title: 'Gemini 3.8 TTS + WebAudio',
+          title: 'Studio Voice + WebAudio',
           text: 'Words are spoken aloud on every blast alongside crisp procedural sci-fi sound effects.'
         },
         {
@@ -300,7 +300,7 @@ export const ABOUT_CONTENT = {
             '40 curated A1–B2 themed courses (~15-word lessons) + built-in FSRS-5',
             '8 bidirectional languages including RTL support (Hebrew & Arabic)',
             'Zero-backend Anki .apkg / .colpkg / .tsv parsing right in the browser',
-            'Gemini 3.8 TTS audio, 6 unlockable weapons, and mobile touch keyboard'
+            'Studio voice pronunciation, 6 unlockable weapons, and mobile touch keyboard'
           ]
         },
         {
@@ -446,7 +446,7 @@ export const ABOUT_CONTENT = {
         {
           icon: '🎙️',
           tone: 'violet',
-          title: 'Gemini 3.8 TTS + Sound',
+          title: 'Studio-Aussprache + Sound',
           text: 'Jeder Treffer spricht das Wort klar aus, begleitet von prozeduralem Arcade-Audio.'
         },
         {
@@ -477,7 +477,7 @@ export const ABOUT_CONTENT = {
             '40 A1–B2-Themenkurse (~15 Wörter pro Lektion) inklusive FSRS-5',
             '8 Sprachen in beide Richtungen inklusive RTL (Hebräisch & Arabisch)',
             'Direkter Browser-Import für .apkg / .colpkg / .tsv ohne Server-Upload',
-            'Gemini 3.8 TTS, 6 freischaltbare Waffen und mobile Touch-Tastatur'
+            'Studio-Aussprache, 6 freischaltbare Waffen und mobile Touch-Tastatur'
           ]
         },
         {
@@ -623,7 +623,7 @@ export const ABOUT_CONTENT = {
         {
           icon: '🎙️',
           tone: 'violet',
-          title: 'Voz Gemini 3.8 TTS + Audio',
+          title: 'Voz de estudio + Audio',
           text: 'Escucha cada palabra al destruirla acompañada de efectos Web Audio sintetizados.'
         },
         {
@@ -654,7 +654,7 @@ export const ABOUT_CONTENT = {
             '40 cursos temáticos A1–B2 (~15 palabras por lección) con FSRS-5',
             '8 idiomas en ambas direcciones incluyendo RTL (hebreo y árabe)',
             'Soporte local para mazos .apkg / .colpkg / .tsv en el navegador',
-            'Voz Gemini 3.8 TTS, 6 armas desbloqueables y teclado táctil integrado'
+            'Voz de estudio, 6 armas desbloqueables y teclado táctil integrado'
           ]
         },
         {
@@ -800,7 +800,7 @@ export const ABOUT_CONTENT = {
         {
           icon: '🎙️',
           tone: 'violet',
-          title: 'Озвучка Gemini 3.8 TTS + Звук',
+          title: 'Студійне озвучення + Звук',
           text: 'Кожне збите слово озвучується вголос у поєднанні з живим синтезованим Web Audio.'
         },
         {
@@ -831,7 +831,7 @@ export const ABOUT_CONTENT = {
             '40 готових курсів від A1 до B2 (~15 слів у уроці) + інтервальне повторення FSRS-5',
             '8 мов в обидва боки включно з RTL (іврит та арабська)',
             'Прямий розбір Anki .apkg / .colpkg / .tsv безпосередньо у браузері',
-            'Озвучка Gemini 3.8 TTS, 6 гармат і мобільна сенсорна клавіатура'
+            'Студійне озвучення слів, 6 гармат і мобільна сенсорна клавіатура'
           ]
         },
         {
@@ -977,7 +977,7 @@ export const ABOUT_CONTENT = {
         {
           icon: '🎙️',
           tone: 'violet',
-          title: 'Gemini 3.8 TTS + WebAudio',
+          title: 'Studio Voice + WebAudio',
           text: 'Her vurulan kelime seslendirilir ve sentezlenmiş arcade efektleriyle desteklenir.'
         },
         {
@@ -1008,7 +1008,7 @@ export const ABOUT_CONTENT = {
             '40 A1–B2 temalı kurs (~15 kelimelik dersler) ve FSRS-5 tekrar algoritması',
             'RTL desteğiyle (İbranice ve Arapça) çift yönlü 8 dil',
             'Tarayıcı içinde sunucusuz .apkg / .colpkg / .tsv ayrıştırma',
-            'Gemini 3.8 TTS seslendirme, 6 silah ve mobil dokunmatik klavye'
+            'Stüdyo seslendirme, 6 silah ve mobil dokunmatik klavye'
           ]
         },
         {
@@ -1154,7 +1154,7 @@ export const ABOUT_CONTENT = {
         {
           icon: '🎙️',
           tone: 'violet',
-          title: 'קול Gemini 3.8 TTS + סאונד',
+          title: 'קריינות אולפן + סאונד',
           text: 'כל פגיעה משמיעה את המילה בקול ברור לצד אפקטי אודיו חיים.'
         },
         {
@@ -1185,7 +1185,7 @@ export const ABOUT_CONTENT = {
             '40 קורסים נושאיים ברמות A1–B2 (~15 מילים לשיעור) ואלגוריתם FSRS-5',
             '8 שפות דו-כיווניות כולל תמיכה מלאה בימין-לשמאל (עברית וערבית)',
             'פענוח קובצי .apkg / .colpkg / .tsv ישירות בדפדפן',
-            'קריינות Gemini 3.8 TTS, 6 כלי נשק ומקלדת מגע מובנית'
+            'קריינות אולפן, 6 כלי נשק ומקלדת מגע מובנית'
           ]
         },
         {
@@ -1331,7 +1331,7 @@ export const ABOUT_CONTENT = {
         {
           icon: '🎙️',
           tone: 'violet',
-          title: 'نطق Gemini 3.8 TTS + صوتيات',
+          title: 'نطق استوديو + صوتيات',
           text: 'يتم نطق كل كلمة عند إصابتها مع مؤثرات Web Audio الفورية.'
         },
         {
@@ -1362,7 +1362,7 @@ export const ABOUT_CONTENT = {
             '40 دورة موضوعية A1–B2 (~15 كلمة لكل درس) مع خوارزمية FSRS-5',
             '8 لغات بالاتجاهين مع دعم كامل للكتابة من اليمين لليسار',
             'استيراد ملفات .apkg / .colpkg / .tsv داخل المتصفح مباشرة',
-            'نطق Gemini 3.8 TTS و6 أسلحة ولوحة لمس مدمجة'
+            'نطق استوديو و6 أسلحة ولوحة لمس مدمجة'
           ]
         },
         {

@@ -238,9 +238,7 @@ import {
   targetLangDropdownWrap,
   titleArsenalLabel,
   titleTagline,
-  titleTaglineMobile,
-  ttsDialogBody,
-  ttsSettingsDialog
+  titleTaglineMobile
 } from './dom.js';
 import { resizeCanvas } from '../engine/arena-physics.js';
 import { renderWeaponSelectors, updateHudWeaponBtn } from '../engine/weapon-vfx.js';
@@ -278,8 +276,7 @@ import {
   renderFullDictionary,
   renderGameSettingsModal,
   renderLeaderboardModal,
-  renderStatsModal,
-  renderTtsSettingsUI
+  renderStatsModal
 } from './modals.js';
 import { renderAdminStudio } from './admin-studio.js';
 import { openAboutPage, renderAboutPage } from './about-page.js';
@@ -545,7 +542,7 @@ export function setNativeLanguage(langId) {
   updateHudWeaponBtn();
   renderLevelSidebar();
   refreshOverlayContent();
-  renderTtsSettingsUI();
+  onTtsStatusChanged();
   updatePilotRankUI();
   updateLearnedProgressUI();
   updatePinnedCountUI();
@@ -638,7 +635,7 @@ export function setTargetLanguage(targetLangId) {
   updateHudWeaponBtn();
   renderLevelSidebar();
   refreshOverlayContent();
-  renderTtsSettingsUI();
+  onTtsStatusChanged();
   updatePilotRankUI();
   updateLearnedProgressUI();
   updatePinnedCountUI();
@@ -666,7 +663,6 @@ export function applyStaticUILocalization() {
   if (adminStudioView) adminStudioView.dir = isRtl ? 'rtl' : 'ltr';
   if (aboutPageView) aboutPageView.dir = isRtl ? 'rtl' : 'ltr';
   if (overlayCard) overlayCard.dir = isRtl ? 'rtl' : 'ltr';
-  if (ttsDialogBody) ttsDialogBody.dir = isRtl ? 'rtl' : 'ltr';
   if (catalogDialogBody) catalogDialogBody.dir = isRtl ? 'rtl' : 'ltr';
   if (customDialogBody) customDialogBody.dir = isRtl ? 'rtl' : 'ltr';
   if (dictDialogBody) dictDialogBody.dir = isRtl ? 'rtl' : 'ltr';
@@ -1018,7 +1014,6 @@ export function resumePlayIfAllDialogsClosed() {
   const anyOpen = (
     (courseBrowserDialog && courseBrowserDialog.open) ||
     (customWordsDialog && customWordsDialog.open) ||
-    (ttsSettingsDialog && ttsSettingsDialog.open) ||
     (dictDialog && dictDialog.open) ||
     (gameSettingsDialog && gameSettingsDialog.open) ||
     (statsDialog && statsDialog.open) ||
@@ -1036,7 +1031,6 @@ export function closeAllTopDialogs() {
   [
     courseBrowserDialog,
     customWordsDialog,
-    ttsSettingsDialog,
     dictDialog,
     gameSettingsDialog,
     statsDialog,
@@ -1366,7 +1360,6 @@ export function bindNavigationEvents() {
   [
     courseBrowserDialog,
     customWordsDialog,
-    ttsSettingsDialog,
     dictDialog,
     gameSettingsDialog,
     statsDialog,

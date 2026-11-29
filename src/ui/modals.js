@@ -1,7 +1,7 @@
 // Контроллеры модальных окон (<dialog>): Anki .apkg, TTS, Словарь, Профиль, Статистика и Рейтинг (SRP)
 import { actions } from '../core/events.js';
 import { escapeHtml } from '../core/utils.js';
-import { GEMINI_VOICES, TARGET_LANG_META } from '../config/constants.js';
+import { TARGET_LANG_META } from '../config/constants.js';
 import { WEAPONS } from '../config/weapons.js';
 import { AnkiImporter } from '../anki/index.js';
 import { sound } from '../services/sound-engine.js';
@@ -39,14 +39,12 @@ import {
   ankiParseStatus,
   ankiPreviewBox,
   ankiSampleCards,
-  btnClearApiKey,
   btnCloseCatalog,
   btnCloseCustom,
   btnCloseDict,
   btnCloseGameSettings,
   btnCloseLeaderboardDialog,
   btnCloseStatsDialog,
-  btnCloseTtsDialog,
   btnConfirmAnkiImport,
   btnDecksImportAnki,
   btnDictOnlyPinned,
@@ -74,18 +72,15 @@ import {
   btnOpenVoiceFromSettings,
   btnQuickStartAnki,
   btnSaveAnkiToDecks,
-  btnSaveApiKey,
   btnSaveCustomWords,
   btnSettingsToggleArticle,
   btnSettingsToggleKbd,
   btnSidebarAnki,
   btnSidebarGameSettings,
   btnSwapAnkiCols,
-  btnTestGeminiVoice,
   btnTitleCustom,
   btnTitleDict,
   btnTitleVoice,
-  btnToggleTtsMaster,
   btnAnkiSyncAuthHint,
   centerOverlay,
   courseBrowserDialog,
@@ -96,7 +91,6 @@ import {
   dictSearchInput,
   gameSettingsDialog,
   gameSettingsDialogTitle,
-  geminiApiKeyInput,
   labelAchievementsHeading,
   labelLaunchFsrsFromStats,
   labelOpenLeaderFromStats,
@@ -125,19 +119,7 @@ import {
   statsDialogTitle,
   statsModalGrid,
   tabImportAnki,
-  tabImportManual,
-  ttsApiKeyHint,
-  ttsApiKeySummary,
-  ttsDialogTitle,
-  ttsEnableLabel,
-  ttsModelFlashDesc,
-  ttsModelGrid,
-  ttsModelLabel,
-  ttsModelLiteDesc,
-  ttsSettingsDialog,
-  ttsStatusBanner,
-  ttsVoiceGrid,
-  ttsVoiceLabel
+  tabImportManual
 } from './dom.js';
 import { renderWeaponSelectors } from '../engine/weapon-vfx.js';
 import { launchFromTitleScreen } from '../engine/promo-autopilot.js';
@@ -155,78 +137,17 @@ export function onTtsStatusChanged() {
   const tr = t();
   if (btnOpenTtsSettings) {
     btnOpenTtsSettings.classList.toggle('active', ttsManager.enabled);
-    const shortBadge = !ttsManager.enabled
-      ? ' OFF'
-      : (ttsManager.localApiKey || ttsManager.serverAvailable === true ? ' 3.8 TTS' : ' TTS');
-    btnOpenTtsSettings.innerHTML = `${ttsManager.enabled ? '🎙️' : '🔇'}<span class="sr-only" id="hudTtsBadge">${shortBadge}</span>`;
+    btnOpenTtsSettings.setAttribute('aria-pressed', ttsManager.enabled ? 'true' : 'false');
+    const cleanTitle = (tr.settingVoiceStudio || tr.featVoice || 'Audio').replace(/:\s*$/, '');
+    btnOpenTtsSettings.title = `${cleanTitle}: ${ttsManager.enabled ? tr.ttsOn : tr.ttsOff}`;
+    const srText = ttsManager.enabled ? tr.ttsOn : tr.ttsOff;
+    btnOpenTtsSettings.innerHTML = `${ttsManager.enabled ? '🔊' : '🔇'}<span class="sr-only" id="hudTtsBadge">${escapeHtml(srText)}</span>`;
   }
-
-  if (!ttsStatusBanner) return;
-  if (!ttsManager.enabled) {
-    ttsStatusBanner.textContent = tr.ttsStatusMuted;
-    ttsStatusBanner.classList.add('fallback');
-  } else if (ttsManager.localApiKey) {
-    ttsStatusBanner.textContent = tr.ttsStatusReadyLocal(ttsManager.model, ttsManager.voice);
-    ttsStatusBanner.classList.remove('fallback');
-  } else if (ttsManager.serverAvailable === false || (location.protocol !== 'http:' && location.protocol !== 'https:')) {
-    ttsStatusBanner.textContent = tr.ttsStatusFallback;
-    ttsStatusBanner.classList.add('fallback');
-  } else {
-    ttsStatusBanner.textContent = tr.ttsStatusReadyServer(ttsManager.model, ttsManager.voice);
-    ttsStatusBanner.classList.remove('fallback');
+  if (btnOpenVoiceFromSettings) {
+    btnOpenVoiceFromSettings.textContent = ttsManager.enabled ? tr.ttsOn : tr.ttsOff;
+    btnOpenVoiceFromSettings.classList.toggle('active', ttsManager.enabled);
+    btnOpenVoiceFromSettings.setAttribute('aria-pressed', ttsManager.enabled ? 'true' : 'false');
   }
-}
-
-export function renderTtsSettingsUI() {
-  if (!ttsSettingsDialog) return;
-  const tr = t();
-  const meta = TARGET_LANG_META[state.targetLang] || TARGET_LANG_META.de;
-
-  if (ttsDialogTitle) ttsDialogTitle.textContent = tr.ttsDialogTitle;
-  if (ttsEnableLabel) ttsEnableLabel.textContent = tr.ttsEnableLabel;
-  if (btnToggleTtsMaster) {
-    btnToggleTtsMaster.textContent = ttsManager.enabled ? tr.ttsOn : tr.ttsOff;
-    btnToggleTtsMaster.classList.toggle('active', ttsManager.enabled);
-  }
-  if (ttsModelLabel) ttsModelLabel.textContent = tr.ttsModelLabel;
-  if (ttsModelFlashDesc) ttsModelFlashDesc.textContent = tr.ttsModelFlashDesc;
-  if (ttsModelLiteDesc) ttsModelLiteDesc.textContent = tr.ttsModelLiteDesc;
-  if (ttsVoiceLabel) ttsVoiceLabel.textContent = tr.ttsVoiceLabel;
-  if (btnTestGeminiVoice) btnTestGeminiVoice.textContent = tr.ttsTestBtn(meta.sampleWord);
-  if (ttsApiKeySummary) ttsApiKeySummary.textContent = tr.ttsApiKeySummary;
-  if (ttsApiKeyHint) ttsApiKeyHint.innerHTML = tr.ttsApiKeyHint;
-  if (geminiApiKeyInput && document.activeElement !== geminiApiKeyInput) {
-    geminiApiKeyInput.value = ttsManager.localApiKey;
-  }
-
-  if (ttsModelGrid) {
-    ttsModelGrid.querySelectorAll('.tts-option-card').forEach(card => {
-      card.classList.toggle('active', card.dataset.model === ttsManager.model);
-    });
-  }
-
-  if (ttsVoiceGrid) {
-    ttsVoiceGrid.innerHTML = '';
-    GEMINI_VOICES.forEach(v => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'tts-voice-btn' + (v.id === ttsManager.voice ? ' active' : '');
-      const toneLabel = (v.tones && (v.tones[state.nativeLang] || v.tones.en)) || '';
-      btn.innerHTML = `
-        <span class="tts-voice-name">🎙️ ${escapeHtml(v.id)}</span>
-        <span class="tts-voice-tone">${escapeHtml(toneLabel)}</span>
-      `;
-      btn.addEventListener('click', () => {
-        ttsManager.voice = v.id;
-        ttsManager.saveConfig();
-        renderTtsSettingsUI();
-        onTtsStatusChanged();
-      });
-      ttsVoiceGrid.appendChild(btn);
-    });
-  }
-
-  onTtsStatusChanged();
 }
 
 
@@ -416,12 +337,6 @@ export async function buildAndImportCurrentAnkiDeck(openOnDecksPage = false) {
   await finalizeAndLaunchUserCourse(userCourse, openOnDecksPage);
 }
 
-export function openTtsStudioDialog() {
-  if (state.running && !state.paused) state.paused = true;
-  renderTtsSettingsUI();
-  ttsSettingsDialog.showModal();
-}
-
 export function renderFullDictionary(filterQuery = '') {
   const { course } = getActiveSelection();
   const allWords = course ? getAllWordsInCourse(course) : getAllWordsInTargetLang(state.targetLang);
@@ -478,7 +393,11 @@ export function renderGameSettingsModal() {
   if (labelSettingArticle) labelSettingArticle.textContent = tr.settingArticle;
   if (labelSettingDesktopKbd) labelSettingDesktopKbd.textContent = tr.settingDesktopKbd;
   if (labelSettingVoiceStudio) labelSettingVoiceStudio.textContent = tr.settingVoiceStudio;
-  if (btnOpenVoiceFromSettings) btnOpenVoiceFromSettings.textContent = tr.openVoiceBtn;
+  if (btnOpenVoiceFromSettings) {
+    btnOpenVoiceFromSettings.textContent = ttsManager.enabled ? tr.ttsOn : tr.ttsOff;
+    btnOpenVoiceFromSettings.classList.toggle('active', ttsManager.enabled);
+    btnOpenVoiceFromSettings.setAttribute('aria-pressed', ttsManager.enabled ? 'true' : 'false');
+  }
   if (labelSettingDictBtn) labelSettingDictBtn.textContent = tr.settingDictLabel;
   if (btnOpenDictFromSettings) btnOpenDictFromSettings.textContent = tr.openDictBtn;
 
@@ -791,70 +710,16 @@ export function bindModalEvents() {
 
   if (btnOpenTtsSettings) {
     btnOpenTtsSettings.addEventListener('click', () => {
-      openTtsStudioDialog();
+      sound.init();
+      ttsManager.toggleEnabled();
       btnOpenTtsSettings.blur();
     });
   }
   if (btnTitleVoice) {
     btnTitleVoice.addEventListener('click', () => {
-      openTtsStudioDialog();
-      btnTitleVoice.blur();
-    });
-  }
-  if (btnCloseTtsDialog) {
-    btnCloseTtsDialog.addEventListener('click', () => {
-      ttsSettingsDialog.close();
-      if (state.screenMode === 'play' && state.running && centerOverlay.classList.contains('hidden')) {
-        state.paused = false;
-      }
-    });
-  }
-  if (btnToggleTtsMaster) {
-    btnToggleTtsMaster.addEventListener('click', () => {
-      ttsManager.enabled = !ttsManager.enabled;
-      ttsManager.saveConfig();
-      renderTtsSettingsUI();
-    });
-  }
-  if (ttsModelGrid) {
-    ttsModelGrid.querySelectorAll('.tts-option-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const model = card.dataset.model;
-        if (model === 'gemini-3.8-flash-tts' || model === 'gemini-3.8-flash-lite-tts') {
-          ttsManager.model = model;
-          ttsManager.saveConfig();
-          renderTtsSettingsUI();
-        }
-      });
-    });
-  }
-  if (btnTestGeminiVoice) {
-    btnTestGeminiVoice.addEventListener('click', async () => {
       sound.init();
-      const tr = t();
-      const meta = TARGET_LANG_META[state.targetLang] || TARGET_LANG_META.de;
-      btnTestGeminiVoice.disabled = true;
-      btnTestGeminiVoice.textContent = tr.ttsTestingBtn;
-      try {
-        await ttsManager.speak(meta.sampleWord, state.targetLang, true);
-      } finally {
-        btnTestGeminiVoice.disabled = false;
-        btnTestGeminiVoice.textContent = tr.ttsTestBtn(meta.sampleWord);
-        onTtsStatusChanged();
-      }
-    });
-  }
-  if (btnSaveApiKey) {
-    btnSaveApiKey.addEventListener('click', () => {
-      ttsManager.setLocalApiKey(geminiApiKeyInput.value);
-      renderTtsSettingsUI();
-    });
-  }
-  if (btnClearApiKey) {
-    btnClearApiKey.addEventListener('click', () => {
-      geminiApiKeyInput.value = '';
-      ttsManager.setLocalApiKey('');
-      renderTtsSettingsUI();
+      ttsManager.toggleEnabled();
+      btnTitleVoice.blur();
     });
   }
 
@@ -938,8 +803,8 @@ export function bindModalEvents() {
   }
   if (btnOpenVoiceFromSettings) {
     btnOpenVoiceFromSettings.addEventListener('click', () => {
-      gameSettingsDialog.close();
-      openTtsStudioDialog();
+      sound.init();
+      ttsManager.toggleEnabled();
     });
   }
   if (btnOpenDictFromSettings) {
