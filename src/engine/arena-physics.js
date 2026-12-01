@@ -1,7 +1,7 @@
 // Геометрия арены, авто-замедление длинных слов и анти-коллизии капсул (SRP)
 import { shuffleArray } from '../core/utils.js';
 import { CANVAS_WORD_FONT, REAL_ARTICLES } from '../config/constants.js';
-import { getWordTranslation, isEntryPinned, state } from '../state/store.js';
+import { getActiveDifficultyPreset, getWordTranslation, isEntryPinned, state } from '../state/store.js';
 import {
   battleArenaFrame,
   canvas,
@@ -109,6 +109,15 @@ export function resizeCanvas() {
     ? Math.max(bounds.top + 42, bounds.bottom - 24)
     : bounds.bottom - 24;
   if (!state.ship.y) state.ship.y = state.ship.targetY;
+  if (state.screenMode === 'play' && state.activeWords.length > 0) {
+    state.activeWords.forEach(w => {
+      const m = measureWordCapsule(w.text, w.entry, bounds);
+      w.boxW = m.boxW;
+      w.boxH = m.boxH;
+      w.topExtent = m.topExtent;
+      w.capsuleH = m.capsuleH;
+    });
+  }
   initStars();
   initNebulae();
 }
@@ -252,7 +261,13 @@ export function computeWordLengthSpeedFactor(charCount) {
   return Math.max(0.27, 0.74 * Math.pow(14 / len, 1.38));
 }
 
-export function getWordFontPx(textLength) {
+export function getWordDifficultyScale() {
+  if (state.screenMode !== 'play') return 1.0;
+  const preset = getActiveDifficultyPreset();
+  return (preset && typeof preset.wordScale === 'number') ? preset.wordScale : 1.0;
+}
+
+export function getWordFontPx(textLength, bounds = null) {
   const isMobile = canvas.width < 600;
   if (state.screenMode === 'title') {
     if (isMobile) {
@@ -262,16 +277,25 @@ export function getWordFontPx(textLength) {
     if (textLength >= 12) return 15.5;
     return 17;
   }
-  if (!isMobile) {
-    if (textLength >= 23) return 18.5;
-    if (textLength >= 18) return 21.5;
-    if (textLength >= 13) return 25;
-    return 29; // Rubik · 700 · 28–36px для слов в игре (der Motor)
+
+  const b = bounds || getPlayBounds();
+  const arenaW = Math.max(240, b.right - b.left);
+  const arenaH = Math.max(200, b.bottom - b.top);
+  // Плавный базовый размер шрифта (для уровня «Средний», 1.0x) от габаритов арены:
+  // телефон (~350px) -> ~21.5px, ноутбук (~700-830px) -> ~26-28px, большой экран (1200px+) -> ~33-34px
+  const arenaSpan = Math.min(arenaW, arenaH * 1.35);
+  const screenFactor = Math.max(0, Math.min(1, (arenaSpan - 320) / 960));
+  const basePlayPx = 21 + screenFactor * 13;
+
+  const wordScale = getWordDifficultyScale();
+  // Короткие слова на просторных уровнях (Новичок/Ученик) получают небольшой акцент; длинные плавно уменьшаются
+  let lenFactor = textLength <= 10 ? 1.0 : Math.max(0.56, 1.0 - (textLength - 10) * 0.026);
+  if (wordScale >= 1.25 && textLength <= 6) {
+    lenFactor *= 1.05;
   }
-  if (textLength >= 22) return 14.5;
-  if (textLength >= 17) return 16.5;
-  if (textLength >= 12) return 19;
-  return 22;
+
+  const rawPx = basePlayPx * wordScale * lenFactor;
+  return Math.round(Math.max(13.5, Math.min(66, rawPx)) * 2) / 2;
 }
 
 export function getTopBadgeTextForWord(entry) {
@@ -287,8 +311,9 @@ export function getTopBadgeTextForWord(entry) {
   return entry.article || '';
 }
 
-export function measureWordCapsule(text, entry) {
-  const fontPx = getWordFontPx(text.length);
+export function measureWordCapsule(text, entry, bounds = null) {
+  const b = bounds || getPlayBounds();
+  let fontPx = getWordFontPx(text.length, b);
   if (state.screenMode === 'title' && canvas.width > 768) {
     const artRaw = (entry && entry.article) || '';
     const hasRealArt = Boolean(artRaw) && REAL_ARTICLES.has(artRaw) && !state.typeWithArticle;
@@ -302,21 +327,91 @@ export function measureWordCapsule(text, entry) {
     const subW = transStr ? ctx.measureText(transStr).width : 0;
     const boxW = Math.max(96, Math.max(topW, subW) + 28);
     const boxH = fontPx + 30;
-    return { boxW, boxH, fontPx };
+    return { boxW, boxH, capsuleW: boxW, capsuleH: boxH, topExtent: boxH / 2, fontPx };
   }
+
+  const arenaW = Math.max(220, b.right - b.left);
+  const pinned = Boolean(entry && isEntryPinned(entry));
+  const buildChrome = (px) => {
+    const chromeScale = Math.max(0.78, Math.min(1.45, px / 28));
+    const padX = Math.round(Math.max(9, Math.min(28, px * 0.52)));
+    const starFontPx = Math.round(Math.max(12, Math.min(26, px * 0.47)));
+    const starPrefixW = pinned ? Math.round(starFontPx * 1.38) : 0;
+    const indicatorExtraW = Math.round(16 * chromeScale);
+    return { chromeScale, padX, starFontPx, starPrefixW, indicatorExtraW };
+  };
+
+  let chrome = buildChrome(fontPx);
   ctx.font = `700 ${fontPx}px ${CANVAS_WORD_FONT}`;
-  const textW = ctx.measureText(text).width;
-  const padX = canvas.width < 520 ? 11 : 15;
-  const starExtra = entry && isEntryPinned(entry) ? 16 : 0;
-  let boxW = textW + padX * 2 + starExtra + 16; // +16 под правый индикатор цели
-  const badgeStr = getTopBadgeTextForWord(entry);
-  if (badgeStr) {
-    ctx.font = `700 12.5px ${CANVAS_WORD_FONT}`;
-    const badgeW = ctx.measureText(badgeStr).width + 20;
-    boxW = Math.max(boxW, badgeW);
+  let textW = ctx.measureText(text).width;
+
+  if (state.screenMode === 'play') {
+    const preset = getActiveDifficultyPreset();
+    const maxDesk = (preset && preset.maxWordsDesk) || 3;
+    const isNarrow = arenaW < 520;
+    const maxRatio = maxDesk <= 1
+      ? 0.88
+      : (maxDesk <= 2
+          ? (isNarrow ? 0.84 : 0.78)
+          : (maxDesk <= 3 ? (isNarrow ? 0.82 : 0.72) : (isNarrow ? 0.78 : 0.64)));
+    const maxAllowedOuterW = Math.max(150, Math.min(arenaW - 16, arenaW * maxRatio));
+    const minPx = isNarrow ? 11.5 : 13.5;
+
+    for (let pass = 0; pass < 2; pass++) {
+      const rawOuterW = textW + chrome.padX * 2 + chrome.starPrefixW + chrome.indicatorExtraW;
+      if (rawOuterW <= maxAllowedOuterW || fontPx <= minPx) break;
+      const fitRatio = maxAllowedOuterW / rawOuterW;
+      fontPx = Math.round(Math.max(minPx, fontPx * fitRatio * 0.98) * 2) / 2;
+      chrome = buildChrome(fontPx);
+      ctx.font = `700 ${fontPx}px ${CANVAS_WORD_FONT}`;
+      textW = ctx.measureText(text).width;
+    }
   }
-  const boxH = fontPx + 16 + (badgeStr ? 20 : 0);
-  return { boxW, boxH, fontPx };
+
+  const padY = Math.round(Math.max(12, Math.min(34, fontPx * 0.56)));
+  const capsuleH = fontPx + padY;
+  const cornerRadius = Math.round(Math.max(7, Math.min(18, fontPx * 0.32)));
+  const badgeStr = getTopBadgeTextForWord(entry);
+  const hasTopBadge = Boolean(badgeStr);
+  const badgeFontPx = Math.round(Math.max(11, Math.min(20, fontPx * 0.42)) * 2) / 2;
+  const badgeH = Math.round(badgeFontPx + 6);
+  const badgeGap = Math.round(Math.max(1, Math.min(4, fontPx * 0.06)));
+  const badgeRadius = Math.round(Math.max(5, Math.min(10, badgeH * 0.34)));
+  const badgePadX = Math.round(Math.max(14, badgeFontPx * 1.45));
+
+  let badgeBoxW = 0;
+  if (hasTopBadge) {
+    ctx.font = `700 ${badgeFontPx}px ${CANVAS_WORD_FONT}`;
+    const maxBadgeW = Math.max(96, arenaW - 24);
+    badgeBoxW = Math.min(maxBadgeW, ctx.measureText(badgeStr).width + badgePadX);
+  }
+
+  const capsuleW = textW + chrome.starPrefixW + chrome.padX * 2;
+  const boxW = Math.max(capsuleW + chrome.indicatorExtraW, badgeBoxW + 8);
+  const topExtent = capsuleH / 2 + (hasTopBadge ? (badgeH + badgeGap + 2) : 0);
+  const boxH = topExtent + capsuleH / 2;
+
+  return {
+    boxW,
+    boxH,
+    capsuleW,
+    capsuleH,
+    topExtent,
+    fontPx,
+    padX: chrome.padX,
+    cornerRadius,
+    chromeScale: chrome.chromeScale,
+    starFontPx: chrome.starFontPx,
+    starPrefixW: chrome.starPrefixW,
+    indicatorExtraW: chrome.indicatorExtraW,
+    badgeStr,
+    hasTopBadge,
+    badgeFontPx,
+    badgeH,
+    badgeGap,
+    badgeRadius,
+    badgeBoxW
+  };
 }
 
 // ==========================================================================
@@ -328,6 +423,21 @@ export function findSafeSpawnX(boxW, boxH, spawnY, wordList, bounds) {
   const halfW = Math.min((bounds.right - bounds.left) * 0.48, boxW / 2 + 6);
   const minX = bounds.left + halfW;
   const maxX = Math.max(minX + 2, bounds.right - halfW);
+
+  // Для одиночного режима («Новичок») держим крупное слово ближе к комфортной центральной зоне экрана
+  if (state.screenMode === 'play' && wordList.length === 0) {
+    const preset = getActiveDifficultyPreset();
+    if (preset && (preset.maxWordsDesk || 1) <= 1) {
+      const span = maxX - minX;
+      const comfortMin = minX + span * 0.22;
+      const comfortMax = maxX - span * 0.22;
+      if (comfortMax > comfortMin + 12) {
+        const cx = comfortMin + Math.random() * (comfortMax - comfortMin);
+        return { x: cx, clear: true };
+      }
+      return { x: (minX + maxX) / 2, clear: true };
+    }
+  }
 
   // Генерируем равномерную сетку дорожек + случайное смещение
   const candidates = [];
@@ -381,9 +491,11 @@ export function resolveWordCollisions(wordList, bounds, dt, minTopY) {
   // Обновляем габариты и сбрасываем временное торможение кадра
   for (const w of wordList) {
     if (!w.boxW || !w.boxH) {
-      const m = measureWordCapsule(w.text, w.entry);
+      const m = measureWordCapsule(w.text, w.entry, bounds);
       w.boxW = m.boxW;
       w.boxH = m.boxH;
+      w.topExtent = m.topExtent;
+      w.capsuleH = m.capsuleH;
     }
     w.frameVy = w.vy;
   }
@@ -423,7 +535,8 @@ export function resolveWordCollisions(wordList, bounds, dt, minTopY) {
         // 3. Если плашки уже зашли в зону пересечения (например, после спавна или грави-волны) — мягко раздвигаем и по Y
         if (dy < minSepY) {
           const pushUp = Math.min((minSepY - dy) * 0.55, 90 * dt + 1.5);
-          if (upper.y - pushUp >= minTopY) {
+          const upperMinY = Math.max(minTopY, bounds.top + (upper.topExtent || (upper.boxH ? upper.boxH * 0.5 : 24)) + 4);
+          if (upper.y - pushUp >= upperMinY) {
             upper.y -= pushUp;
           } else {
             lower.y += pushUp * 0.5;
@@ -447,13 +560,15 @@ export function separateFloatingTranslations(bounds) {
     for (let j = i + 1; j < list.length; j++) {
       const a = list[i];
       const b = list[j];
+      const minGapY = Math.max(66, ((a.cardH || 66) + (b.cardH || 66)) * 0.5 + 8);
       const dy = Math.abs(a.y - b.y);
       const dx = Math.abs(a.x - b.x);
-      if (dy < 66 && dx < 210) {
+      if (dy < minGapY && dx < 240) {
+        const minTop = bounds.top + Math.max(38, (a.cardH || 66) * 0.5 + 6);
         if (a.y <= b.y) {
-          a.y = Math.max(bounds.top + 38, b.y - 68);
+          a.y = Math.max(minTop, b.y - minGapY - 2);
         } else {
-          b.y = Math.max(bounds.top + 38, a.y - 68);
+          b.y = Math.max(minTop, a.y - minGapY - 2);
         }
       }
     }
@@ -507,7 +622,8 @@ export function scatterWordsToTop(wordList, bounds, strength = 1.0, minTopOffset
     w.pushVx = desiredDx * 3.0;
 
     const rowOffset = (idx % 3) * 32;
-    const startLineY = bounds.top + minTopOffset + rowOffset + Math.random() * 10;
+    const safeTopOffset = Math.max(minTopOffset, (w.topExtent || 24) + 6);
+    const startLineY = bounds.top + safeTopOffset + rowOffset + Math.random() * 10;
     const currentDist = Math.max(42, w.y - startLineY);
     const liftDist = strength >= 0.85 ? currentDist : Math.max(58, currentDist * 0.62);
 

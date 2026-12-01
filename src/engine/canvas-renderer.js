@@ -12,7 +12,7 @@ import {
   t
 } from '../state/store.js';
 import { canvas, ctx } from '../ui/dom.js';
-import { getPlayBounds, getTopBadgeTextForWord, getWordFontPx } from './arena-physics.js';
+import { getPlayBounds, getWordDifficultyScale, getWordFontPx, measureWordCapsule } from './arena-physics.js';
 
 export function render(now = 0) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -414,59 +414,68 @@ export function drawWordNode(w, isLocked, bounds) {
   const pinned = isEntryPinned(w.entry);
   const rtlWord = isRtlText(w.text);
 
-  const fontPx = getWordFontPx(w.text.length);
+  const m = measureWordCapsule(w.text, w.entry, bounds);
+  const fontPx = m.fontPx;
   ctx.font = `700 ${fontPx}px ${CANVAS_WORD_FONT}`;
   const typedW = typedText ? ctx.measureText(typedText).width : 0;
   const fullW = rtlWord ? ctx.measureText(w.text).width : (typedW + ctx.measureText(remainText).width);
   const totalW = fullW;
 
-  const padX = canvas.width < 520 ? 11 : 15;
-  const starPrefixW = pinned ? 18 : 0;
+  const padX = m.padX;
+  const starPrefixW = pinned ? m.starPrefixW : 0;
   const innerContentW = totalW + starPrefixW;
-  const boxW = innerContentW + padX * 2;
-  const capsuleH = fontPx + 16;
-  const badgeStr = getTopBadgeTextForWord(w.entry);
-  const hasTopBadge = Boolean(badgeStr);
-  let badgeBoxW = 0;
-  if (hasTopBadge) {
-    ctx.font = `700 12.5px ${CANVAS_WORD_FONT}`;
-    const maxBadgeW = Math.max(96, (bounds.right - bounds.left) - 24);
-    badgeBoxW = Math.min(maxBadgeW, ctx.measureText(badgeStr).width + 18);
-  }
-  const effectiveHalfW = Math.max(boxW + 16, badgeBoxW + 8) / 2;
+  const boxW = Math.max(m.capsuleW, innerContentW + padX * 2);
+  const capsuleH = m.capsuleH;
+  const chromeScale = m.chromeScale || 1;
+  const badgeStr = m.badgeStr;
+  const hasTopBadge = m.hasTopBadge;
+  const badgeBoxW = m.badgeBoxW || 0;
+  const indicatorExtraW = m.indicatorExtraW || 16;
+
+  const effectiveHalfW = Math.max(boxW + indicatorExtraW, badgeBoxW + 8) / 2;
   w.boxW = effectiveHalfW * 2;
-  w.boxH = capsuleH + (hasTopBadge ? 20 : 0);
+  w.boxH = m.boxH;
+  w.topExtent = m.topExtent;
+  w.capsuleH = capsuleH;
 
   const clampedDrawX = Math.max(bounds.left + effectiveHalfW + 2, Math.min(bounds.right - effectiveHalfW - 2, w.x));
+  const clampedDrawY = Math.max(bounds.top + m.topExtent + 2, w.y);
   w.x = clampedDrawX;
 
   ctx.save();
-  ctx.translate(clampedDrawX, w.y);
+  ctx.translate(clampedDrawX, clampedDrawY);
+
+  const indX = boxW / 2 + Math.round(7 * chromeScale);
+  const indY = -capsuleH / 2 + Math.round(5 * chromeScale);
+  const dotR = (isLocked ? 4.5 : 3.5) * chromeScale;
+  const ringR = (isLocked ? 9.5 : 7) * chromeScale;
 
   ctx.fillStyle = isLocked ? '#fb923c' : style.main;
   ctx.shadowColor = isLocked ? '#fb923c' : style.main;
-  ctx.shadowBlur = isLocked ? 12 : 6;
+  ctx.shadowBlur = Math.round((isLocked ? 12 : 6) * chromeScale);
 
   ctx.beginPath();
-  ctx.arc(boxW / 2 + 7, -capsuleH / 2 + 5, isLocked ? 4.5 : 3.5, 0, Math.PI * 2);
+  ctx.arc(indX, indY, dotR, 0, Math.PI * 2);
   ctx.fill();
 
   ctx.strokeStyle = isLocked ? 'rgba(251, 146, 60, 0.9)' : style.glow;
-  ctx.lineWidth = 1.4;
+  ctx.lineWidth = Math.max(1.2, 1.4 * chromeScale);
   ctx.beginPath();
-  ctx.arc(boxW / 2 + 7, -capsuleH / 2 + 5, isLocked ? 9.5 : 7, 0, Math.PI * 2);
+  ctx.arc(indX, indY, ringR, 0, Math.PI * 2);
   ctx.stroke();
 
   const boxX = -boxW / 2;
   const boxY = -capsuleH / 2;
 
   if (hasTopBadge) {
+    const badgeH = m.badgeH;
+    const badgeY = boxY - badgeH - m.badgeGap;
     ctx.shadowBlur = 0;
-    ctx.font = `700 12.5px ${CANVAS_WORD_FONT}`;
+    ctx.font = `700 ${m.badgeFontPx}px ${CANVAS_WORD_FONT}`;
     ctx.fillStyle = 'rgba(7, 13, 26, 0.96)';
     ctx.strokeStyle = style.main;
-    ctx.lineWidth = 1.3;
-    roundRect(ctx, -badgeBoxW / 2, boxY - 19, badgeBoxW, 18, 6);
+    ctx.lineWidth = Math.max(1.15, 1.3 * chromeScale);
+    roundRect(ctx, -badgeBoxW / 2, badgeY, badgeBoxW, badgeH, m.badgeRadius);
     ctx.fill();
     ctx.stroke();
 
@@ -476,19 +485,19 @@ export function drawWordNode(w, isLocked, bounds) {
     ctx.fillStyle = state.studyMode === 'translate' ? '#fde047' : style.main;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(badgeStr, 0, boxY - 10, badgeBoxW - 10);
+    ctx.fillText(badgeStr, 0, badgeY + badgeH / 2 + 0.5, badgeBoxW - 10);
   }
 
-  ctx.shadowBlur = isLocked ? 12 : 0;
+  ctx.shadowBlur = isLocked ? Math.round(12 * chromeScale) : 0;
   ctx.fillStyle = isLocked
     ? 'rgba(30, 16, 8, 0.97)'
     : 'rgba(6, 11, 23, 0.96)';
   ctx.strokeStyle = isLocked
     ? '#fb923c'
     : (w.hitFlash > 0 ? '#ffffff' : (pinned ? '#fde047' : style.main));
-  ctx.lineWidth = isLocked ? 2.2 : 1.5;
+  ctx.lineWidth = (isLocked ? 2.2 : 1.5) * Math.max(0.85, Math.min(1.4, chromeScale));
 
-  roundRect(ctx, boxX, boxY, boxW, capsuleH, 9);
+  roundRect(ctx, boxX, boxY, boxW, capsuleH, m.cornerRadius);
   ctx.fill();
   ctx.stroke();
 
@@ -497,7 +506,7 @@ export function drawWordNode(w, isLocked, bounds) {
   const contentLeftX = -innerContentW / 2;
 
   if (pinned) {
-    ctx.font = `700 13.5px ${CANVAS_WORD_FONT}`;
+    ctx.font = `700 ${m.starFontPx}px ${CANVAS_WORD_FONT}`;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#fde047';
@@ -576,8 +585,20 @@ export function drawFloatingTranslation(ft, bounds) {
   const isMobile = canvas.width < 600;
   const isPromoBox = state.screenMode === 'title';
   const cleanWord = (ft.entry && (ft.entry.withArticle || ft.entry.word)) || ft.rawDe;
-  let deFontPx = (isMobile || isPromoBox) ? (isMobile ? 16 : 15) : 22;
-  let ruFontPx = (isMobile || isPromoBox) ? (isMobile ? 18.5 : 16.5) : 25;
+  let deFontPx;
+  let ruFontPx;
+  if (isPromoBox) {
+    deFontPx = isMobile ? 16 : 15;
+    ruFontPx = isMobile ? 18.5 : 16.5;
+  } else {
+    const arenaW = Math.max(240, bounds.right - bounds.left);
+    const arenaH = Math.max(200, bounds.bottom - bounds.top);
+    const arenaSpan = Math.min(arenaW, arenaH * 1.35);
+    const screenFactor = Math.max(0, Math.min(1, (arenaSpan - 320) / 960));
+    const transScale = 1 + (getWordDifficultyScale() - 1) * 0.55;
+    deFontPx = Math.round(Math.max(13.5, Math.min(36, (16 + screenFactor * 8) * transScale)) * 2) / 2;
+    ruFontPx = Math.round(Math.max(15.5, Math.min(40, (18.5 + screenFactor * 8.5) * transScale)) * 2) / 2;
+  }
 
   ctx.font = `700 ${deFontPx}px ${CANVAS_WORD_FONT}`;
   let deW = ctx.measureText(cleanWord).width;
@@ -587,22 +608,27 @@ export function drawFloatingTranslation(ft, bounds) {
   ctx.font = `700 ${ruFontPx}px ${CANVAS_WORD_FONT}`;
   let transW = ctx.measureText(transText).width;
 
+  const cardPadX = isPromoBox ? 32 : Math.round(Math.max(28, ruFontPx * 1.35));
   const maxAllowedW = (bounds.right - bounds.left) - 16;
-  if (deW + 28 > maxAllowedW && deFontPx > 12) {
-    deFontPx = Math.max(12, Math.floor(deFontPx * (maxAllowedW - 28) / deW));
+  if (deW + cardPadX > maxAllowedW && deFontPx > 12) {
+    deFontPx = Math.max(12, Math.floor(deFontPx * (maxAllowedW - cardPadX) / deW));
     ctx.font = `700 ${deFontPx}px ${CANVAS_WORD_FONT}`;
     deW = ctx.measureText(cleanWord).width;
   }
-  if (transW + 28 > maxAllowedW && ruFontPx > 12.5) {
-    ruFontPx = Math.max(12.5, Math.floor(ruFontPx * (maxAllowedW - 28) / transW));
+  if (transW + cardPadX > maxAllowedW && ruFontPx > 12.5) {
+    ruFontPx = Math.max(12.5, Math.floor(ruFontPx * (maxAllowedW - cardPadX) / transW));
     ctx.font = `700 ${ruFontPx}px ${CANVAS_WORD_FONT}`;
     transW = ctx.measureText(transText).width;
   }
 
-  const cardW = Math.min(maxAllowedW, Math.max(deW, transW) + 32);
-  const cardH = (isMobile || isPromoBox) ? (isMobile ? 58 : 52) : 74;
-  const yTopOffset = (isMobile || isPromoBox) ? (isMobile ? -12 : -10.5) : -14.5;
-  const yBotOffset = (isMobile || isPromoBox) ? (isMobile ? 13 : 11.5) : 15;
+  const cardW = Math.min(maxAllowedW, Math.max(deW, transW) + cardPadX);
+  const cardH = isPromoBox
+    ? (isMobile ? 58 : 52)
+    : Math.round(deFontPx + ruFontPx + Math.max(22, ruFontPx * 0.85));
+  ft.cardH = cardH;
+  const yTopOffset = isPromoBox ? (isMobile ? -12 : -10.5) : -Math.round(cardH * 0.20);
+  const yBotOffset = isPromoBox ? (isMobile ? 13 : 11.5) : Math.round(cardH * 0.21);
+  const cardRadius = isPromoBox ? 11 : Math.round(Math.max(10, Math.min(18, cardH * 0.16)));
 
   const drawX = Math.max(bounds.left + cardW / 2 + 6, Math.min(bounds.right - cardW / 2 - 6, ft.x));
   const drawY = Math.max(bounds.top + cardH / 2 + 6, Math.min(bounds.bottom - cardH / 2 - 6, ft.y));
@@ -613,9 +639,9 @@ export function drawFloatingTranslation(ft, bounds) {
   ctx.shadowBlur = 16;
   ctx.fillStyle = 'rgba(6, 12, 24, 0.97)';
   ctx.strokeStyle = ft.color;
-  ctx.lineWidth = 2;
+  ctx.lineWidth = isPromoBox ? 2 : Math.max(1.6, Math.min(2.6, cardH / 36));
 
-  roundRect(ctx, -cardW / 2, -cardH / 2, cardW, cardH, 11);
+  roundRect(ctx, -cardW / 2, -cardH / 2, cardW, cardH, cardRadius);
   ctx.fill();
   ctx.stroke();
 

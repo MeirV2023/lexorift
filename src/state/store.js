@@ -279,6 +279,7 @@ export const state = {
       soloPauseSec: 0.85,
       secondWordMinY: 0,
       shields: 5,
+      wordScale: 1.85,
       label: '🌱 0.35x'
     },
     {
@@ -293,6 +294,7 @@ export const state = {
       soloPauseSec: 0.55,
       secondWordMinY: 0.42,
       shields: 4,
+      wordScale: 1.32,
       label: '🎓 0.55x'
     },
     {
@@ -307,6 +309,7 @@ export const state = {
       soloPauseSec: 0.45,
       secondWordMinY: 0,
       shields: 4,
+      wordScale: 1.0,
       label: '⭐ 0.80x'
     },
     {
@@ -321,6 +324,7 @@ export const state = {
       soloPauseSec: 0.35,
       secondWordMinY: 0,
       shields: 3,
+      wordScale: 0.84,
       label: '🏆 1.05x'
     },
     {
@@ -335,6 +339,7 @@ export const state = {
       soloPauseSec: 0.25,
       secondWordMinY: 0,
       shields: 3,
+      wordScale: 0.72,
       label: '💎 1.35x'
     }
   ],

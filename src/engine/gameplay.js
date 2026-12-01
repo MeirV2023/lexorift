@@ -685,8 +685,8 @@ export function spawnNextWord(forceSpawn = false) {
   const candidateEntry = state.wordQueue[state.wordQueue.length - 1];
   const targetText = getTargetString(candidateEntry);
   const bounds = getPlayBounds();
-  const spawnY = bounds.top + 22;
-  const meas = measureWordCapsule(targetText, candidateEntry);
+  const meas = measureWordCapsule(targetText, candidateEntry, bounds);
+  const spawnY = bounds.top + Math.max(22, (meas.topExtent || meas.boxH * 0.5) + 6);
 
   const slot = findSafeSpawnX(meas.boxW, meas.boxH, spawnY, state.activeWords, bounds);
   // Если верхняя полоса космоса сейчас плотно занята, откладываем спавн на 0.45 сек вместо наложения плашек!
@@ -719,6 +719,8 @@ export function spawnNextWord(forceSpawn = false) {
     typedCount: 0,
     boxW: meas.boxW,
     boxH: meas.boxH,
+    topExtent: meas.topExtent,
+    capsuleH: meas.capsuleH,
     x: slot.x,
     y: spawnY,
     vx: 0,
@@ -798,11 +800,12 @@ export function explodeWord(wordObj, byPlayer = true, viaEmp = false) {
   const style = getArticleStyle(wordObj.entry.article, state.targetLang);
   const weapon = getCurrentWeapon();
 
+  const waveScale = Math.max(0.85, Math.min(1.45, (wordObj.capsuleH || 45) / 45));
   state.shockwaves.push({
     x: wordObj.x,
     y: wordObj.y,
     radius: 8,
-    maxRadius: 82,
+    maxRadius: Math.round(82 * waveScale),
     color: style.main,
     alpha: 1.0
   });
@@ -821,6 +824,7 @@ export function explodeWord(wordObj, byPlayer = true, viaEmp = false) {
     entry: wordObj.entry,
     rawDe: wordObj.entry.raw,
     color: style.main,
+    cardH: Math.round(72 * Math.max(0.85, Math.min(1.45, waveScale))),
     life: 0,
     maxLife: 4.0
   });
@@ -1453,8 +1457,9 @@ export function update(dt, now) {
       w.y += (w.frameVy ?? w.vy) * dt;
     }
 
-    if (w.y < minStartY) {
-      w.y = minStartY;
+    const wordMinY = Math.max(minStartY, bounds.top + (w.topExtent || (w.boxH ? w.boxH * 0.5 : 24)) + 4);
+    if (w.y < wordMinY) {
+      w.y = wordMinY;
       if (w.pushVy < 0) w.pushVy = 0;
     }
 
@@ -1462,7 +1467,8 @@ export function update(dt, now) {
       w.hitFlash = Math.max(0, w.hitFlash - dt * 5);
     }
 
-    if (w.y >= state.ship.y - 22) {
+    const hitOffset = Math.min(16, Math.max(0, ((w.capsuleH || 45) - 45) * 0.35));
+    if (w.y >= state.ship.y - 22 - hitOffset) {
       state.mistakeWordsMap.set(w.entry.raw, w.entry);
       state.shields--;
       state.combo = 1;
@@ -1503,12 +1509,15 @@ export function toggleArticleTypingMode() {
     btnArticleMode.classList.toggle('active', state.typeWithArticle);
   }
 
+  const bounds = getPlayBounds();
   state.activeWords.forEach(w => {
     if (w.typedCount === 0) {
       w.text = getTargetString(w.entry);
-      const m = measureWordCapsule(w.text, w.entry);
+      const m = measureWordCapsule(w.text, w.entry, bounds);
       w.boxW = m.boxW;
       w.boxH = m.boxH;
+      w.topExtent = m.topExtent;
+      w.capsuleH = m.capsuleH;
     }
   });
 
@@ -1538,11 +1547,17 @@ export function applySpeedPresetByIndex(newIndex) {
   }
   updateHudStats();
 
+  const bounds = getPlayBounds();
   const effectiveMult = computeDifficultyRuntime(preset).effectiveMult;
   state.activeWords.forEach(w => {
     if (w.baseSpeedUnscaled) {
       w.vy = w.baseSpeedUnscaled * effectiveMult;
     }
+    const m = measureWordCapsule(w.text, w.entry, bounds);
+    w.boxW = m.boxW;
+    w.boxH = m.boxH;
+    w.topExtent = m.topExtent;
+    w.capsuleH = m.capsuleH;
   });
 
   if (state.screenMode === 'play') {
@@ -1565,10 +1580,13 @@ export function setStudyMode(modeId) {
   saveSettingsPatch({ studyMode: modeId });
   updateStudyModeButtonsUI();
 
+  const bounds = getPlayBounds();
   state.activeWords.forEach(w => {
-    const m = measureWordCapsule(w.text, w.entry);
+    const m = measureWordCapsule(w.text, w.entry, bounds);
     w.boxW = m.boxW;
     w.boxH = m.boxH;
+    w.topExtent = m.topExtent;
+    w.capsuleH = m.capsuleH;
   });
 
   const tr = t();
