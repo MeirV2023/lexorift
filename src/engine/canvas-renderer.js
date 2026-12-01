@@ -12,7 +12,7 @@ import {
   t
 } from '../state/store.js';
 import { canvas, ctx } from '../ui/dom.js';
-import { getPlayBounds, getWordDifficultyScale, getWordFontPx, measureWordCapsule } from './arena-physics.js';
+import { getPlayBounds, getWordFontPx, measureFloatingTranslationCard, measureWordCapsule } from './arena-physics.js';
 
 export function render(now = 0) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -233,6 +233,10 @@ export function render(now = 0) {
     ctx.restore();
   }
 
+  for (const ft of state.floatingTranslations) {
+    drawFloatingTranslation(ft, bounds);
+  }
+
   drawPlayerShip(now);
 
   if (state.screenMode === 'title') {
@@ -254,10 +258,6 @@ export function render(now = 0) {
     if (lockedWord) {
       drawWordNode(lockedWord, true, bounds);
     }
-  }
-
-  for (const ft of state.floatingTranslations) {
-    drawFloatingTranslation(ft, bounds);
   }
 
   if (state.weaponBannerTimer > 0 && state.weaponBannerText) {
@@ -573,75 +573,35 @@ export function drawWordNode(w, isLocked, bounds) {
 export function drawFloatingTranslation(ft, bounds) {
   ctx.save();
 
+  const fadeOutSec = Math.min(0.65, Math.max(0.32, ft.maxLife * 0.36));
   let alpha = 1.0;
-  if (ft.life < 0.16) {
-    alpha = ft.life / 0.16;
-  } else if (ft.life > ft.maxLife - 0.75) {
-    alpha = Math.max(0, (ft.maxLife - ft.life) / 0.75);
+  if (ft.life < 0.14) {
+    alpha = ft.life / 0.14;
+  } else if (ft.life > ft.maxLife - fadeOutSec) {
+    alpha = Math.max(0, (ft.maxLife - ft.life) / fadeOutSec);
   }
+  const overlapAlpha = typeof ft.overlapAlpha === 'number' ? ft.overlapAlpha : 1.0;
+  ctx.globalAlpha = Math.max(0, Math.min(1, alpha * overlapAlpha));
 
-  ctx.globalAlpha = alpha;
+  const m = measureFloatingTranslationCard(ft.entry, ft.rawDe, bounds);
+  ft.cardW = m.cardW;
+  ft.cardH = m.cardH;
 
-  const isMobile = canvas.width < 600;
-  const isPromoBox = state.screenMode === 'title';
-  const cleanWord = (ft.entry && (ft.entry.withArticle || ft.entry.word)) || ft.rawDe;
-  let deFontPx;
-  let ruFontPx;
-  if (isPromoBox) {
-    deFontPx = isMobile ? 16 : 15;
-    ruFontPx = isMobile ? 18.5 : 16.5;
-  } else {
-    const arenaW = Math.max(240, bounds.right - bounds.left);
-    const arenaH = Math.max(200, bounds.bottom - bounds.top);
-    const arenaSpan = Math.min(arenaW, arenaH * 1.35);
-    const screenFactor = Math.max(0, Math.min(1, (arenaSpan - 320) / 960));
-    const transScale = 1 + (getWordDifficultyScale() - 1) * 0.55;
-    deFontPx = Math.round(Math.max(13.5, Math.min(36, (16 + screenFactor * 8) * transScale)) * 2) / 2;
-    ruFontPx = Math.round(Math.max(15.5, Math.min(40, (18.5 + screenFactor * 8.5) * transScale)) * 2) / 2;
-  }
-
-  ctx.font = `700 ${deFontPx}px ${CANVAS_WORD_FONT}`;
-  let deW = ctx.measureText(cleanWord).width;
-
-  const translatedStr = getWordTranslation(ft.entry);
-  const transText = `💥 ${translatedStr}`;
-  ctx.font = `700 ${ruFontPx}px ${CANVAS_WORD_FONT}`;
-  let transW = ctx.measureText(transText).width;
-
-  const cardPadX = isPromoBox ? 32 : Math.round(Math.max(28, ruFontPx * 1.35));
-  const maxAllowedW = (bounds.right - bounds.left) - 16;
-  if (deW + cardPadX > maxAllowedW && deFontPx > 12) {
-    deFontPx = Math.max(12, Math.floor(deFontPx * (maxAllowedW - cardPadX) / deW));
-    ctx.font = `700 ${deFontPx}px ${CANVAS_WORD_FONT}`;
-    deW = ctx.measureText(cleanWord).width;
-  }
-  if (transW + cardPadX > maxAllowedW && ruFontPx > 12.5) {
-    ruFontPx = Math.max(12.5, Math.floor(ruFontPx * (maxAllowedW - cardPadX) / transW));
-    ctx.font = `700 ${ruFontPx}px ${CANVAS_WORD_FONT}`;
-    transW = ctx.measureText(transText).width;
-  }
-
-  const cardW = Math.min(maxAllowedW, Math.max(deW, transW) + cardPadX);
-  const cardH = isPromoBox
-    ? (isMobile ? 58 : 52)
-    : Math.round(deFontPx + ruFontPx + Math.max(22, ruFontPx * 0.85));
-  ft.cardH = cardH;
-  const yTopOffset = isPromoBox ? (isMobile ? -12 : -10.5) : -Math.round(cardH * 0.20);
-  const yBotOffset = isPromoBox ? (isMobile ? 13 : 11.5) : Math.round(cardH * 0.21);
-  const cardRadius = isPromoBox ? 11 : Math.round(Math.max(10, Math.min(18, cardH * 0.16)));
-
-  const drawX = Math.max(bounds.left + cardW / 2 + 6, Math.min(bounds.right - cardW / 2 - 6, ft.x));
-  const drawY = Math.max(bounds.top + cardH / 2 + 6, Math.min(bounds.bottom - cardH / 2 - 6, ft.y));
+  const drawX = Math.max(bounds.left + m.cardW / 2 + 6, Math.min(bounds.right - m.cardW / 2 - 6, ft.x));
+  const drawY = Math.max(bounds.top + m.cardH / 2 + 6, Math.min(bounds.bottom - m.cardH / 2 - 6, ft.y));
+  ft.drawX = drawX;
+  ft.drawY = drawY;
 
   ctx.translate(drawX, drawY);
 
+  const busyArena = !m.isPromoBox && state.activeWords.length >= 2;
   ctx.shadowColor = ft.color;
-  ctx.shadowBlur = 16;
-  ctx.fillStyle = 'rgba(6, 12, 24, 0.97)';
+  ctx.shadowBlur = busyArena ? 10 : 16;
+  ctx.fillStyle = busyArena ? 'rgba(6, 12, 24, 0.86)' : 'rgba(6, 12, 24, 0.94)';
   ctx.strokeStyle = ft.color;
-  ctx.lineWidth = isPromoBox ? 2 : Math.max(1.6, Math.min(2.6, cardH / 36));
+  ctx.lineWidth = m.isPromoBox ? 2 : Math.max(1.5, Math.min(2.4, m.cardH / 38));
 
-  roundRect(ctx, -cardW / 2, -cardH / 2, cardW, cardH, cardRadius);
+  roundRect(ctx, -m.cardW / 2, -m.cardH / 2, m.cardW, m.cardH, m.cardRadius);
   ctx.fill();
   ctx.stroke();
 
@@ -649,15 +609,15 @@ export function drawFloatingTranslation(ft, bounds) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
 
-  ctx.direction = isRtlText(cleanWord) ? 'rtl' : 'ltr';
-  ctx.font = `700 ${deFontPx}px ${CANVAS_WORD_FONT}`;
+  ctx.direction = isRtlText(m.cleanWord) ? 'rtl' : 'ltr';
+  ctx.font = `700 ${m.deFontPx}px ${CANVAS_WORD_FONT}`;
   ctx.fillStyle = '#f8fafc';
-  ctx.fillText(cleanWord, 0, yTopOffset);
+  ctx.fillText(m.cleanWord, 0, m.yTopOffset);
 
   ctx.direction = isRtlTranslation(ft.entry) ? 'rtl' : 'ltr';
-  ctx.font = `700 ${ruFontPx}px ${CANVAS_WORD_FONT}`;
+  ctx.font = `700 ${m.ruFontPx}px ${CANVAS_WORD_FONT}`;
   ctx.fillStyle = '#fde047';
-  ctx.fillText(transText, 0, yBotOffset);
+  ctx.fillText(m.transText, 0, m.yBotOffset);
 
   ctx.restore();
 }

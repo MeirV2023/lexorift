@@ -177,6 +177,7 @@ export const state = {
   desktopKbdOpen: Boolean(initialSave.desktopKbdOpen),
   lastSpotlightEntry: null,
   lastSpotlightIsHit: false,
+  lastKilledPreview: null,
   lastPromoRect: null,
 
   // Трёхступенчатый выбор курса -> модуля -> урока + полноэкранная страница «Мои колоды» + Студия Супер-Админа

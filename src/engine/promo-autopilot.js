@@ -83,6 +83,7 @@ export function returnToTitleScreen() {
   state.decksOpenedFromPlay = false;
   state.activeWords = [];
   state.lockedWordId = null;
+  state.lastKilledPreview = null;
   state.activeQuiz = null;
   state.lasers = [];
   state.missiles = [];

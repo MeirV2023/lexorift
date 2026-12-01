@@ -553,6 +553,162 @@ export function resolveWordCollisions(wordList, bounds, dt, minTopY) {
   }
 }
 
+export function measureFloatingTranslationCard(entry, rawDe, bounds = null) {
+  const b = bounds || getPlayBounds();
+  const isMobile = canvas.width < 600;
+  const isPromoBox = state.screenMode === 'title';
+  const cleanWord = (entry && (entry.withArticle || entry.word)) || rawDe || '';
+  let deFontPx;
+  let ruFontPx;
+  if (isPromoBox) {
+    deFontPx = isMobile ? 16 : 15;
+    ruFontPx = isMobile ? 18.5 : 16.5;
+  } else {
+    const arenaW = Math.max(240, b.right - b.left);
+    const arenaH = Math.max(200, b.bottom - b.top);
+    const arenaSpan = Math.min(arenaW, arenaH * 1.35);
+    const screenFactor = Math.max(0, Math.min(1, (arenaSpan - 320) / 960));
+    const transScale = 1 + (getWordDifficultyScale() - 1) * 0.55;
+    deFontPx = Math.round(Math.max(13, Math.min(36, (15.5 + screenFactor * 8) * transScale)) * 2) / 2;
+    ruFontPx = Math.round(Math.max(15, Math.min(40, (18 + screenFactor * 8.5) * transScale)) * 2) / 2;
+  }
+
+  ctx.font = `700 ${deFontPx}px ${CANVAS_WORD_FONT}`;
+  let deW = ctx.measureText(cleanWord).width;
+
+  const translatedStr = getWordTranslation(entry);
+  const transText = `💥 ${translatedStr}`;
+  ctx.font = `700 ${ruFontPx}px ${CANVAS_WORD_FONT}`;
+  let transW = ctx.measureText(transText).width;
+
+  const cardPadX = isPromoBox ? 32 : Math.round(Math.max(26, ruFontPx * 1.3));
+  const maxAllowedW = Math.max(120, (b.right - b.left) - 16);
+  if (deW + cardPadX > maxAllowedW && deFontPx > 12) {
+    deFontPx = Math.max(12, Math.floor(deFontPx * (maxAllowedW - cardPadX) / deW));
+    ctx.font = `700 ${deFontPx}px ${CANVAS_WORD_FONT}`;
+    deW = ctx.measureText(cleanWord).width;
+  }
+  if (transW + cardPadX > maxAllowedW && ruFontPx > 12.5) {
+    ruFontPx = Math.max(12.5, Math.floor(ruFontPx * (maxAllowedW - cardPadX) / transW));
+    ctx.font = `700 ${ruFontPx}px ${CANVAS_WORD_FONT}`;
+    transW = ctx.measureText(transText).width;
+  }
+
+  const cardW = Math.min(maxAllowedW, Math.max(deW, transW) + cardPadX);
+  const cardH = isPromoBox
+    ? (isMobile ? 58 : 52)
+    : Math.round(deFontPx + ruFontPx + Math.max(20, ruFontPx * 0.8));
+  const yTopOffset = isPromoBox ? (isMobile ? -12 : -10.5) : -Math.round(cardH * 0.20);
+  const yBotOffset = isPromoBox ? (isMobile ? 13 : 11.5) : Math.round(cardH * 0.21);
+  const cardRadius = isPromoBox ? 11 : Math.round(Math.max(10, Math.min(18, cardH * 0.16)));
+
+  return {
+    cleanWord,
+    transText,
+    deFontPx,
+    ruFontPx,
+    cardW,
+    cardH,
+    yTopOffset,
+    yBotOffset,
+    cardRadius,
+    isPromoBox
+  };
+}
+
+export function computeTranslationWordOverlap(cx, cy, cardW, cardH, activeWords, pad = 12, lookAheadSec = 0) {
+  if (!activeWords || activeWords.length === 0) return 0;
+  const cLeft = cx - cardW * 0.5 - pad;
+  const cRight = cx + cardW * 0.5 + pad;
+  const cTop = cy - cardH * 0.5 - pad;
+  const cBottom = cy + cardH * 0.5 + pad;
+
+  let totalOverlap = 0;
+  for (const w of activeWords) {
+    const wHalfW = (w.boxW || 130) * 0.5;
+    const wTop = w.y - (w.topExtent || (w.boxH ? w.boxH * 0.5 : 26));
+    const wBottomBase = w.y + (w.capsuleH ? w.capsuleH * 0.5 : (w.boxH ? w.boxH * 0.5 : 24));
+    const wBottom = lookAheadSec > 0
+      ? wBottomBase + Math.max(0, (w.frameVy ?? w.vy ?? 24)) * lookAheadSec
+      : wBottomBase;
+
+    const ox = Math.min(cRight, w.x + wHalfW) - Math.max(cLeft, w.x - wHalfW);
+    if (ox <= 0) continue;
+    const oy = Math.min(cBottom, wBottom) - Math.max(cTop, wTop);
+    if (oy <= 0) continue;
+    totalOverlap += ox * oy;
+  }
+  return totalOverlap;
+}
+
+export function findSafeTranslationPos(originX, originY, cardW, cardH, activeWords, existingTranslations, bounds) {
+  const minX = bounds.left + cardW * 0.5 + 8;
+  const maxX = Math.max(minX, bounds.right - cardW * 0.5 - 8);
+  const minY = bounds.top + cardH * 0.5 + 8;
+  const maxY = Math.max(minY, bounds.bottom - cardH * 0.5 - 52);
+
+  const clampX = (x) => Math.max(minX, Math.min(maxX, x));
+  const clampY = (y) => Math.max(minY, Math.min(maxY, y));
+  const baseX = clampX(originX);
+  const baseY = clampY(originY);
+
+  const scorePos = (cx, cy) => {
+    const wordOv = computeTranslationWordOverlap(cx, cy, cardW, cardH, activeWords, 12, 0.55);
+    let transOv = 0;
+    if (existingTranslations && existingTranslations.length > 0) {
+      for (const ft of existingTranslations) {
+        const fw = ft.cardW || 200;
+        const fh = ft.cardH || 64;
+        const ox = (cardW + fw) * 0.5 + 8 - Math.abs(cx - ft.x);
+        const oy = (cardH + fh) * 0.5 + 8 - Math.abs(cy - ft.y);
+        if (ox > 0 && oy > 0) transOv += ox * oy;
+      }
+    }
+    const dist = Math.hypot(cx - baseX, cy - baseY);
+    return wordOv * 100 + transOv * 20 + dist * 0.08;
+  };
+
+  // Если исходная точка взрыва полностью свободна — ставим карточку прямо там
+  if (scorePos(baseX, baseY) < 0.01) {
+    return { x: baseX, y: baseY };
+  }
+
+  const candidates = [
+    { x: baseX, y: baseY },
+    { x: baseX, y: clampY(baseY - cardH - 18) },
+    { x: baseX, y: clampY(baseY + cardH + 18) },
+    { x: clampX(baseX - cardW * 0.65), y: baseY },
+    { x: clampX(baseX + cardW * 0.65), y: baseY },
+    { x: clampX(baseX - cardW * 0.55), y: clampY(baseY - cardH - 12) },
+    { x: clampX(baseX + cardW * 0.55), y: clampY(baseY - cardH - 12) },
+    { x: clampX(baseX - cardW * 0.55), y: clampY(baseY + cardH + 12) },
+    { x: clampX(baseX + cardW * 0.55), y: clampY(baseY + cardH + 12) }
+  ];
+
+  // Проверяем также чистые карманы по сетке арены (верх, середина, низ над кораблём)
+  const xFracs = [0.0, 0.5, 1.0];
+  const yFracs = [0.0, 0.45, 1.0];
+  for (const xf of xFracs) {
+    for (const yf of yFracs) {
+      candidates.push({
+        x: minX + (maxX - minX) * xf,
+        y: minY + (maxY - minY) * yf
+      });
+    }
+  }
+
+  let best = { x: baseX, y: baseY };
+  let bestScore = Infinity;
+  for (const c of candidates) {
+    const sc = scorePos(c.x, c.y);
+    if (sc < bestScore) {
+      bestScore = sc;
+      best = c;
+    }
+  }
+  return best;
+}
+
 export function separateFloatingTranslations(bounds) {
   const list = state.floatingTranslations;
   if (list.length < 2) return;
@@ -561,9 +717,10 @@ export function separateFloatingTranslations(bounds) {
       const a = list[i];
       const b = list[j];
       const minGapY = Math.max(66, ((a.cardH || 66) + (b.cardH || 66)) * 0.5 + 8);
+      const minGapX = Math.max(210, ((a.cardW || 210) + (b.cardW || 210)) * 0.5 + 8);
       const dy = Math.abs(a.y - b.y);
       const dx = Math.abs(a.x - b.x);
-      if (dy < minGapY && dx < 240) {
+      if (dy < minGapY && dx < minGapX) {
         const minTop = bounds.top + Math.max(38, (a.cardH || 66) * 0.5 + 6);
         if (a.y <= b.y) {
           a.y = Math.max(minTop, b.y - minGapY - 2);

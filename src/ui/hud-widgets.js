@@ -994,6 +994,30 @@ export function rerenderKillFeed() {
 export function updateBottomTargetUI() {
   const locked = state.activeWords.find(w => w.id === state.lockedWordId);
   if (!locked) {
+    // Пока игрок не начал набирать следующее слово, показываем перевод последнего сбитого слова
+    // прямо в нижней полосе (вне арены), чтобы можно было спокойно дочитать перевод без помех!
+    const recentHit = state.screenMode === 'play' && state.running && state.lastKilledPreview
+      && performance.now() < state.lastKilledPreview.expiresAt
+      ? state.lastKilledPreview.entry
+      : null;
+    if (recentHit) {
+      const cleanWord = recentHit.withArticle || recentHit.word || recentHit.raw || '';
+      const transText = getWordTranslation(recentHit);
+      const wordDir = isRtlTargetLang(state.targetLang) ? ' dir="rtl"' : ' dir="ltr"';
+      const transDir = isRtlTranslation(recentHit) ? ' dir="rtl"' : ' dir="ltr"';
+      const killedHtml = `
+        <span style="display:inline-block; min-width:0; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+          <span style="color: #34d399; font-weight: 800;"${wordDir}>💥 ${escapeHtml(cleanWord)}</span>
+          <span style="color: var(--accent-amber); font-weight: 700;"${transDir}> — ${escapeHtml(transText)}</span>
+        </span>
+      `;
+      bottomTargetPreview.innerHTML = killedHtml;
+      if (desktopTypingPreview) {
+        desktopTypingPreview.innerHTML = killedHtml;
+      }
+      return;
+    }
+
     const tr = t();
     if (window.innerWidth <= 768) {
       const idleTxt = tr.mobTargetPromptIdle || tr.targetIdle;

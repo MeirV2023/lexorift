@@ -111,12 +111,15 @@ import {
 } from '../ui/dom.js';
 import {
   charsMatchTargetLang,
+  computeTranslationWordOverlap,
   computeWordLengthSpeedFactor,
   findSafeSpawnX,
+  findSafeTranslationPos,
   getHorizontalPan,
   getPlayBounds,
   getTargetString,
   mapTargetCharToBaseKey,
+  measureFloatingTranslationCard,
   measureWordCapsule,
   resizeCanvas,
   resolveWordCollisions,
@@ -235,6 +238,7 @@ export function selectCourseLesson(courseId, moduleIndex, lessonIndex, showIntro
   state.gameOver = false;
   state.activeWords = [];
   state.lockedWordId = null;
+  state.lastKilledPreview = null;
   state.lasers = [];
   state.missiles = [];
 
@@ -625,6 +629,7 @@ export function startLevelNow(customWordPool = null, customTitle = '') {
   });
   state.activeWords = [];
   state.lockedWordId = null;
+  state.lastKilledPreview = null;
   state.lasers = [];
   state.missiles = [];
   state.repulsorWaves = [];
@@ -814,19 +819,46 @@ export function explodeWord(wordObj, byPlayer = true, viaEmp = false) {
   spawnParticles(wordObj.x, wordObj.y, weapon.color, 12, 155);
 
   const bounds = getPlayBounds();
-  const clampedX = Math.max(bounds.left + 80, Math.min(bounds.right - 80, wordObj.x));
-  const clampedY = Math.max(bounds.top + 48, Math.min(bounds.bottom - 55, wordObj.y));
+  const ftMeas = measureFloatingTranslationCard(wordObj.entry, wordObj.entry.raw, bounds);
+  const diffPreset = getActiveDifficultyPreset();
+  const maxDesk = (diffPreset && diffPreset.maxWordsDesk) || 1;
+  let ftMaxLife = maxDesk <= 1
+    ? 3.4
+    : (maxDesk <= 2 ? 2.7 : (maxDesk <= 3 ? 2.2 : (maxDesk <= 5 ? 1.75 : 1.45)));
+  if (state.activeWords.length >= 3) {
+    ftMaxLife = Math.min(ftMaxLife, 1.55);
+  }
+  // В плотной волне не накапливаем пачку старых карточек перевода — ускоряем уход предыдущих
+  if (!viaEmp && state.activeWords.length >= 2 && state.floatingTranslations.length > 0) {
+    state.floatingTranslations.forEach(old => {
+      if (old.life > 0.25) {
+        old.life = Math.max(old.life, old.maxLife - 0.35);
+      }
+    });
+  }
+
+  const safePos = findSafeTranslationPos(
+    wordObj.x,
+    wordObj.y,
+    ftMeas.cardW,
+    ftMeas.cardH,
+    state.activeWords,
+    state.floatingTranslations,
+    bounds
+  );
 
   state.floatingTranslations.push({
-    x: clampedX,
-    y: clampedY,
-    vy: -18,
+    x: safePos.x,
+    y: safePos.y,
+    vy: -12,
     entry: wordObj.entry,
     rawDe: wordObj.entry.raw,
     color: style.main,
-    cardH: Math.round(72 * Math.max(0.85, Math.min(1.45, waveScale))),
+    cardW: ftMeas.cardW,
+    cardH: ftMeas.cardH,
+    overlapAlpha: 1.0,
     life: 0,
-    maxLife: 4.0
+    maxLife: ftMaxLife
   });
   separateFloatingTranslations(bounds);
 
@@ -838,6 +870,10 @@ export function explodeWord(wordObj, byPlayer = true, viaEmp = false) {
   rerenderKillFeed();
 
   if (byPlayer) {
+    state.lastKilledPreview = {
+      entry: wordObj.entry,
+      expiresAt: performance.now() + 4800
+    };
     state.wordsDestroyedInLevel++;
     state.combo = Math.min(12, state.combo + 1);
     state.maxCombo = Math.max(state.maxCombo, state.combo);
@@ -1032,6 +1068,16 @@ export function processTypedChar(char) {
     candidates.sort((a, b) => b.y - a.y);
     const chosen = candidates[0];
     state.lockedWordId = chosen.id;
+
+    // Когда на экране несколько слов и пилот уже начал стрелять по следующему —
+    // мягко ускоряем исчезновение старого перевода, чтобы не мешал обзору
+    if (state.activeWords.length >= 2 && state.floatingTranslations.length > 0) {
+      state.floatingTranslations.forEach(ft => {
+        if (ft.life >= 0.75) {
+          ft.life = Math.max(ft.life, ft.maxLife - 0.5);
+        }
+      });
+    }
 
     ttsManager.prefetch(chosen.entry.withArticle || chosen.entry.word, state.targetLang, true);
     if (state.studyMode === 'listen') {
@@ -1357,12 +1403,31 @@ export function update(dt, now) {
 
   for (let i = state.floatingTranslations.length - 1; i >= 0; i--) {
     const ft = state.floatingTranslations[i];
-    ft.life += dt;
+    const hasOverlap = state.screenMode === 'play' && state.activeWords.length > 0
+      ? computeTranslationWordOverlap(
+          ft.drawX ?? ft.x,
+          ft.drawY ?? ft.y,
+          ft.cardW || 200,
+          ft.cardH || 64,
+          state.activeWords,
+          12,
+          0
+        ) > 0
+      : false;
+    const targetOverlapAlpha = hasOverlap ? 0.22 : 1.0;
+    const curOverlapAlpha = typeof ft.overlapAlpha === 'number' ? ft.overlapAlpha : 1.0;
+    ft.overlapAlpha = curOverlapAlpha + (targetOverlapAlpha - curOverlapAlpha) * Math.min(1, dt * (hasOverlap ? 12 : 8));
+    ft.life += dt * (hasOverlap && ft.life > 0.45 ? 1.85 : 1.0);
     ft.y += ft.vy * dt;
     ft.vy *= 0.95;
     if (ft.life >= ft.maxLife) {
       state.floatingTranslations.splice(i, 1);
     }
+  }
+
+  if (state.lastKilledPreview && !state.lockedWordId && performance.now() >= state.lastKilledPreview.expiresAt) {
+    state.lastKilledPreview = null;
+    updateBottomTargetUI();
   }
 
   const angleDiff = state.ship.targetAngle - state.ship.angle;
