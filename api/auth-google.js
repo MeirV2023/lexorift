@@ -15,6 +15,19 @@ const {
 
 const ALLOWED_ISSUERS = new Set(['accounts.google.com', 'https://accounts.google.com']);
 
+function sanitizeAttrTag(raw, maxLen = 80) {
+  return String(raw || '')
+    .trim()
+    .replace(/[^\w.\-:/+@ ]+/g, '')
+    .slice(0, maxLen);
+}
+
+function isMissingColumnError(resData) {
+  if (!resData) return false;
+  const txt = typeof resData === 'string' ? resData : JSON.stringify(resData);
+  return /PGRST204|42703|utm_source|utm_medium|utm_campaign|referrer_host|column .* does not exist/i.test(txt);
+}
+
 module.exports = async function handler(req, res) {
   setNoStore(res);
 
@@ -42,6 +55,15 @@ module.exports = async function handler(req, res) {
   const body = getJsonBody(req);
   const credential = body && typeof body.credential === 'string' ? body.credential.trim() : '';
   const requestedOptIn = Boolean(body && body.marketingOptIn);
+  const rawAttr = body && body.attribution && typeof body.attribution === 'object' ? body.attribution : null;
+  const incomingAttr = rawAttr
+    ? {
+        utmSource: sanitizeAttrTag(rawAttr.utmSource || 'direct', 64) || 'direct',
+        utmMedium: sanitizeAttrTag(rawAttr.utmMedium || 'none', 64) || 'none',
+        utmCampaign: sanitizeAttrTag(rawAttr.utmCampaign || '', 96),
+        referrerHost: sanitizeAttrTag(rawAttr.referrerHost || '', 120)
+      }
+    : null;
 
   if (!credential) {
     return res.status(400).json({ error: 'MISSING_GOOGLE_CREDENTIAL' });
@@ -91,6 +113,7 @@ module.exports = async function handler(req, res) {
 
     let finalMarketingOptIn = requestedOptIn;
     let cloudSnapshot = null;
+    let isNewUser = true;
 
     // Fetch existing Supabase row to preserve prior opt-in & load cloud snapshot
     const existingRes = await supabaseRequest(
@@ -99,6 +122,7 @@ module.exports = async function handler(req, res) {
     );
 
     if (!existingRes.notConfigured && existingRes.ok && Array.isArray(existingRes.data) && existingRes.data.length > 0) {
+      isNewUser = false;
       const existingRow = existingRes.data[0];
       if (!requestedOptIn && existingRow.marketing_opt_in) {
         finalMarketingOptIn = true;
@@ -125,14 +149,41 @@ module.exports = async function handler(req, res) {
       upsertBody.marketing_opt_in_at = nowIso;
     }
 
-    const upsertRes = await supabaseRequest(
+    const withAttrBody = isNewUser && incomingAttr
+      ? {
+          ...upsertBody,
+          utm_source: incomingAttr.utmSource,
+          utm_medium: incomingAttr.utmMedium,
+          utm_campaign: incomingAttr.utmCampaign,
+          referrer_host: incomingAttr.referrerHost
+        }
+      : upsertBody;
+
+    let upsertRes = await supabaseRequest(
       'lexorift_users?on_conflict=google_sub',
       {
         method: 'POST',
         prefer: 'resolution=merge-duplicates,return=representation',
-        body: upsertBody
+        body: withAttrBody
       }
     );
+
+    // Zero-downtime fallback if SQL attribution migration has not been executed yet
+    if (
+      withAttrBody !== upsertBody &&
+      !upsertRes.notConfigured &&
+      !upsertRes.ok &&
+      isMissingColumnError(upsertRes.data)
+    ) {
+      upsertRes = await supabaseRequest(
+        'lexorift_users?on_conflict=google_sub',
+        {
+          method: 'POST',
+          prefer: 'resolution=merge-duplicates,return=representation',
+          body: upsertBody
+        }
+      );
+    }
 
     if (!upsertRes.notConfigured && !upsertRes.ok) {
       const dbErr = upsertRes.data && typeof upsertRes.data === 'object'

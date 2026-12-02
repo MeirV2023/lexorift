@@ -5,7 +5,11 @@
 // ============================================================================
 
 import { bus } from '../core/events.js';
-import { pushAnalyticsEvent } from '../core/utils.js';
+import {
+  getAttributionSummary,
+  getLastAuthTrigger,
+  trackFunnelEvent
+} from './analytics-service.js';
 import {
   AUTH_PROFILE_KEY,
   COOKIE_CONSENT_KEY,
@@ -209,7 +213,8 @@ export function buildLocalCloudSnapshot() {
     settings,
     learnedWords: Array.from(learnedWordsSet),
     pinnedWords: Object.fromEntries(pinnedWordsMap.entries()),
-    dailyProgress
+    dailyProgress,
+    attribution: getAttributionSummary()
   };
 
   let userDecks = Array.isArray(state.userCourses) ? state.userCourses.slice() : [];
@@ -225,11 +230,16 @@ export function buildLocalCloudSnapshot() {
 export async function completeGoogleSignIn(credential, marketingOptIn = false) {
   if (!credential) return { ok: false, error: 'MISSING_CREDENTIAL' };
 
+  const attribution = getAttributionSummary();
   const resp = await fetch('/api/auth-google', {
     method: 'POST',
     credentials: 'same-origin',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ credential, marketingOptIn: Boolean(marketingOptIn) })
+    body: JSON.stringify({
+      credential,
+      marketingOptIn: Boolean(marketingOptIn),
+      attribution
+    })
   });
 
   const data = await resp.json().catch(() => ({}));
@@ -248,9 +258,10 @@ export async function completeGoogleSignIn(credential, marketingOptIn = false) {
   }
 
   await syncAuthCloudNow({ silent: true, marketingOptIn: profile.marketingOptIn });
-  pushAnalyticsEvent('lexorift_google_signin', {
+  trackFunnelEvent('lexorift_google_signin', {
     cloud_synced: Boolean(profile.cloudSynced),
-    marketing_opt_in: Boolean(profile.marketingOptIn)
+    marketing_opt_in: Boolean(profile.marketingOptIn),
+    auth_trigger: getLastAuthTrigger()
   });
   bus.emit('auth:changed', { user: state.authUser });
   return { ok: true, user: state.authUser };

@@ -1,9 +1,44 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>LEXORIFT — Космический языковой шутер (DE · EN · ES · RU · UK · TR · HE · AR | Anki .apkg)</title>
+  <title>LEXORIFT — Space Vocabulary Arcade | Anki (.apkg) + FSRS-5 + Studio Voice</title>
+  <meta name="description" content="Turn your Anki (.apkg) decks and 40 A1–B2 courses into a 60 FPS space vocabulary shooter with real FSRS-5 spaced repetition, color-coded articles &amp; studio AI pronunciation. 8 languages, free in browser, no signup required." />
+  <meta name="theme-color" content="#050b18" />
+  <link rel="canonical" href="https://www.lexorift.com/" />
+  <!-- Open Graph / Social Link Preview (Reddit, Discord, Telegram, WhatsApp, LinkedIn) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LEXORIFT" />
+  <meta property="og:url" content="https://www.lexorift.com/" />
+  <meta property="og:title" content="LEXORIFT — Play Your Anki (.apkg) Decks &amp; A1–B2 Vocab as a Space Shooter" />
+  <meta property="og:description" content="Shoot down falling words across 8 languages (DE · EN · ES · RU · UK · TR · HE · AR) with real FSRS-5 memory scheduling, color-coded articles, 6 unlockable sci-fi weapons &amp; studio voice. Free in browser." />
+  <meta property="og:image" content="https://www.lexorift.com/image/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="LEXORIFT Space Vocabulary Arcade — Anki .apkg + FSRS-5 + 8 Languages" />
+  <!-- Twitter / X Large Preview Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LEXORIFT — Space Vocabulary Arcade for Anki (.apkg) &amp; A1–B2 Courses" />
+  <meta name="twitter:description" content="Real FSRS-5 spaced repetition + local Anki .apkg import + studio pronunciation + 6 sci-fi weapons. Play free in browser, no signup needed." />
+  <meta name="twitter:image" content="https://www.lexorift.com/image/og-preview.png" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "LEXORIFT",
+      "url": "https://www.lexorift.com/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web Browser",
+      "description": "Browser-based space vocabulary shooter with real FSRS-5 spaced repetition, client-side Anki (.apkg) import, 40 A1-B2 courses across 8 languages, and studio AI pronunciation.",
+      "inLanguage": ["en", "de", "ru", "es", "uk", "tr", "he", "ar"],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      }
+    }
+  </script>
   <!-- Google Consent Mode v2 (EU GDPR default: denied until opt-in) + Google Tag Manager (GTM-MBQSG95C) -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -74,11 +109,13 @@
   <link rel="modulepreload" href="src/data/survey-content.js" />
   <link rel="modulepreload" href="src/data/onboarding-content.js" />
   <link rel="modulepreload" href="src/anki/index.js" />
+  <link rel="modulepreload" href="src/services/analytics-service.js" />
   <link rel="modulepreload" href="src/services/sound-engine.js" />
   <link rel="modulepreload" href="src/services/tts-service.js" />
   <link rel="modulepreload" href="src/state/store.js" />
   <link rel="modulepreload" href="src/domain/catalog-service.js" />
   <link rel="modulepreload" href="src/ui/dom.js" />
+  <link rel="modulepreload" href="src/ui/auth-nudge.js" />
   <link rel="modulepreload" href="src/ui/hud-widgets.js" />
   <link rel="modulepreload" href="src/ui/navigation-i18n.js" />
   <link rel="modulepreload" href="src/ui/decks-page.js" />
@@ -2015,6 +2052,8 @@
           </div>
         </div>
       </div>
+
+      <div class="ov-auth-nudge hidden" id="overlayAuthNudge" role="region" aria-label="Save progress in cloud"></div>
 
       <details class="words-accordion" id="overlayWordsAccordion">
         <summary id="overlayWordsHeader">📋 Посмотреть слова этого урока (12)</summary>

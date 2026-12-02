@@ -82,6 +82,13 @@ import {
   updateAuthNavButton
 } from './ui/auth-page.js';
 import {
+  bindAuthNudgeEvents,
+  hideAllAuthNudges,
+  markRecentUnlockedWeapon,
+  renderOverlayAuthNudge,
+  showFloatingAuthNudge
+} from './ui/auth-nudge.js';
+import {
   openBlogPage,
   renderBlogPage,
   bindBlogPageEvents
@@ -97,6 +104,10 @@ import {
   renderOnboardingWizard,
   bindOnboardingWizardEvents
 } from './ui/onboarding-wizard.js';
+import {
+  captureLandingAttribution,
+  trackFunnelEvent
+} from './services/analytics-service.js';
 import {
   fetchAuthRuntimeConfig,
   scheduleAuthCloudSync
@@ -145,6 +156,8 @@ registerActions({
   renderAboutPage,
   openAuthPage,
   renderAuthPage,
+  renderOverlayAuthNudge,
+  showFloatingAuthNudge,
   openBlogPage,
   renderBlogPage,
   openSurveyPage,
@@ -178,13 +191,22 @@ bus.on('pins:changed', () => {
   }
 });
 
-bus.on('learned:updated', ({ alreadyKnown } = {}) => {
+bus.on('learned:updated', ({ alreadyKnown, newlyUnlocked } = {}) => {
   scheduleAuthCloudSync();
   if (alreadyKnown) {
     updateTodayLearnedUI();
     renderHomeDashboardWidgets();
     if (state.homeSubView === 'decks') renderDecksPage();
     return;
+  }
+  if (newlyUnlocked) {
+    markRecentUnlockedWeapon(newlyUnlocked);
+    trackFunnelEvent('lexorift_weapon_unlocked', {
+      weapon_id: newlyUnlocked.id || '',
+      unlock_words: newlyUnlocked.unlockWords || 0,
+      target_lang: state.targetLang,
+      is_guest: !state.authUser
+    });
   }
   renderWeaponSelectors();
   updateLearnedProgressUI();
@@ -210,6 +232,16 @@ bus.on('tts:status', () => {
   onTtsStatusChanged();
 });
 
+bus.on('tts:quota_exceeded', ({ tier } = {}) => {
+  trackFunnelEvent('lexorift_tts_quota_hit', {
+    tier: tier || 'guest',
+    target_lang: state.targetLang
+  });
+  if (!state.authUser && (tier || 'guest') === 'guest') {
+    showFloatingAuthNudge('tts_quota');
+  }
+});
+
 bus.on('fsrs:changed', () => {
   scheduleAuthCloudSync();
   renderHomeDashboardWidgets();
@@ -227,18 +259,25 @@ bus.on('fsrs:changed', () => {
 bus.on('auth:changed', () => {
   updateAuthNavButton();
   renderHomeDashboardWidgets();
+  if (state.authUser) {
+    hideAllAuthNudges();
+  } else {
+    renderOverlayAuthNudge();
+  }
   if (state.homeSubView === 'auth') {
     renderAuthPage();
   }
 });
 
 // 4. Подключаем обработчики событий всех независимых контроллеров
+captureLandingAttribution();
 bindGameplayEvents();
 bindDecksPageEvents();
 bindModalEvents();
 bindAdminStudioEvents();
 bindAboutPageEvents();
 bindAuthPageEvents();
+bindAuthNudgeEvents();
 bindBlogPageEvents();
 bindSurveyPageEvents();
 bindOnboardingWizardEvents();

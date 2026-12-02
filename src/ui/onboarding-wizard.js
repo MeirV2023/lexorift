@@ -4,6 +4,7 @@ import { saveSettingsPatch } from '../core/storage.js';
 import { escapeHtml } from '../core/utils.js';
 import { ALL_LANG_CODES, TARGET_LANG_META } from '../config/constants.js';
 import { ONBOARDING_LEVEL_META, getOnboardingContent } from '../data/onboarding-content.js';
+import { trackFunnelEvent } from '../services/analytics-service.js';
 import { sound } from '../services/sound-engine.js';
 import {
   getLocalizedField,
@@ -215,6 +216,17 @@ export function closeOnboardingWizard({ markDone = true, launchGame = false, app
     state.onboardingDone = true;
     saveSettingsPatch({ onboardingDone: true });
   }
+
+  trackFunnelEvent(
+    launchGame ? 'lexorift_onboarding_complete' : 'lexorift_onboarding_skip',
+    {
+      native_lang: _draft.nativeLang || state.nativeLang,
+      target_lang: _draft.targetLang || state.targetLang,
+      level: _draft.level || state.homeLevelFilter,
+      step_reached: _draft.step || 1,
+      launched_game: Boolean(launchGame)
+    }
+  );
 
   document.body.classList.remove('onboarding-active');
   if (onboardingOverlay) {

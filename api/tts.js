@@ -5,6 +5,7 @@
  * Default studio male narrator voice: Charon (24 kHz WAV)
  */
 
+const crypto = require('crypto');
 const {
   handleOptionsCors,
   setNoStore,
@@ -16,6 +17,10 @@ const {
   postGeminiInteraction
 } = require('./_lib/gemini');
 const {
+  getSessionFromRequest,
+  parseCookies
+} = require('./_lib/auth-session');
+const {
   STORAGE_CACHE_VERSION,
   buildTtsObjectPath,
   readTtsFromStorage,
@@ -25,6 +30,10 @@ const {
 const FAST_MODEL = 'gemini-3.8-flash-lite-tts';
 const HQ_MODEL = 'gemini-3.8-flash-tts';
 const DEFAULT_VOICE = 'Charon';
+const TTS_QUOTA_COOKIE = 'lexorift_tts_q';
+const DAILY_GUEST_UNCACHED_LIMIT = Math.max(10, Number(process.env.TTS_DAILY_GUEST_LIMIT || 40));
+const DAILY_ACCOUNT_UNCACHED_LIMIT = Math.max(40, Number(process.env.TTS_DAILY_ACCOUNT_LIMIT || 160));
+const uncachedQuotaByActor = new Map();
 
 const ALLOWED_MODELS = new Set([
   FAST_MODEL,
@@ -65,8 +74,103 @@ function isRetryableStatus(status) {
   return status === 429 || status === 500 || status === 502 || status === 503 || status === 504;
 }
 
-function sendAudioResponse(res, { req, headerKey, serverKey, buffer, mimeType, model, voice, cacheTag }) {
-  if (req.method === 'GET' && !headerKey && (serverKey || cacheTag === 'HIT-SUPABASE')) {
+function getUtcDayKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function getQuotaSecret(serverKey) {
+  const seed = String(process.env.AUTH_SESSION_SECRET || serverKey || 'lexorift_tts_quota_v1');
+  return crypto.createHash('sha256').update(seed).digest('hex');
+}
+
+function extractClientIp(req) {
+  const xff = req && req.headers ? String(req.headers['x-forwarded-for'] || '') : '';
+  if (xff) return xff.split(',')[0].trim().slice(0, 64);
+  const xri = req && req.headers ? String(req.headers['x-real-ip'] || '') : '';
+  if (xri) return xri.trim().slice(0, 64);
+  return 'unknown';
+}
+
+function signQuotaCookie(dayKey, count, secret) {
+  const payload = `${dayKey}.${count}`;
+  const sig = crypto.createHmac('sha256', secret).update(payload).digest('base64url').slice(0, 22);
+  return `${payload}.${sig}`;
+}
+
+function readSignedQuotaCookie(req, dayKey, secret) {
+  const cookies = parseCookies(req);
+  const raw = cookies[TTS_QUOTA_COOKIE];
+  if (!raw || typeof raw !== 'string') return 0;
+  const parts = raw.split('.');
+  if (parts.length !== 3) return 0;
+  const [cDay, cNum, cSig] = parts;
+  if (cDay !== dayKey) return 0;
+  const count = Number(cNum);
+  if (!Number.isFinite(count) || count < 0 || count > 50000) return 0;
+  const expected = signQuotaCookie(dayKey, count, secret).split('.')[2];
+  try {
+    const a = Buffer.from(cSig);
+    const b = Buffer.from(expected);
+    if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return 0;
+  } catch (_) {
+    return 0;
+  }
+  return Math.floor(count);
+}
+
+function checkUncachedTtsQuota(req, serverKey) {
+  const dayKey = getUtcDayKey();
+  const session = getSessionFromRequest(req);
+  const isAccount = Boolean(session && session.sub);
+  const tier = isAccount ? 'account' : 'guest';
+  const limit = isAccount ? DAILY_ACCOUNT_UNCACHED_LIMIT : DAILY_GUEST_UNCACHED_LIMIT;
+  const secret = getQuotaSecret(serverKey);
+
+  const actorRaw = isAccount ? `u:${session.sub}` : `ip:${extractClientIp(req)}`;
+  const actorKey = `${dayKey}:${crypto.createHash('sha256').update(actorRaw).digest('hex').slice(0, 16)}`;
+
+  // Prune stale days if warm instance lived > 24h
+  if (uncachedQuotaByActor.size > 4000) {
+    for (const k of uncachedQuotaByActor.keys()) {
+      if (!k.startsWith(dayKey)) uncachedQuotaByActor.delete(k);
+    }
+  }
+
+  const memCount = uncachedQuotaByActor.get(actorKey) || 0;
+  const cookieCount = readSignedQuotaCookie(req, dayKey, secret);
+  const used = Math.max(memCount, cookieCount);
+
+  return {
+    allowed: used < limit,
+    tier,
+    limit,
+    used,
+    remaining: Math.max(0, limit - used),
+    dayKey,
+    actorKey,
+    secret
+  };
+}
+
+function recordUncachedTtsHit(req, res, quotaState) {
+  if (!quotaState) return;
+  const nextUsed = quotaState.used + 1;
+  uncachedQuotaByActor.set(quotaState.actorKey, nextUsed);
+  const cookieVal = signQuotaCookie(quotaState.dayKey, nextUsed, quotaState.secret);
+  const proto = req && req.headers ? String(req.headers['x-forwarded-proto'] || '') : '';
+  const securePart = proto.toLowerCase().includes('https') ? '; Secure' : '';
+  res.setHeader(
+    'Set-Cookie',
+    `${TTS_QUOTA_COOKIE}=${encodeURIComponent(cookieVal)}; Path=/api/tts; HttpOnly; SameSite=Lax; Max-Age=86400${securePart}`
+  );
+  res.setHeader('X-TTS-Quota-Tier', quotaState.tier);
+  res.setHeader('X-TTS-Quota-Remaining', String(Math.max(0, quotaState.limit - nextUsed)));
+}
+
+function sendAudioResponse(res, { req, headerKey, serverKey, buffer, mimeType, model, voice, cacheTag, hasQuotaCookie = false }) {
+  // Never mark responses carrying Set-Cookie as publicly CDN-cacheable;
+  // HIT-SUPABASE responses carry no cookies and get permanent Edge CDN caching.
+  if (req.method === 'GET' && !headerKey && !hasQuotaCookie && (serverKey || cacheTag === 'HIT-SUPABASE')) {
     res.setHeader('Cache-Control', 'public, max-age=31536000, s-maxage=31536000, stale-while-revalidate=86400, immutable');
   } else {
     res.setHeader('Cache-Control', 'private, max-age=86400');
@@ -203,6 +307,25 @@ module.exports = async function handler(req, res) {
     });
   }
 
+  // 1.5 Daily cost shield for uncached syntheses on server GEMINI_API_KEY
+  // Built-in cached words (HIT-SUPABASE) & user BYOK keys are always unlimited.
+  let quotaState = null;
+  if (!headerKey && serverKey) {
+    quotaState = checkUncachedTtsQuota(req, serverKey);
+    if (!quotaState.allowed) {
+      setNoStore(res);
+      res.setHeader('X-TTS-Quota', 'exceeded');
+      res.setHeader('X-TTS-Quota-Tier', quotaState.tier);
+      res.setHeader('X-TTS-Quota-Remaining', '0');
+      return res.status(429).json({
+        error: 'TTS_DAILY_QUOTA_EXCEEDED',
+        tier: quotaState.tier,
+        limit: quotaState.limit,
+        resetUtc: `${quotaState.dayKey}T23:59:59Z`
+      });
+    }
+  }
+
   // 2. Synthesize via Gemini 3.8 TTS (primary + automatic failover)
   const now = Date.now();
   const primaryCooled = (modelCooldownUntil.get(preferredModel) || 0) > now;
@@ -235,6 +358,10 @@ module.exports = async function handler(req, res) {
             : `MISS-${saved.reason || 'skip'}`;
         }
 
+        if (quotaState) {
+          recordUncachedTtsHit(req, res, quotaState);
+        }
+
         return sendAudioResponse(res, {
           req,
           headerKey,
@@ -243,7 +370,8 @@ module.exports = async function handler(req, res) {
           mimeType: result.mimeType,
           model: result.model,
           voice,
-          cacheTag
+          cacheTag,
+          hasQuotaCookie: Boolean(quotaState)
         });
       }
 

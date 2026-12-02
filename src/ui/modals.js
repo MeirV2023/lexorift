@@ -4,6 +4,7 @@ import { escapeHtml } from '../core/utils.js';
 import { TARGET_LANG_META } from '../config/constants.js';
 import { WEAPONS } from '../config/weapons.js';
 import { AnkiImporter } from '../anki/index.js';
+import { trackFunnelEvent } from '../services/analytics-service.js';
 import { sound } from '../services/sound-engine.js';
 import { ttsManager } from '../services/tts-service.js';
 import {
@@ -303,6 +304,15 @@ export async function finalizeAndLaunchUserCourse(userCourse, openOnDecksPage = 
   state.userCourses = [userCourse, ...state.userCourses.filter(c => c.id !== userCourse.id)];
   customWordsDialog.close();
 
+  const totalImportedWords = getAllWordsInCourse(userCourse).length;
+  const importedTitle = (userCourse.titles && (userCourse.titles[state.nativeLang] || userCourse.titles.en || userCourse.titles.ru)) || 'Anki Deck';
+  trackFunnelEvent('lexorift_anki_import', {
+    origin_type: userCourse.originType || 'custom',
+    target_lang: userCourse.targetLang || state.targetLang,
+    word_count: totalImportedWords,
+    is_guest: !state.authUser
+  });
+
   if (state.targetLang !== userCourse.targetLang) {
     actions.setTargetLanguage(userCourse.targetLang);
   }
@@ -315,6 +325,9 @@ export async function finalizeAndLaunchUserCourse(userCourse, openOnDecksPage = 
       navMode: 'decks',
       openCourseId: userCourse.id
     });
+    if (!state.authUser) {
+      actions.showFloatingAuthNudge('anki_import', { deckTitle: importedTitle });
+    }
     return;
   }
 
@@ -322,6 +335,9 @@ export async function finalizeAndLaunchUserCourse(userCourse, openOnDecksPage = 
     launchFromTitleScreen();
   } else {
     startLevelNow();
+  }
+  if (!state.authUser) {
+    actions.showFloatingAuthNudge('anki_import', { deckTitle: importedTitle });
   }
 }
 

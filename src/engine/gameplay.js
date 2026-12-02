@@ -1,9 +1,10 @@
 // Боевой цикл 60 FPS, физика раунда, экранная клавиатура и блиц-опрос после урока (SRP)
 import { actions } from '../core/events.js';
 import { saveSettingsPatch } from '../core/storage.js';
-import { allocateEntityId, escapeHtml, pushAnalyticsEvent, shuffleArray } from '../core/utils.js';
+import { allocateEntityId, escapeHtml, shuffleArray } from '../core/utils.js';
 import { KEYBOARD_LAYOUTS, TARGET_LANG_META, getArticleStyle } from '../config/constants.js';
 import { WEAPONS } from '../config/weapons.js';
+import { trackFunnelEvent } from '../services/analytics-service.js';
 import { sound } from '../services/sound-engine.js';
 import { ttsManager } from '../services/tts-service.js';
 import {
@@ -585,6 +586,7 @@ export function refreshOverlayContent() {
   renderWordsPreviewList(previewWords, overlayWordsPreview, {
     interactiveSelfCheck: state.overlayMode === 'complete' || state.overlaySelfCheckMode
   });
+  actions.renderOverlayAuthNudge();
 }
 
 export function renderWordsPreviewList(wordsArray, container, options = {}) {
@@ -776,12 +778,15 @@ export function startLevelNow(customWordPool = null, customTitle = '') {
   state.wordQueue = finalPool.slice();
   state.totalWordsInLevel = state.wordQueue.length;
   state.wordsDestroyedInLevel = 0;
-  pushAnalyticsEvent('lexorift_lesson_start', {
+  trackFunnelEvent('lexorift_lesson_start', {
     target_lang: state.targetLang,
+    native_lang: state.nativeLang,
     course_id: course.id || '',
     lesson_id: lesson.id || '',
     words_count: state.totalWordsInLevel,
-    is_custom_drill: Boolean(customWordPool)
+    is_custom_drill: Boolean(customWordPool),
+    is_anki: Boolean(course.originType === 'anki'),
+    is_guest: !state.authUser
   });
   state.activeWords = [];
   state.lockedWordId = null;
@@ -1295,12 +1300,15 @@ export function completeLevel() {
   renderLevelSidebar();
   startPostLevelQuiz(state.currentRoundPool, 'quick');
   refreshOverlayContent();
-  pushAnalyticsEvent('lexorift_lesson_complete', {
+  trackFunnelEvent('lexorift_lesson_complete', {
     target_lang: state.targetLang,
+    native_lang: state.nativeLang,
     course_id: state.activeCourseId || '',
     lesson_id: lesson ? (lesson.id || '') : '',
     score: state.score,
-    words_total: state.totalWordsInLevel
+    words_total: state.totalWordsInLevel,
+    learned_count: learnedWordsSet.size,
+    is_guest: !state.authUser
   });
   centerOverlay.classList.remove('hidden');
 }

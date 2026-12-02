@@ -9,6 +9,8 @@ export const DAILY_PROGRESS_KEY = 'lexorift_daily_progress_v1';
 export const FSRS_STORAGE_KEY = 'lexorift_fsrs_cards_v1';
 export const COOKIE_CONSENT_KEY = 'lexorift_cookie_consent_v1';
 export const AUTH_PROFILE_KEY = 'lexorift_auth_profile_v1';
+export const ATTRIBUTION_STORAGE_KEY = 'lexorift_attribution_v1';
+export const AUTH_NUDGE_STORAGE_KEY = 'lexorift_auth_nudge_v1';
 export const KEY_STORAGE_NAME = 'lexorift_gemini_api_key';
 
 export function getLocalIsoDateString(dateObj = new Date()) {

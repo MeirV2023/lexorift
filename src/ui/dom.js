@@ -109,6 +109,7 @@ export const overlayLessonStepper = document.getElementById('overlayLessonSteppe
 export const overlayWeaponTitle = document.getElementById('overlayWeaponTitle');
 export const overlayLearnedPill = document.getElementById('overlayLearnedPill');
 export const overlayWeaponRow = document.getElementById('overlayWeaponRow');
+export const overlayAuthNudge = document.getElementById('overlayAuthNudge');
 export const overlayWordsAccordion = document.getElementById('overlayWordsAccordion');
 export const overlayWordsHeader = document.getElementById('overlayWordsHeader');
 export const overlayWordsToolbar = document.getElementById('overlayWordsToolbar');

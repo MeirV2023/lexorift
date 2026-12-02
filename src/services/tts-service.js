@@ -236,7 +236,7 @@ export class GeminiTTSManager {
 
       for (let attempt = 0; attempt < maxAttempts; attempt++) {
         try {
-          const res = await fetch(url, { method: 'GET' });
+          const res = await fetch(url, { method: 'GET', credentials: 'same-origin' });
           if (res.ok) {
             const ct = (res.headers.get('content-type') || '').toLowerCase();
             if (ct.startsWith('audio/') || ct.includes('octet-stream')) {
@@ -265,6 +265,13 @@ export class GeminiTTSManager {
           }
 
           if (res.status === 429) {
+            const quotaHeader = (res.headers.get('x-tts-quota') || '').toLowerCase();
+            if (quotaHeader === 'exceeded') {
+              const tier = (res.headers.get('x-tts-quota-tier') || 'guest').toLowerCase();
+              this.prefetchPausedUntil = Date.now() + 30000;
+              bus.emit('tts:quota_exceeded', { tier });
+              break;
+            }
             this.prefetchPausedUntil = Date.now() + 15000;
             break;
           }
