@@ -1971,7 +1971,13 @@
                   <span id="quizHeaderTitle">Быстрый блиц</span>
                   <span class="quiz-score-pill" id="quizScoreText">1/3</span>
                 </div>
-                <div class="quiz-progress-dots" id="quizProgressDots" aria-hidden="true"></div>
+                <div class="quiz-header-right">
+                  <div class="quiz-mode-switch" id="quizModeSwitch" role="group" aria-label="Режим проверки">
+                    <button type="button" class="quiz-mode-btn active" id="btnQuizModeQuick" data-quiz-mode="quick">3 сл.</button>
+                    <button type="button" class="quiz-mode-btn" id="btnQuizModeAll" data-quiz-mode="all">Все</button>
+                  </div>
+                  <div class="quiz-progress-dots" id="quizProgressDots" aria-hidden="true"></div>
+                </div>
               </div>
 
               <div class="quiz-word-row">
@@ -2010,6 +2016,16 @@
         </div>
       </div>
 
+      <details class="words-accordion" id="overlayWordsAccordion">
+        <summary id="overlayWordsHeader">📋 Посмотреть слова этого урока (12)</summary>
+        <div class="ov-words-toolbar" id="overlayWordsToolbar">
+          <button type="button" class="ov-selfcheck-btn" id="btnToggleWordsSelfCheck">🙈 Проверить себя (скрыть переводы)</button>
+          <span class="ov-selfcheck-progress hidden" id="overlaySelfCheckProgress">✅ 0/12</span>
+          <button type="button" class="ov-full-blitz-btn" id="btnStartFullBlitzFromWords" style="display: none;">🧠 Проверить все слова</button>
+        </div>
+        <div class="overlay-Words-preview scrollable" id="overlayWordsPreview"></div>
+      </details>
+
       <div class="overlay-footer-bar">
         <div class="overlay-arsenal-box">
           <div class="arsenal-header-left">
@@ -2044,11 +2060,6 @@
           </button>
         </div>
       </div>
-
-      <details class="words-accordion">
-        <summary id="overlayWordsHeader">📋 Посмотреть слова этого урока (12)</summary>
-        <div class="overlay-Words-preview scrollable" id="overlayWordsPreview"></div>
-      </details>
     </div>
   </section>
 

@@ -2417,6 +2417,26 @@ html[lang="ar"] .mob-lang-picker-title,
   .overlay-card.mode-complete .ov-review-actions {
     grid-template-columns: 1fr;
   }
+
+  .overlay-card.mode-complete .words-accordion {
+    padding: 10px 10px 12px;
+  }
+
+  .overlay-card.mode-complete .overlay-Words-preview {
+    grid-template-columns: 1fr;
+    max-height: 250px;
+  }
+
+  .ov-words-toolbar {
+    gap: 6px;
+  }
+
+  .ov-selfcheck-btn,
+  .ov-full-blitz-btn {
+    width: 100%;
+    justify-content: center;
+    margin-inline-start: 0;
+  }
 }
 
 /* Защита для сверхузких телефонов (320px–370px): ни один элемент шапки не вылезает */

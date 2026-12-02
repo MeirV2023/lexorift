@@ -155,6 +155,9 @@ export const state = {
   gameOver: false,
   overlayMode: 'pause', // 'intro' | 'complete' | 'gameover' | 'pause'
   activeQuiz: null,
+  overlaySelfCheckMode: false,
+  overlaySelfCheckRevealed: new Set(),
+  overlaySelfCheckKnown: new Set(),
 
   // Два независимых языковых фильтра (8 языков в обе стороны)
   targetLang: initialTargetLang,

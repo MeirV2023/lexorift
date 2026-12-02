@@ -109,7 +109,12 @@ export const overlayLessonStepper = document.getElementById('overlayLessonSteppe
 export const overlayWeaponTitle = document.getElementById('overlayWeaponTitle');
 export const overlayLearnedPill = document.getElementById('overlayLearnedPill');
 export const overlayWeaponRow = document.getElementById('overlayWeaponRow');
+export const overlayWordsAccordion = document.getElementById('overlayWordsAccordion');
 export const overlayWordsHeader = document.getElementById('overlayWordsHeader');
+export const overlayWordsToolbar = document.getElementById('overlayWordsToolbar');
+export const btnToggleWordsSelfCheck = document.getElementById('btnToggleWordsSelfCheck');
+export const overlaySelfCheckProgress = document.getElementById('overlaySelfCheckProgress');
+export const btnStartFullBlitzFromWords = document.getElementById('btnStartFullBlitzFromWords');
 export const overlayWordsPreview = document.getElementById('overlayWordsPreview');
 export const btnStartLevel = document.getElementById('btnStartLevel');
 export const labelBtnStartLevel = document.getElementById('labelBtnStartLevel');
@@ -127,6 +132,9 @@ export const labelOverlayBackMenu = document.getElementById('labelOverlayBackMen
 export const levelQuizBox = document.getElementById('levelQuizBox');
 export const quizHeaderTitle = document.getElementById('quizHeaderTitle');
 export const quizScoreText = document.getElementById('quizScoreText');
+export const quizModeSwitch = document.getElementById('quizModeSwitch');
+export const btnQuizModeQuick = document.getElementById('btnQuizModeQuick');
+export const btnQuizModeAll = document.getElementById('btnQuizModeAll');
 export const quizProgressDots = document.getElementById('quizProgressDots');
 export const btnQuizSpeak = document.getElementById('btnQuizSpeak');
 export const quizQuestionWord = document.getElementById('quizQuestionWord');
@@ -745,7 +753,12 @@ export const dom = {
   overlayWeaponTitle,
   overlayLearnedPill,
   overlayWeaponRow,
+  overlayWordsAccordion,
   overlayWordsHeader,
+  overlayWordsToolbar,
+  btnToggleWordsSelfCheck,
+  overlaySelfCheckProgress,
+  btnStartFullBlitzFromWords,
   overlayWordsPreview,
   btnStartLevel,
   labelBtnStartLevel,
@@ -762,6 +775,9 @@ export const dom = {
   levelQuizBox,
   quizHeaderTitle,
   quizScoreText,
+  quizModeSwitch,
+  btnQuizModeQuick,
+  btnQuizModeAll,
   quizProgressDots,
   btnQuizSpeak,
   quizQuestionWord,

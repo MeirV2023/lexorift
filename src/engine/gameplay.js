@@ -58,11 +58,15 @@ import {
   btnPracticePinned,
   btnPromoWeaponCycle,
   btnQuickLevels,
+  btnQuizModeAll,
+  btnQuizModeQuick,
   btnQuizSpeak,
   btnSpeedMode,
+  btnStartFullBlitzFromWords,
   btnStartLevel,
   btnTitleSpeed,
   btnToggleDesktopKbd,
+  btnToggleWordsSelfCheck,
   btnWeaponMode,
   canvas,
   centerOverlay,
@@ -96,11 +100,15 @@ import {
   overlayLessonPillLabel,
   overlayLessonStepper,
   overlayOriginBadge,
+  overlaySelfCheckProgress,
   overlayTitle,
   overlayWeaponTitle,
+  overlayWordsAccordion,
   overlayWordsHeader,
   overlayWordsPreview,
+  overlayWordsToolbar,
   quizHeaderTitle,
+  quizModeSwitch,
   quizOptionsGrid,
   quizProgressDots,
   quizQuestionWord,
@@ -239,6 +247,9 @@ export function selectCourseLesson(courseId, moduleIndex, lessonIndex, showIntro
   state.activeWords = [];
   state.lockedWordId = null;
   state.lastKilledPreview = null;
+  state.overlaySelfCheckMode = false;
+  state.overlaySelfCheckRevealed.clear();
+  state.overlaySelfCheckKnown.clear();
   state.lasers = [];
   state.missiles = [];
 
@@ -324,25 +335,108 @@ function renderOverlayLessonStepper(course, mod) {
   });
 }
 
+function dedupeWordsByRaw(wordsArray) {
+  const seen = new Set();
+  const out = [];
+  for (const w of (wordsArray || [])) {
+    if (!w) continue;
+    const key = String(w.raw || w.word || '').trim().toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(w);
+  }
+  return out;
+}
+
+function syncOverlaySelfCheckToolbar(wordsArray) {
+  const tr = t();
+  const list = dedupeWordsByRaw(wordsArray);
+  const total = list.length;
+  const isComplete = state.overlayMode === 'complete';
+
+  if (overlayWordsToolbar) {
+    overlayWordsToolbar.style.display = total > 0 ? 'flex' : 'none';
+  }
+  if (btnToggleWordsSelfCheck) {
+    btnToggleWordsSelfCheck.classList.toggle('active', state.overlaySelfCheckMode);
+    btnToggleWordsSelfCheck.setAttribute('aria-pressed', state.overlaySelfCheckMode ? 'true' : 'false');
+    btnToggleWordsSelfCheck.textContent = state.overlaySelfCheckMode
+      ? tr.ovSelfCheckShowBtn
+      : tr.ovSelfCheckHideBtn;
+  }
+  if (overlaySelfCheckProgress) {
+    const knownCount = list.reduce((acc, item) => {
+      const k = String(item.raw || item.word || '').trim().toLowerCase();
+      return acc + (state.overlaySelfCheckKnown.has(k) ? 1 : 0);
+    }, 0);
+    const showProgress = isComplete && (state.overlaySelfCheckMode || knownCount > 0);
+    overlaySelfCheckProgress.classList.toggle('hidden', !showProgress);
+    if (showProgress) {
+      overlaySelfCheckProgress.textContent = tr.ovSelfCheckProgress(knownCount, total);
+    }
+  }
+  if (btnStartFullBlitzFromWords) {
+    const langWords = getAllWordsInTargetLang(state.targetLang);
+    const canQuizAll = isComplete && total >= 3 && langWords.length >= 4;
+    btnStartFullBlitzFromWords.style.display = canQuizAll ? 'inline-flex' : 'none';
+    if (canQuizAll) {
+      btnStartFullBlitzFromWords.textContent = tr.ovQuizStartAllBtn(total);
+    }
+  }
+}
+
 function syncQuizProgressUI() {
   const quiz = state.activeQuiz;
+  const tr = t();
+  if (quizModeSwitch) {
+    const poolCount = quiz && Array.isArray(quiz.pool) ? quiz.pool.length : 0;
+    const showSwitch = Boolean(quiz && poolCount > 3);
+    quizModeSwitch.style.display = showSwitch ? 'inline-flex' : 'none';
+    if (showSwitch) {
+      if (btnQuizModeQuick) {
+        btnQuizModeQuick.textContent = tr.ovQuizModeQuick;
+        btnQuizModeQuick.classList.toggle('active', quiz.mode !== 'all');
+      }
+      if (btnQuizModeAll) {
+        btnQuizModeAll.textContent = tr.ovQuizModeAll(poolCount);
+        btnQuizModeAll.classList.toggle('active', quiz.mode === 'all');
+      }
+    }
+  }
   if (quizProgressDots) {
     quizProgressDots.innerHTML = '';
     if (quiz && Array.isArray(quiz.questions)) {
       const total = quiz.questions.length;
-      for (let i = 0; i < total; i++) {
-        const res = quiz.results && quiz.results[i];
-        const dot = document.createElement('span');
-        dot.className = 'quiz-dot' +
-          (res === 'ok' ? ' is-ok' : '') +
-          (res === 'wrong' ? ' is-wrong' : '') +
-          (!res && i === quiz.qIndex ? ' is-current' : '');
-        quizProgressDots.appendChild(dot);
-        if (i < total - 1) {
-          const line = document.createElement('span');
-          line.className = 'quiz-dot-line' + (res ? ' is-done' : '');
-          quizProgressDots.appendChild(line);
+      if (total <= 6) {
+        quizProgressDots.classList.remove('is-bar-mode');
+        for (let i = 0; i < total; i++) {
+          const res = quiz.results && quiz.results[i];
+          const dot = document.createElement('span');
+          dot.className = 'quiz-dot' +
+            (res === 'ok' ? ' is-ok' : '') +
+            (res === 'wrong' ? ' is-wrong' : '') +
+            (!res && i === quiz.qIndex ? ' is-current' : '');
+          quizProgressDots.appendChild(dot);
+          if (i < total - 1) {
+            const line = document.createElement('span');
+            line.className = 'quiz-dot-line' + (res ? ' is-done' : '');
+            quizProgressDots.appendChild(line);
+          }
         }
+      } else {
+        quizProgressDots.classList.add('is-bar-mode');
+        const segBar = document.createElement('div');
+        segBar.className = 'quiz-seg-bar';
+        for (let i = 0; i < total; i++) {
+          const res = quiz.results && quiz.results[i];
+          const seg = document.createElement('span');
+          seg.className = 'quiz-seg' +
+            (res === 'ok' ? ' is-ok' : '') +
+            (res === 'wrong' ? ' is-wrong' : '') +
+            (!res && i === quiz.qIndex ? ' is-current' : '');
+          segBar.appendChild(seg);
+        }
+        quizProgressDots.appendChild(segBar);
       }
     }
   }
@@ -372,13 +466,17 @@ export function refreshOverlayContent() {
   if (overlayLessonPill) {
     overlayLessonPill.classList.toggle('hidden', state.overlayMode !== 'complete');
   }
+  if (overlayWordsAccordion && state.overlayMode === 'complete') {
+    overlayWordsAccordion.open = true;
+  }
 
   updateOriginBadgeElement(overlayOriginBadge, course);
   const lTitle = state.activeCustomRoundTitle || getLocalizedField(lesson, 'titles');
   const lDesc = getLocalizedField(lesson, 'descriptions');
-  const previewWords = state.currentRoundPool.length > 0 && state.overlayMode !== 'intro'
+  const rawPreviewWords = state.currentRoundPool.length > 0 && state.overlayMode !== 'intro'
     ? state.currentRoundPool
     : resolveLessonBaseWords(course, mod, lesson, state.activeLessonIndex);
+  const previewWords = dedupeWordsByRaw(rawPreviewWords);
 
   const mistakesCount = state.mistakeWordsMap.size;
   if (labelPracticeMistakes) {
@@ -483,56 +581,114 @@ export function refreshOverlayContent() {
     btnNextLevel.style.display = 'none';
   }
 
-  renderWordsPreviewList(previewWords, overlayWordsPreview);
+  syncOverlaySelfCheckToolbar(previewWords);
+  renderWordsPreviewList(previewWords, overlayWordsPreview, {
+    interactiveSelfCheck: state.overlayMode === 'complete' || state.overlaySelfCheckMode
+  });
 }
 
-export function renderWordsPreviewList(wordsArray, container) {
+export function renderWordsPreviewList(wordsArray, container, options = {}) {
   if (!container) return;
+  const prevScrollTop = container.scrollTop;
   container.innerHTML = '';
   const tr = t();
+  const isInteractive = Boolean(options && options.interactiveSelfCheck);
 
   wordsArray.forEach(item => {
+    const wordKey = String(item.raw || item.word || '').trim().toLowerCase();
+    const isKnown = isInteractive && state.overlaySelfCheckKnown.has(wordKey);
+    const isRevealed = !isInteractive || !state.overlaySelfCheckMode || isKnown || state.overlaySelfCheckRevealed.has(wordKey);
+    const hadMistake = isInteractive && state.mistakeWordsMap.has(item.raw);
+
     const div = document.createElement('div');
-    div.className = 'preview-word-item';
+    div.className = 'preview-word-item' +
+      (isKnown ? ' is-known' : '') +
+      (hadMistake ? ' is-mistake' : '') +
+      (!isRevealed ? ' is-hidden-trans' : '');
     div.dataset.art = item.article || '';
     const transText = getWordTranslation(item);
     const dirAttr = isRtlTranslation(item) ? ' dir="rtl"' : ' dir="ltr"';
     const wordDirAttr = isRtlTargetLang(state.targetLang) ? ' dir="rtl"' : ' dir="ltr"';
     const pinned = isEntryPinned(item);
     const fsrsMeta = getFsrsCardMetrics(item, state.targetLang);
-    const fsrsBadgeHtml = fsrsMeta
+    const fsrsBadgeHtml = !isInteractive && fsrsMeta
       ? `<span class="dict-fsrs-badge ${fsrsMeta.isDue ? 'is-due' : 'is-ok'}">FSRS · ${escapeHtml(fsrsMeta.isDue ? (tr.fsrsDueBadge || 'Due') : `${fsrsMeta.retrievabilityPct}% · ${tr.fsrsDaysShort ? tr.fsrsDaysShort(Math.max(1, Math.round(fsrsMeta.stabilityDays))) : `${Math.max(1, Math.round(fsrsMeta.stabilityDays))}d`}`)}</span>`
       : '';
+    const mistakeBadgeHtml = hadMistake
+      ? `<span class="ov-word-mistake-pill">${escapeHtml(tr.ovWordMistakeTag)}</span>`
+      : '';
+    const knowBtnHtml = isInteractive
+      ? `<button type="button" class="word-know-btn${isKnown ? ' is-active' : ''}" title="${escapeHtml(tr.ovSelfCheckKnowTooltip)}" aria-pressed="${isKnown ? 'true' : 'false'}">✓</button>`
+      : '';
+    const transBodyHtml = isRevealed
+      ? `<span class="preview-word-ru"${dirAttr}>${escapeHtml(transText)}</span>`
+      : `<span class="preview-word-reveal-chip">${escapeHtml(tr.ovSelfCheckTapReveal)}</span>`;
 
     div.innerHTML = `
       <div class="preview-word-top">
         <span class="preview-word-de"${wordDirAttr}>${escapeHtml(item.raw)}</span>
-        ${fsrsBadgeHtml}
-        <button type="button" class="pin-star-btn${pinned ? ' pinned' : ''}" title="${escapeHtml(tr.pinTooltip)}">${pinned ? '⭐' : '☆'}</button>
+        <div class="preview-word-actions">
+          ${mistakeBadgeHtml}
+          ${fsrsBadgeHtml}
+          ${knowBtnHtml}
+          <button type="button" class="pin-star-btn${pinned ? ' pinned' : ''}" title="${escapeHtml(tr.pinTooltip)}">${pinned ? '⭐' : '☆'}</button>
+        </div>
       </div>
-      <span class="preview-word-ru"${dirAttr}>${escapeHtml(transText)}</span>
+      ${transBodyHtml}
     `;
     div.style.cursor = 'pointer';
+
+    const knowBtn = div.querySelector('.word-know-btn');
+    if (knowBtn) {
+      knowBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sound.init();
+        if (state.overlaySelfCheckKnown.has(wordKey)) {
+          state.overlaySelfCheckKnown.delete(wordKey);
+        } else {
+          state.overlaySelfCheckKnown.add(wordKey);
+          state.overlaySelfCheckRevealed.add(wordKey);
+          recordFsrsReview(item, state.targetLang, FSRS_RATING.Good);
+          sound._playTactileClick(sound.ctx ? sound.ctx.currentTime : 0, sound.masterGain, 2500, 0.055);
+        }
+        syncOverlaySelfCheckToolbar(wordsArray);
+        renderWordsPreviewList(wordsArray, container, options);
+      });
+    }
 
     const starBtn = div.querySelector('.pin-star-btn');
     if (starBtn) {
       starBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        togglePinWord(item, state.targetLang);
+        const nowPinned = togglePinWord(item, state.targetLang);
+        if (isInteractive && nowPinned) {
+          state.overlaySelfCheckKnown.delete(wordKey);
+          recordFsrsReview(item, state.targetLang, FSRS_RATING.Again);
+        }
       });
     }
 
     div.addEventListener('click', () => {
+      sound.init();
       ttsManager.speak(item.withArticle || item.word, state.targetLang, true);
+      if (isInteractive && state.overlaySelfCheckMode && !state.overlaySelfCheckRevealed.has(wordKey)) {
+        state.overlaySelfCheckRevealed.add(wordKey);
+        renderWordsPreviewList(wordsArray, container, options);
+      }
     });
     container.appendChild(div);
   });
+
+  if (prevScrollTop > 0) {
+    container.scrollTop = prevScrollTop;
+  }
 }
 
 export function showLevelIntroOverlay() {
   state.overlayMode = 'intro';
   state.activeQuiz = null;
   levelQuizBox.style.display = 'none';
+  if (overlayWordsAccordion) overlayWordsAccordion.open = false;
   delete btnStartLevel.dataset.resumeMode;
   refreshOverlayContent();
   centerOverlay.classList.remove('hidden');
@@ -630,6 +786,9 @@ export function startLevelNow(customWordPool = null, customTitle = '') {
   state.activeWords = [];
   state.lockedWordId = null;
   state.lastKilledPreview = null;
+  state.overlaySelfCheckMode = false;
+  state.overlaySelfCheckRevealed.clear();
+  state.overlaySelfCheckKnown.clear();
   state.lasers = [];
   state.missiles = [];
   state.repulsorWaves = [];
@@ -1120,6 +1279,9 @@ export function triggerEmpWave() {
 export function completeLevel() {
   state.running = false;
   state.overlayMode = 'complete';
+  state.overlaySelfCheckMode = false;
+  state.overlaySelfCheckRevealed.clear();
+  state.overlaySelfCheckKnown.clear();
   const { lesson } = getActiveSelection();
   if (lesson && !state.activeCustomRoundTitle) {
     state.completedLessonIds.add(lesson.id);
@@ -1131,6 +1293,7 @@ export function completeLevel() {
 
   updatePilotRankUI();
   renderLevelSidebar();
+  startPostLevelQuiz(state.currentRoundPool, 'quick');
   refreshOverlayContent();
   pushAnalyticsEvent('lexorift_lesson_complete', {
     target_lang: state.targetLang,
@@ -1139,14 +1302,14 @@ export function completeLevel() {
     score: state.score,
     words_total: state.totalWordsInLevel
   });
-  startPostLevelQuiz(state.currentRoundPool);
   centerOverlay.classList.remove('hidden');
 }
 
-// --- Мини-блиц из 3 слов после завершения урока ---
-export function startPostLevelQuiz(levelWords) {
+// --- Мини-блиц после завершения урока (3 слова или ВСЕ слова урока) ---
+export function startPostLevelQuiz(levelWords, mode = 'quick') {
+  const uniquePool = dedupeWordsByRaw(levelWords);
   const langWords = getAllWordsInTargetLang(state.targetLang);
-  if (!levelWords || levelWords.length < 3 || langWords.length < 4) {
+  if (!uniquePool || uniquePool.length < 3 || langWords.length < 4) {
     state.activeQuiz = null;
     levelQuizBox.style.display = 'none';
     if (overlayCard) overlayCard.classList.add('no-quiz');
@@ -1154,9 +1317,12 @@ export function startPostLevelQuiz(levelWords) {
     return;
   }
 
+  const quizMode = (mode === 'all' && uniquePool.length > 3) ? 'all' : 'quick';
+  const quizCount = quizMode === 'all' ? uniquePool.length : Math.min(3, uniquePool.length);
+
   if (overlayCard) overlayCard.classList.remove('no-quiz');
   levelQuizBox.style.display = 'flex';
-  const questions = shuffleArray(levelWords).slice(0, 3).map(currentQ => {
+  const questions = shuffleArray(uniquePool).slice(0, quizCount).map(currentQ => {
     const wrongPool = langWords.filter(w => w.raw !== currentQ.raw && getWordTranslation(w) !== getWordTranslation(currentQ));
     const wrongChoices = shuffleArray(wrongPool).slice(0, 3);
     const options = shuffleArray([currentQ, ...wrongChoices]);
@@ -1164,6 +1330,8 @@ export function startPostLevelQuiz(levelWords) {
   });
 
   state.activeQuiz = {
+    mode: quizMode,
+    pool: uniquePool,
     questions,
     qIndex: 0,
     correctCount: 0,
@@ -1189,6 +1357,33 @@ export function renderCurrentQuizQuestion(speakNow = false) {
     quizQuestionWord.dir = isRtlUI() ? 'rtl' : 'ltr';
     quizQuestionWord.textContent = tr.quizDoneTitle(quiz.correctCount, quiz.questions.length);
     quizOptionsGrid.innerHTML = '';
+
+    const actionsWrap = document.createElement('div');
+    actionsWrap.className = 'quiz-done-actions';
+
+    if (quiz.mode !== 'all' && Array.isArray(quiz.pool) && quiz.pool.length > 3) {
+      const btnAll = document.createElement('button');
+      btnAll.type = 'button';
+      btnAll.className = 'quiz-done-cta is-primary';
+      btnAll.textContent = tr.ovQuizStartAllBtn(quiz.pool.length);
+      btnAll.addEventListener('click', () => {
+        sound.init();
+        startPostLevelQuiz(quiz.pool, 'all');
+      });
+      actionsWrap.appendChild(btnAll);
+    }
+
+    const btnAgain = document.createElement('button');
+    btnAgain.type = 'button';
+    btnAgain.className = 'quiz-done-cta';
+    btnAgain.textContent = tr.ovQuizRestartBtn;
+    btnAgain.addEventListener('click', () => {
+      sound.init();
+      startPostLevelQuiz(quiz.pool || state.currentRoundPool, quiz.mode || 'quick');
+    });
+    actionsWrap.appendChild(btnAgain);
+
+    quizOptionsGrid.appendChild(actionsWrap);
     return;
   }
 
@@ -1251,6 +1446,7 @@ export function renderCurrentQuizQuestion(speakNow = false) {
       renderCurrentQuizQuestion(false);
 
       setTimeout(() => {
+        if (state.activeQuiz !== quiz) return;
         quiz.qIndex++;
         quiz.answered = false;
         quiz.selectedOptRaw = null;
@@ -1267,6 +1463,7 @@ export function triggerGameOver() {
   state.overlayMode = 'gameover';
   state.activeQuiz = null;
   levelQuizBox.style.display = 'none';
+  if (overlayWordsAccordion) overlayWordsAccordion.open = false;
   refreshOverlayContent();
   centerOverlay.classList.remove('hidden');
 }
@@ -1288,6 +1485,7 @@ export function togglePause() {
   state.overlayMode = 'pause';
   state.activeQuiz = null;
   levelQuizBox.style.display = 'none';
+  if (overlayWordsAccordion) overlayWordsAccordion.open = false;
   btnStartLevel.dataset.resumeMode = '1';
   refreshOverlayContent();
   centerOverlay.classList.remove('hidden');
@@ -1831,6 +2029,44 @@ export function bindGameplayEvents() {
       sound.init();
       ttsManager.speak(q.currentQ.withArticle || q.currentQ.word, state.targetLang, true);
       btnQuizSpeak.blur();
+    });
+  }
+  if (btnQuizModeQuick) {
+    btnQuizModeQuick.addEventListener('click', () => {
+      sound.init();
+      const pool = (state.activeQuiz && state.activeQuiz.pool) || state.currentRoundPool;
+      startPostLevelQuiz(pool, 'quick');
+      btnQuizModeQuick.blur();
+    });
+  }
+  if (btnQuizModeAll) {
+    btnQuizModeAll.addEventListener('click', () => {
+      sound.init();
+      const pool = (state.activeQuiz && state.activeQuiz.pool) || state.currentRoundPool;
+      startPostLevelQuiz(pool, 'all');
+      btnQuizModeAll.blur();
+    });
+  }
+  if (btnToggleWordsSelfCheck) {
+    btnToggleWordsSelfCheck.addEventListener('click', () => {
+      sound.init();
+      state.overlaySelfCheckMode = !state.overlaySelfCheckMode;
+      if (state.overlaySelfCheckMode) {
+        state.overlaySelfCheckRevealed.clear();
+      }
+      refreshOverlayContent();
+      btnToggleWordsSelfCheck.blur();
+    });
+  }
+  if (btnStartFullBlitzFromWords) {
+    btnStartFullBlitzFromWords.addEventListener('click', () => {
+      sound.init();
+      const pool = (state.activeQuiz && state.activeQuiz.pool) || state.currentRoundPool;
+      startPostLevelQuiz(pool, 'all');
+      if (levelQuizBox) {
+        levelQuizBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      btnStartFullBlitzFromWords.blur();
     });
   }
   if (btnHudHome) {
