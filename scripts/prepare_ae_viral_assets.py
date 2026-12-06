@@ -526,28 +526,28 @@ def write_ae_builder_jsx(manifest: dict, jsx_path: Path) -> None:
         var tVictory = M.marks.victory;    // Mission Complete screen
         var tOutro = M.marks.outro;        // Final CTA overlay
 
-        // Camera Scale choreography (constant energy — zero boring static shots!)
+        // Camera Scale choreography (full-bleed edge-to-edge on EVERY frame — zero black borders!)
         cScale.setValueAtTime(tDrop, [138, 138]);
-        cScale.setValueAtTime(tDrop + 0.28, [106, 106]);
-        cScale.setValueAtTime(tAnki - 0.15, [102, 102]);
-        cScale.setValueAtTime(tAnki + 0.35, [113, 113]);
-        cScale.setValueAtTime(tCombat - 0.15, [110, 110]);
+        cScale.setValueAtTime(tDrop + 0.28, [112, 112]);
+        cScale.setValueAtTime(tAnki - 0.15, [106, 106]);
+        cScale.setValueAtTime(tAnki + 0.35, [114, 114]);
+        cScale.setValueAtTime(tCombat - 0.15, [112, 112]);
         cScale.setValueAtTime(tCombat + 0.35, [118, 118]);
-        cScale.setValueAtTime(tWeapons, [108, 108]);
-        cScale.setValueAtTime(tWeapons + 0.35, [116, 116]);
+        cScale.setValueAtTime(tWeapons, [112, 112]);
+        cScale.setValueAtTime(tWeapons + 0.35, [118, 118]);
         cScale.setValueAtTime(tEmp, [126, 126]);
-        cScale.setValueAtTime(tEmp + 0.35, [104, 104]);
+        cScale.setValueAtTime(tEmp + 0.35, [106, 106]);
         cScale.setValueAtTime(tVictory + 0.2, [106, 106]);
-        cScale.setValueAtTime(tOutro + 0.3, [100, 100]);
+        cScale.setValueAtTime(tOutro + 0.3, [104, 104]);
         easeAll(cScale, 78, 78);
 
-        // Camera Position pan (follows upper words during combat & centers modal during Anki reveal!)
-        cPos.setValueAtTime(tDrop, [W / 2, H / 2 + 120]);
-        cPos.setValueAtTime(tDrop + 0.32, [W / 2, H / 2 + 80]);
-        cPos.setValueAtTime(tAnki + 0.35, [W / 2, H / 2 - 20]);
-        cPos.setValueAtTime(tCombat + 0.35, [W / 2, H / 2 + 150]);
-        cPos.setValueAtTime(tWeapons + 0.35, [W / 2, H / 2 + 125]);
-        cPos.setValueAtTime(tVictory + 0.25, [W / 2, H / 2 + 40]);
+        // Camera Position pan (strictly bounded within extra zoom margin so edges NEVER show!)
+        cPos.setValueAtTime(tDrop, [W / 2, H / 2 + 110]);
+        cPos.setValueAtTime(tDrop + 0.32, [W / 2, H / 2 + 70]);
+        cPos.setValueAtTime(tAnki + 0.35, [W / 2, H / 2 - 15]);
+        cPos.setValueAtTime(tCombat + 0.35, [W / 2, H / 2 + 120]);
+        cPos.setValueAtTime(tWeapons + 0.35, [W / 2, H / 2 + 110]);
+        cPos.setValueAtTime(tVictory + 0.25, [W / 2, H / 2 + 25]);
         cPos.setValueAtTime(tOutro + 0.3, [W / 2, H / 2]);
         easeAll(cPos, 75, 75);
 
@@ -572,6 +572,9 @@ def write_ae_builder_jsx(manifest: dict, jsx_path: Path) -> None:
         gameLayer.outPoint = DUR;
         gameLayer.motionBlur = true;
         gameLayer.parent = camNull;
+        // Reset child transform AFTER parenting so gameplay fills 100% edge-to-edge with ZERO black margins!
+        gameLayer.property("Transform").property("Position").setValue([50, 50]);
+        gameLayer.property("Transform").property("Scale").setValue([102, 102]);
 
         // Subtle Glow + Outro Blur on gameplay layer
         try {{
@@ -763,7 +766,7 @@ def write_ae_builder_jsx(manifest: dict, jsx_path: Path) -> None:
             pgl.property("Glow Intensity").setValue(1.1);
         }} catch (e) {{}}
 
-        // Giant LEXORIFT.COM text synced with pill
+        // Giant LEXORIFT.COM text with matching pulse expression (no parenting -> exact 100% scale!)
         var domTxt = comp.layers.addText("LEXORIFT.COM");
         domTxt.name = "OUTRO_LEXORIFT_DOMAIN_TEXT";
         domTxt.inPoint = tOutro + 0.06;
@@ -775,6 +778,7 @@ def write_ae_builder_jsx(manifest: dict, jsx_path: Path) -> None:
         dtd.fillColor = [0.02, 0.11, 0.08];
         dtd.applyFill = true;
         dtd.applyStroke = false;
+        dtd.strokeOverFill = false;
         dtd.justification = ParagraphJustification.CENTER_JUSTIFY;
         try {{ dtd.font = "SegoeUI-Bold"; }} catch (e) {{}}
         domTxt.property("Source Text").setValue(dtd);
@@ -784,10 +788,15 @@ def write_ae_builder_jsx(manifest: dict, jsx_path: Path) -> None:
             dRect.top + dRect.height / 2
         ]);
         domTxt.property("Transform").property("Position").setValue([W / 2, 865]);
-        domTxt.parent = pillShape;
-        domTxt.property("Transform").property("Position").setValue([0, 0]);
+        domTxt.property("Transform").property("Scale").expression =
+            "var t = time - inPoint;\\n" +
+            "var s = 100;\\n" +
+            "if (t < 0.12) s = linear(t, 0, 0.12, 20, 112);\\n" +
+            "else if (t < 0.24) s = easeOut(t, 0.12, 0.24, 112, 100);\\n" +
+            "else s = 100 + Math.abs(Math.sin(t * 6.38)) * 4.5;\\n" +
+            "[s, s];";
 
-        // Feature Sub-headline
+        // Feature Sub-headline (strokeOverFill = false so crisp white text pops!)
         var subTxt = comp.layers.addText("FREE IN BROWSER  ·  NO SIGNUP\\nANKI (.APKG)  +  FSRS-5  +  8 LANGUAGES");
         subTxt.name = "OUTRO_SUB_FEATURES";
         subTxt.inPoint = tOutro + 0.18;
@@ -795,11 +804,12 @@ def write_ae_builder_jsx(manifest: dict, jsx_path: Path) -> None:
         var std = subTxt.property("Source Text").value;
         std.resetCharStyle();
         std.fontSize = 40;
-        std.fillColor = [0.92, 0.96, 1.0];
+        std.fillColor = [0.95, 0.98, 1.0];
         std.applyFill = true;
         std.applyStroke = true;
         std.strokeColor = [0.02, 0.05, 0.12];
-        std.strokeWidth = 6;
+        std.strokeWidth = 7;
+        std.strokeOverFill = false;
         std.justification = ParagraphJustification.CENTER_JUSTIFY;
         try {{ std.font = "SegoeUI-Bold"; }} catch (e) {{}}
         subTxt.property("Source Text").setValue(std);
@@ -808,7 +818,7 @@ def write_ae_builder_jsx(manifest: dict, jsx_path: Path) -> None:
             sRect.left + sRect.width / 2,
             sRect.top + sRect.height / 2
         ]);
-        subTxt.property("Transform").property("Position").setValue([W / 2, 1040]);
+        subTxt.property("Transform").property("Position").setValue([W / 2, 1045]);
 
         // Pinned Comment & Bio CTA Callout + Animated Bouncing Neon Arrow!
         var pinTxt = comp.layers.addText("LINK IN PINNED COMMENT\\n& CHANNEL BIO!");
@@ -817,12 +827,13 @@ def write_ae_builder_jsx(manifest: dict, jsx_path: Path) -> None:
         pinTxt.outPoint = DUR;
         var ptd = pinTxt.property("Source Text").value;
         ptd.resetCharStyle();
-        ptd.fontSize = 52;
+        ptd.fontSize = 54;
         ptd.fillColor = [0.99, 0.85, 0.18];
         ptd.applyFill = true;
         ptd.applyStroke = true;
         ptd.strokeColor = [0.03, 0.05, 0.12];
         ptd.strokeWidth = 10;
+        ptd.strokeOverFill = false;
         ptd.justification = ParagraphJustification.CENTER_JUSTIFY;
         try {{ ptd.font = "SegoeUI-Bold"; }} catch (e) {{}}
         pinTxt.property("Source Text").setValue(ptd);
@@ -831,23 +842,29 @@ def write_ae_builder_jsx(manifest: dict, jsx_path: Path) -> None:
             pRect.left + pRect.width / 2,
             pRect.top + pRect.height / 2
         ]);
-        pinTxt.property("Transform").property("Position").setValue([W / 2 - 40, 1255]);
+        pinTxt.property("Transform").property("Position").setValue([W / 2, 1235]);
         pinTxt.property("Transform").property("Scale").expression =
             "var t = time - inPoint;\\n" +
             "var s = (t < 0.14) ? linear(t, 0, 0.14, 30, 110) : easeOut(t, 0.14, 0.25, 110, 100);\\n" +
             "[s, s];";
+        try {{
+            var pDrop = pinTxt.property("Effects").addProperty("ADBE Drop Shadow");
+            pDrop.property("Opacity").setValue(235);
+            pDrop.property("Distance").setValue(10);
+            pDrop.property("Softness").setValue(18);
+        }} catch (e) {{}}
 
         var arrLayer = comp.layers.add(arrowItem);
         arrLayer.name = "OUTRO_BOUNCING_ARROW";
         arrLayer.inPoint = tOutro + 0.35;
         arrLayer.outPoint = DUR;
         arrLayer.motionBlur = true;
-        arrLayer.property("Transform").property("Scale").setValue([68, 68]);
-        arrLayer.property("Transform").property("Rotation").setValue(18);
+        arrLayer.property("Transform").property("Scale").setValue([56, 56]);
+        arrLayer.property("Transform").property("Rotation").setValue(12);
         arrLayer.property("Transform").property("Position").expression =
             "var t = time - inPoint;\\n" +
-            "var bounce = Math.sin(t * 11.0) * 26;\\n" +
-            "[815 + bounce, 1275 + bounce * 0.32];";
+            "var bounce = Math.sin(t * 11.0) * 24;\\n" +
+            "[815 + bounce, 1415 + bounce * 0.20];";
 
         // 11. Queue Composition for Render & Save .aep!
         var rqItem = proj.renderQueue.items.add(comp);
@@ -1090,22 +1107,25 @@ def main():
     print("\n=== 4. Generating Viral GFX + Padded Gameplay + After Effects 2024 Script ===")
     generate_gfx_assets()
 
-    # Freeze-pad the end of clean gameplay so AE NEVER runs out of frames behind the Outro CTA!
+    # Freeze-pad the end of clean gameplay (skip if already generated & locked by open AE GUI!)
     gameplay_padded = ASSETS_DIR / "gameplay_padded.mp4"
-    pad_needed = max(2.0, (total_dur - game_offset) - 25.25 + 1.2)
-    run_ffmpeg(
-        [
-            "-i", str(CLEAN_GAMEPLAY),
-            "-vf", f"tpad=stop_mode=clone:stop_duration={pad_needed:.3f},format=yuv420p",
-            "-an",
-            "-c:v", "libx264",
-            "-crf", "16",
-            "-preset", "fast",
-            "-r", "60",
-            str(gameplay_padded),
-        ],
-        "pad gameplay video for AE outro",
-    )
+    if not (gameplay_padded.is_file() and gameplay_padded.stat().st_size > 1000000):
+        pad_needed = max(2.0, (total_dur - game_offset) - 25.25 + 1.2)
+        run_ffmpeg(
+            [
+                "-i", str(CLEAN_GAMEPLAY),
+                "-vf", f"tpad=stop_mode=clone:stop_duration={pad_needed:.3f},format=yuv420p",
+                "-an",
+                "-c:v", "libx264",
+                "-crf", "16",
+                "-preset", "fast",
+                "-r", "60",
+                str(gameplay_padded),
+            ],
+            "pad gameplay video for AE outro",
+        )
+    else:
+        print(f"  [Gameplay] Reusing existing padded footage: {gameplay_padded.name}")
 
     manifest = {
         "totalDur": total_dur,
