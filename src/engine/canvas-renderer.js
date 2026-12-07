@@ -573,10 +573,10 @@ export function drawWordNode(w, isLocked, bounds) {
 export function drawFloatingTranslation(ft, bounds) {
   ctx.save();
 
-  const fadeOutSec = Math.min(0.65, Math.max(0.32, ft.maxLife * 0.36));
+  const fadeOutSec = Math.min(0.65, Math.max(0.35, ft.maxLife * 0.22));
   let alpha = 1.0;
-  if (ft.life < 0.14) {
-    alpha = ft.life / 0.14;
+  if (ft.life < 0.12) {
+    alpha = ft.life / 0.12;
   } else if (ft.life > ft.maxLife - fadeOutSec) {
     alpha = Math.max(0, (ft.maxLife - ft.life) / fadeOutSec);
   }

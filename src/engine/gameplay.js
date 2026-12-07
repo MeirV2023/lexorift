@@ -986,19 +986,19 @@ export function explodeWord(wordObj, byPlayer = true, viaEmp = false) {
   const ftMeas = measureFloatingTranslationCard(wordObj.entry, wordObj.entry.raw, bounds);
   const diffPreset = getActiveDifficultyPreset();
   const maxDesk = (diffPreset && diffPreset.maxWordsDesk) || 1;
-  let ftMaxLife = maxDesk <= 1
-    ? 3.4
-    : (maxDesk <= 2 ? 2.7 : (maxDesk <= 3 ? 2.2 : (maxDesk <= 5 ? 1.75 : 1.45)));
-  if (state.activeWords.length >= 3) {
-    ftMaxLife = Math.min(ftMaxLife, 1.55);
-  }
-  // В плотной волне не накапливаем пачку старых карточек перевода — ускоряем уход предыдущих
-  if (!viaEmp && state.activeWords.length >= 2 && state.floatingTranslations.length > 0) {
-    state.floatingTranslations.forEach(old => {
-      if (old.life > 0.25) {
-        old.life = Math.max(old.life, old.maxLife - 0.35);
-      }
-    });
+  // Комфортное время чтения перевода + прослушивания озвучки на всех уровнях
+  // (активные слова всегда рисуются поверх, поэтому перевод не мешает стрельбе)
+  const ftMaxLife = maxDesk <= 1
+    ? 4.0
+    : (maxDesk <= 2 ? 3.8 : (maxDesk <= 3 ? 3.5 : (maxDesk <= 5 ? 3.2 : 2.9)));
+
+  // Ограничиваем стопку только если уже висит >= 3 карточек одновременно,
+  // и мягко провожаем лишь самую старую, которую уже успели прочесть (>= 1.8 с)
+  if (!viaEmp && state.floatingTranslations.length >= 3) {
+    const oldest = state.floatingTranslations[0];
+    if (oldest && oldest.life >= 1.8) {
+      oldest.life = Math.max(oldest.life, oldest.maxLife - 0.55);
+    }
   }
 
   const safePos = findSafeTranslationPos(
@@ -1036,7 +1036,7 @@ export function explodeWord(wordObj, byPlayer = true, viaEmp = false) {
   if (byPlayer) {
     state.lastKilledPreview = {
       entry: wordObj.entry,
-      expiresAt: performance.now() + 4800
+      expiresAt: performance.now() + 5500
     };
     state.wordsDestroyedInLevel++;
     state.combo = Math.min(12, state.combo + 1);
@@ -1232,16 +1232,6 @@ export function processTypedChar(char) {
     candidates.sort((a, b) => b.y - a.y);
     const chosen = candidates[0];
     state.lockedWordId = chosen.id;
-
-    // Когда на экране несколько слов и пилот уже начал стрелять по следующему —
-    // мягко ускоряем исчезновение старого перевода, чтобы не мешал обзору
-    if (state.activeWords.length >= 2 && state.floatingTranslations.length > 0) {
-      state.floatingTranslations.forEach(ft => {
-        if (ft.life >= 0.75) {
-          ft.life = Math.max(ft.life, ft.maxLife - 0.5);
-        }
-      });
-    }
 
     ttsManager.prefetch(chosen.entry.withArticle || chosen.entry.word, state.targetLang, true);
     if (state.studyMode === 'listen') {
@@ -1616,14 +1606,14 @@ export function update(dt, now) {
           ft.cardW || 200,
           ft.cardH || 64,
           state.activeWords,
-          12,
+          4,
           0
         ) > 0
       : false;
-    const targetOverlapAlpha = hasOverlap ? 0.22 : 1.0;
+    const targetOverlapAlpha = hasOverlap ? 0.36 : 1.0;
     const curOverlapAlpha = typeof ft.overlapAlpha === 'number' ? ft.overlapAlpha : 1.0;
-    ft.overlapAlpha = curOverlapAlpha + (targetOverlapAlpha - curOverlapAlpha) * Math.min(1, dt * (hasOverlap ? 12 : 8));
-    ft.life += dt * (hasOverlap && ft.life > 0.45 ? 1.85 : 1.0);
+    ft.overlapAlpha = curOverlapAlpha + (targetOverlapAlpha - curOverlapAlpha) * Math.min(1, dt * (hasOverlap ? 10 : 8));
+    ft.life += dt;
     ft.y += ft.vy * dt;
     ft.vy *= 0.95;
     if (ft.life >= ft.maxLife) {
