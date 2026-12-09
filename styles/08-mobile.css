@@ -2437,6 +2437,10 @@ html[lang="ar"] .mob-lang-picker-title,
     justify-content: center;
     margin-inline-start: 0;
   }
+
+  .dict-search-input {
+    font-size: 16px;
+  }
 }
 
 /* Защита для сверхузких телефонов (320px–370px): ни один элемент шапки не вылезает */

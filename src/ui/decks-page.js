@@ -619,20 +619,6 @@ export function renderDeckDetailPane(course, stats) {
     });
   });
 
-  const q = (state.openedDeckWordQuery || '').trim().toLowerCase();
-  const filteredWords = q
-    ? sectionWords.filter(w => {
-        const trMap = w.translations || {};
-        return (
-          String(w.raw || '').toLowerCase().includes(q) ||
-          String(w.word || '').toLowerCase().includes(q) ||
-          String(trMap.ru || '').toLowerCase().includes(q) ||
-          String(trMap.en || '').toLowerCase().includes(q) ||
-          String(trMap.he || '').toLowerCase().includes(q)
-        );
-      })
-    : sectionWords;
-
   const wordsTopBar = document.createElement('div');
   wordsTopBar.className = 'deck-detail-topbar';
   wordsTopBar.style.borderBottom = 'none';
@@ -641,106 +627,129 @@ export function renderDeckDetailPane(course, stats) {
   const wTitle = document.createElement('h3');
   wTitle.className = 'decks-section-heading';
   wTitle.style.fontSize = '1.02rem';
-  wTitle.textContent = tr.decksWordsSectionTitle(filteredWords.length);
   wordsTopBar.appendChild(wTitle);
 
   const wSearch = document.createElement('input');
   wSearch.type = 'search';
   wSearch.className = 'dict-search-input';
   wSearch.style.maxWidth = '320px';
+  wSearch.autocomplete = 'off';
+  wSearch.setAttribute('enterkeyhint', 'search');
   wSearch.placeholder = tr.dictSearchPlaceholder;
   wSearch.value = state.openedDeckWordQuery;
-  wSearch.addEventListener('input', () => {
-    state.openedDeckWordQuery = wSearch.value;
-    state.openedDeckWordsLimit = 120;
-    renderDeckDetailPane(course, stats);
-    const nextInput = deckDetailPane.querySelector('.deck-detail-words-box input[type="search"]');
-    if (nextInput) {
-      nextInput.focus();
-      const len = nextInput.value.length;
-      nextInput.setSelectionRange(len, len);
-    }
-  });
   wordsTopBar.appendChild(wSearch);
   wordsBox.appendChild(wordsTopBar);
 
   const wordsGrid = document.createElement('div');
   wordsGrid.className = 'deck-words-list-grid';
-  const visibleSlice = filteredWords.slice(0, state.openedDeckWordsLimit);
-
-  visibleSlice.forEach(item => {
-    const wCard = document.createElement('div');
-    wCard.className = 'deck-word-item';
-    const pinned = isEntryPinned(item, course.targetLang);
-    const transStr = getWordTranslation(item);
-    const rtlAttr = isRtlTranslation(item) ? ' dir="rtl"' : ' dir="ltr"';
-    const wordDir = isRtlTargetLang(course.targetLang) ? 'rtl' : 'ltr';
-
-    wCard.innerHTML = `
-      <div class="deck-word-item-main">
-        <div class="deck-word-foreign" dir="${wordDir}">${escapeHtml(item.raw)}</div>
-        <div class="deck-word-trans"${rtlAttr}>${escapeHtml(transStr)}</div>
-      </div>
-      <div class="deck-word-item-btns">
-        <button type="button" class="hud-btn btn-speak-w" title="TTS">🔊</button>
-        <button type="button" class="pin-star-btn${pinned ? ' pinned' : ''}" title="${escapeHtml(tr.pinTooltip)}">${pinned ? '⭐' : '☆'}</button>
-        ${isUser && state.openedDeckEditMode ? '<button type="button" class="hud-btn btn-del-w" title="Удалить слово">✕</button>' : ''}
-      </div>
-    `;
-
-    const speakBtn = wCard.querySelector('.btn-speak-w');
-    if (speakBtn) {
-      speakBtn.addEventListener('click', () => {
-        sound.init();
-        ttsManager.speak(item.withArticle || item.word, course.targetLang, true);
-      });
-    }
-    const starBtn = wCard.querySelector('.pin-star-btn');
-    if (starBtn) {
-      starBtn.addEventListener('click', () => {
-        togglePinWord(item, course.targetLang);
-      });
-    }
-    const delWordBtn = wCard.querySelector('.btn-del-w');
-    if (delWordBtn) {
-      delWordBtn.addEventListener('click', async () => {
-        const remaining = getAllWordsInCourse(course).filter(x => (x.raw || x.word) !== (item.raw || item.word));
-        if (remaining.length === 0) return;
-        const rebuilt = AnkiImporter.buildUserCourse({
-          id: course.id,
-          title: cTitle,
-          targetLang: course.targetLang,
-          originType: course.originType || 'custom',
-          levelTag: course.levelTag || 'A2–B1',
-          createdAt: course.createdAt,
-          words: remaining,
-          lessonSize: 12
-        });
-        await AnkiImporter.saveUserCourse(rebuilt);
-        state.userCourses = state.userCourses.map(c => c.id === course.id ? rebuilt : c);
-        renderLevelSidebar();
-        renderDecksPage();
-      });
-    }
-
-    wordsGrid.appendChild(wCard);
-  });
-
   wordsBox.appendChild(wordsGrid);
 
-  if (filteredWords.length > visibleSlice.length) {
-    const moreBtn = document.createElement('button');
-    moreBtn.type = 'button';
-    moreBtn.className = 'deck-btn-secondary';
-    moreBtn.style.alignSelf = 'center';
-    moreBtn.textContent = tr.decksShowMoreWords(filteredWords.length - visibleSlice.length);
-    moreBtn.addEventListener('click', () => {
-      state.openedDeckWordsLimit += 150;
-      renderDeckDetailPane(course, stats);
-    });
-    wordsBox.appendChild(moreBtn);
-  }
+  const moreBtnWrap = document.createElement('div');
+  moreBtnWrap.style.display = 'flex';
+  moreBtnWrap.style.justifyContent = 'center';
+  wordsBox.appendChild(moreBtnWrap);
 
+  const renderFilteredWordsList = () => {
+    const q = (state.openedDeckWordQuery || '').trim().toLowerCase();
+    const filteredWords = q
+      ? sectionWords.filter(w => {
+          const trMap = w.translations || {};
+          if (
+            String(w.raw || '').toLowerCase().includes(q) ||
+            String(w.word || '').toLowerCase().includes(q) ||
+            String(getWordTranslation(w) || '').toLowerCase().includes(q)
+          ) {
+            return true;
+          }
+          return Object.values(trMap).some(val => String(val || '').toLowerCase().includes(q));
+        })
+      : sectionWords;
+
+    wTitle.textContent = tr.decksWordsSectionTitle(filteredWords.length);
+    wordsGrid.innerHTML = '';
+    moreBtnWrap.innerHTML = '';
+
+    const visibleSlice = filteredWords.slice(0, state.openedDeckWordsLimit);
+
+    visibleSlice.forEach(item => {
+      const wCard = document.createElement('div');
+      wCard.className = 'deck-word-item';
+      const pinned = isEntryPinned(item, course.targetLang);
+      const transStr = getWordTranslation(item);
+      const rtlAttr = isRtlTranslation(item) ? ' dir="rtl"' : ' dir="ltr"';
+      const wordDir = isRtlTargetLang(course.targetLang) ? 'rtl' : 'ltr';
+
+      wCard.innerHTML = `
+        <div class="deck-word-item-main">
+          <div class="deck-word-foreign" dir="${wordDir}">${escapeHtml(item.raw)}</div>
+          <div class="deck-word-trans"${rtlAttr}>${escapeHtml(transStr)}</div>
+        </div>
+        <div class="deck-word-item-btns">
+          <button type="button" class="hud-btn btn-speak-w" title="TTS">🔊</button>
+          <button type="button" class="pin-star-btn${pinned ? ' pinned' : ''}" title="${escapeHtml(tr.pinTooltip)}">${pinned ? '⭐' : '☆'}</button>
+          ${isUser && state.openedDeckEditMode ? '<button type="button" class="hud-btn btn-del-w" title="Удалить слово">✕</button>' : ''}
+        </div>
+      `;
+
+      const speakBtn = wCard.querySelector('.btn-speak-w');
+      if (speakBtn) {
+        speakBtn.addEventListener('click', () => {
+          sound.init();
+          ttsManager.speak(item.withArticle || item.word, course.targetLang, true);
+        });
+      }
+      const starBtn = wCard.querySelector('.pin-star-btn');
+      if (starBtn) {
+        starBtn.addEventListener('click', () => {
+          togglePinWord(item, course.targetLang);
+        });
+      }
+      const delWordBtn = wCard.querySelector('.btn-del-w');
+      if (delWordBtn) {
+        delWordBtn.addEventListener('click', async () => {
+          const remaining = getAllWordsInCourse(course).filter(x => (x.raw || x.word) !== (item.raw || item.word));
+          if (remaining.length === 0) return;
+          const rebuilt = AnkiImporter.buildUserCourse({
+            id: course.id,
+            title: cTitle,
+            targetLang: course.targetLang,
+            originType: course.originType || 'custom',
+            levelTag: course.levelTag || 'A2–B1',
+            createdAt: course.createdAt,
+            words: remaining,
+            lessonSize: 12
+          });
+          await AnkiImporter.saveUserCourse(rebuilt);
+          state.userCourses = state.userCourses.map(c => c.id === course.id ? rebuilt : c);
+          renderLevelSidebar();
+          renderDecksPage();
+        });
+      }
+
+      wordsGrid.appendChild(wCard);
+    });
+
+    if (filteredWords.length > visibleSlice.length) {
+      const moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'deck-btn-secondary';
+      moreBtn.textContent = tr.decksShowMoreWords(filteredWords.length - visibleSlice.length);
+      moreBtn.addEventListener('click', () => {
+        state.openedDeckWordsLimit += 150;
+        renderFilteredWordsList();
+      });
+      moreBtnWrap.appendChild(moreBtn);
+    }
+  };
+
+  // Обновляем только список слов без пересоздания поля ввода, чтобы на мобильных не сбрасывался фокус и клавиатура
+  wSearch.addEventListener('input', () => {
+    state.openedDeckWordQuery = wSearch.value;
+    state.openedDeckWordsLimit = 120;
+    renderFilteredWordsList();
+  });
+
+  renderFilteredWordsList();
   deckDetailPane.appendChild(wordsBox);
 }
 
@@ -1596,9 +1605,23 @@ export function bindDecksPageEvents() {
   if (arcadeTitleScreen) {
     arcadeTitleScreen.addEventListener('scroll', closeDeckContextMenu, { passive: true });
   }
+  let lastDecksIsMobile = window.innerWidth <= 768;
   window.addEventListener('resize', () => {
     closeDeckContextMenu();
-    if (state.homeSubView === 'decks') {
+    // На мобильных открытие экранной клавиатуры меняет только высоту (innerHeight), не ширину.
+    // Перерисовываем страницу колод только при реальной смене брейкпоинта ПК ↔ мобильный
+    // и никогда не пересоздаём DOM, пока пользователь печатает в поле поиска/редактора!
+    const nextIsMobile = window.innerWidth <= 768;
+    if (nextIsMobile === lastDecksIsMobile) return;
+    lastDecksIsMobile = nextIsMobile;
+    const activeEl = document.activeElement;
+    const isEditingInDecks = Boolean(
+      decksPageView &&
+      activeEl &&
+      decksPageView.contains(activeEl) &&
+      (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA' || activeEl.tagName === 'SELECT')
+    );
+    if (state.homeSubView === 'decks' && !isEditingInDecks) {
       renderDecksPage();
     }
   });
